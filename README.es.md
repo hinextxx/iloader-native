@@ -85,17 +85,17 @@ Los archivos `.tar.gz`, el manifiesto firmado y los parches se utilizan para act
 2. Selecciona una cuenta guardada o añade un Apple ID y completa la verificación.
 3. Elige una versión o importa un IPA. Antes de desconectar el dispositivo, espera a que termine la instalación del archivo de emparejamiento.
 
-Cambia el idioma en **Ajustes → Idioma**. En macOS, usa ⌘R para actualizar la lista, ⌘P para el emparejamiento, ⇧⌘C para los certificados, ⇧⌘A para los App IDs y ⌘L para los registros.
+El idioma predeterminado es el inglés. Puedes cambiarlo en **Settings → Language** (Configuración → Idioma). Se conserva el idioma guardado en iloader. En macOS, usa ⌘R para actualizar la lista, ⌘P para el emparejamiento, ⇧⌘C para los certificados, ⇧⌘A para los App IDs y ⌘L para los registros.
 
 ### Actualizaciones automáticas
 
-La aplicación busca versiones estables al iniciarse. También puedes consultarlas en **Ajustes → Actualización de software**. Revisa las novedades antes de descargar. Si no hay un parche compatible, NSH descarga el paquete completo.
+La aplicación busca versiones estables al iniciarse. También puedes consultarlas en **Configuración → Software update**. Revisa las novedades antes de descargar. Si no hay un parche compatible, NSH descarga el paquete completo.
 
 ## Preguntas frecuentes
 
 **¿Tengo que migrar mis datos?** Ambas aplicaciones comparten las cuentas, las preferencias y los datos de emparejamiento. Usa solo una a la vez. Si eliminas una cuenta o un emparejamiento, el cambio afecta a ambas.
 
-**¿Por qué hace falta conexión si ya tengo el IPA?** El contenido de una versión nocturna puede cambiar. La aplicación compara el archivo con la versión remota antes de firmarlo para el dispositivo seleccionado. Puedes vaciar la caché desde Ajustes.
+**¿Por qué hace falta conexión si ya tengo el IPA?** El contenido de una versión nocturna puede cambiar. La aplicación compara el archivo con la versión remota antes de firmarlo para el dispositivo seleccionado. Puedes vaciar la caché desde Configuración.
 
 **¿Cómo informo de un fallo?** Indica el sistema, la arquitectura, la versión y los pasos para reproducirlo. Oculta direcciones, identificadores, rutas y credenciales. No compartas archivos de emparejamiento.
 

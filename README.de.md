@@ -85,11 +85,11 @@ Die `.tar.gz`-Archive, das signierte Manifest und die Patches dienen den automat
 2. Wähle ein gespeichertes Konto oder füge eine Apple-ID hinzu. Schließe die Anmeldung ab.
 3. Wähle eine Version oder importiere eine IPA-Datei. Warte bei vorgegebenen Paketen mit dem Trennen der Verbindung, bis die Kopplungsdatei übertragen wurde.
 
-Unter **Einstellungen → Sprache** kannst du die Sprache wechseln. Unter macOS aktualisiert ⌘R die Geräteliste. ⌘P öffnet die Kopplung, ⇧⌘C die Zertifikate, ⇧⌘A die App-IDs und ⌘L die Protokolle.
+Die Standardsprache ist Englisch. Unter **Settings → Language** (Einstellungen → Sprache) kannst du sie ändern. Die in iloader gespeicherte Sprache bleibt erhalten. Unter macOS aktualisiert ⌘R die Geräteliste. ⌘P öffnet die Kopplung, ⇧⌘C die Zertifikate, ⇧⌘A die App-IDs und ⌘L die Protokolle.
 
 ### Automatische Updates
 
-Die App sucht beim Start nach stabilen Versionen. Du kannst die Suche auch unter **Einstellungen → Softwareupdate** starten. Lies vor dem Download die Versionshinweise. Gibt es keinen passenden Patch, lädt NSH das vollständige Paket.
+Die App sucht beim Start nach stabilen Versionen. Du kannst die Suche auch unter **Einstellungen → Software update** starten. Lies vor dem Download die Versionshinweise. Gibt es keinen passenden Patch, lädt NSH das vollständige Paket.
 
 ## Häufige Fragen
 

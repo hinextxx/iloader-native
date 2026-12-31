@@ -85,11 +85,11 @@ Les archives `.tar.gz`, le manifeste signé et les correctifs servent aux mises 
 2. Sélectionnez un compte enregistré ou ajoutez un identifiant Apple et terminez la vérification.
 3. Choisissez une version ou importez un IPA. Pour les versions proposées, attendez la copie du fichier de jumelage avant de débrancher l’appareil.
 
-Changez de langue dans **Réglages → Langue**. Sur Mac, ⌘R actualise les appareils. ⌘P ouvre le jumelage, ⇧⌘C les certificats, ⇧⌘A les identifiants d’app et ⌘L les journaux.
+L’anglais est la langue par défaut. Choisissez **Settings → Language** (Paramètres → Langue) pour en changer. La langue enregistrée dans iloader est conservée. Sur Mac, ⌘R actualise les appareils. ⌘P ouvre le jumelage, ⇧⌘C les certificats, ⇧⌘A les identifiants d’app et ⌘L les journaux.
 
 ### Mises à jour automatiques
 
-L’application recherche les versions stables au démarrage. Vous pouvez aussi ouvrir **Réglages → Mise à jour logicielle**. Consultez les notes avant le téléchargement. En l’absence de correctif compatible, NSH récupère l’archive complète.
+L’application recherche les versions stables au démarrage. Vous pouvez aussi ouvrir **Paramètres → Software update**. Consultez les notes avant le téléchargement. En l’absence de correctif compatible, NSH récupère l’archive complète.
 
 ## Questions fréquentes
 

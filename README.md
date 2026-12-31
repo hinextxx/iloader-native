@@ -81,6 +81,8 @@ The updater uses the `.tar.gz` archives, manifest, signature and `.patch` files.
 
 ## Quick start
 
+English is the default. Choose **Settings → Language** to switch. If you used iloader before, your saved language is kept.
+
 1. Unlock your iPhone or iPad. For the first connection, use USB, trust the Mac when prompted and check the selected device.
 2. Select a saved Apple ID or add an account. Complete verification if prompted.
 3. Choose a build or import an IPA. For a bundled installation option, wait for pairing file placement to finish before disconnecting.
