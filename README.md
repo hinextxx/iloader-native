@@ -1,123 +1,123 @@
-<p align="center"><strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
+<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="README.fr.md">Français</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
-<p align="center"><strong>在 Mac 上为 iPhone 和 iPad 签名、安装应用</strong><br><a href="https://github.com/nab138/iloader">iloader</a> 的非官方原生移植版。使用 Rust 与 NSH 构建，保留原版的账户、配对数据和安装流程。</p>
+<p align="center"><strong>Sign and install apps on iPhone and iPad from your Mac</strong><br>An unofficial native port of <a href="https://github.com/nab138/iloader">iloader</a> built with Rust and NSH. Keep your saved accounts, pairing data and familiar installation steps.</p>
 
 <p align="center">
-  <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="最新正式版"></a>
-  <a href="https://github.com/hinextxx/iloader-native/releases"><img src="https://img.shields.io/github/downloads/hinextxx/iloader-native/total?color=087e8b" alt="发布附件累计下载次数"></a>
-  <a href="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml"><img src="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml/badge.svg" alt="构建发布草稿"></a>
+  <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="Latest release"></a>
+  <a href="https://github.com/hinextxx/iloader-native/releases"><img src="https://img.shields.io/github/downloads/hinextxx/iloader-native/total?color=087e8b" alt="Release downloads"></a>
+  <a href="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml"><img src="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml/badge.svg" alt="Draft macOS update"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64%20%7C%20amd64-445774" alt="macOS 14+ · arm64 | amd64"></a>
   <a href="https://github.com/longbridge/nsh"><img src="https://img.shields.io/badge/Rust-NSH-087e8b?logo=rust" alt="Rust + NSH"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-525b70" alt="MIT"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">下载正式版 ↓</a></strong>
-  &nbsp;·&nbsp; <a href="#gallery">界面预览</a>
-  &nbsp;·&nbsp; <a href="#installation">安装指南</a>
-  &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">版本记录</a>
-  &nbsp;·&nbsp; <a href="docs/development.md">开发指南</a>
-  &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/issues">反馈问题</a>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">Download ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#gallery">Screenshots</a>
+  &nbsp;·&nbsp; <a href="#installation">Installation</a>
+  &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">Release notes</a>
+  &nbsp;·&nbsp; <a href="docs/development.md">Development</a>
+  &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/issues">Report an issue</a>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/zh/home-dark.png">
-  <img src="docs/images/zh/home-light.png" width="100%" alt="主窗口中已选中通过 USB 连接的 iPhone，可直接选择稳定版、Nightly 或本地 IPA">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/home-dark.png">
+  <img src="docs/images/en/home-light.png" width="100%" alt="A USB-connected iPhone is selected for a stable build, a nightly build or a local IPA">
 </picture>
 
-## 功能亮点
+## Highlights
 
-| 功能 | 使用方式 |
+| Feature | What you can do |
 | --- | --- |
-| **一键安装** | 选择 SideStore 或 LiveContainer + SideStore 的稳定版、Nightly，也可以导入本地 IPA。应用会使用当前账户签名并安装到选中的设备。 |
-| **下载进度** | 查看已下载大小、速度和预计剩余时间。遇到断流可重试，下载期间可以取消。签名和设备安装分别显示实际进度。 |
-| **本地缓存** | 每次先核对云端版本，再校验本地 IPA。版本一致便跳过重复下载，各产品的稳定版和 Nightly 独立缓存。 |
-| **账户与设备** | 使用已有的 Apple ID 登录，支持双重验证。刷新 USB 和网络设备，管理配对文件、证书与 App ID。 |
-| **原生界面** | AppKit 窗口与系统文件选择器，支持深浅色、键盘快捷键和多语言。运行时无需 WebView。 |
-| **软件更新** | NSH 验证签名，按 Mac 芯片类型选择更新。优先下载可用的增量补丁，安装时间由你选择。 |
+| **Installation** | Install a stable or nightly build of SideStore or LiveContainer + SideStore, or sign and install a local IPA for the selected device. |
+| **Live progress** | See bytes transferred, speed and estimated time remaining. Cancel or retry a download, then follow signing and installation separately. |
+| **Download cache** | Reuse a verified local IPA when it matches the current remote release. Stable and nightly builds are cached separately for each product. |
+| **Accounts and devices** | Sign in with a saved Apple ID, handle two-factor authentication, refresh USB and network devices, and manage pairing files, certificates and App IDs. |
+| **Native interface** | AppKit windows, system file pickers, keyboard shortcuts, dark mode and multiple languages. No WebView required. |
+| **Software updates** | NSH verifies signed updates for your Mac’s architecture and downloads a delta when available. Choose when to install. |
 
 <a name="gallery"></a>
 
-## 界面预览
+## Screenshots
 
-以下是 macOS 实际运行界面，账户、设备和进度均为模拟数据。点击图片查看原图。
+These macOS windows use simulated accounts, devices and progress. Select an image to view it at full size.
 
 <table>
   <tr>
-    <td width="50%" align="center"><strong>安装进度 · 下载速度与剩余时间</strong><br>
-      <a href="docs/images/zh/progress-dark.png"><img src="docs/images/zh/progress-dark.png" width="100%" alt="安装进度 · 下载速度与剩余时间"></a>
+    <td width="50%" align="center"><strong>Installation · Speed and time remaining</strong><br>
+      <a href="docs/images/en/progress-dark.png"><img src="docs/images/en/progress-dark.png" width="100%" alt="Installation · Speed and time remaining"></a>
     </td>
-    <td width="50%" align="center"><strong>下载缓存 · 版本与占用空间</strong><br>
-      <a href="docs/images/zh/cache-light.png"><img src="docs/images/zh/cache-light.png" width="100%" alt="下载缓存 · 版本与占用空间"></a>
+    <td width="50%" align="center"><strong>Cache · Versions and disk usage</strong><br>
+      <a href="docs/images/en/cache-light.png"><img src="docs/images/en/cache-light.png" width="100%" alt="Cache · Versions and disk usage"></a>
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center"><strong>配对文件 · 选择目标应用</strong><br>
-      <a href="docs/images/zh/pairing-light.png"><img src="docs/images/zh/pairing-light.png" width="100%" alt="配对文件 · 选择目标应用"></a>
+    <td width="50%" align="center"><strong>Pairing · Select target apps</strong><br>
+      <a href="docs/images/en/pairing-light.png"><img src="docs/images/en/pairing-light.png" width="100%" alt="Pairing · Select target apps"></a>
     </td>
-    <td width="50%" align="center"><strong>App ID · 查看标识符与剩余配额</strong><br>
-      <a href="docs/images/zh/app_ids-dark.png"><img src="docs/images/zh/app_ids-dark.png" width="100%" alt="App ID · 查看标识符与剩余配额"></a>
+    <td width="50%" align="center"><strong>App IDs · Identifiers and available quota</strong><br>
+      <a href="docs/images/en/app_ids-dark.png"><img src="docs/images/en/app_ids-dark.png" width="100%" alt="App IDs · Identifiers and available quota"></a>
     </td>
   </tr>
 </table>
 
 <a name="installation"></a>
 
-## 下载与安装
+## Download and install
 
-从[最新正式版](https://github.com/hinextxx/iloader-native/releases/latest)选择与你的 Mac 匹配的 **DMG**。在苹果菜单的“关于本机”中查看芯片或处理器。
+Choose the **DMG** for your Mac from the [latest release](https://github.com/hinextxx/iloader-native/releases/latest). Check the chip or processor under Apple menu → About This Mac.
 
-| Mac | 最低系统 | 安装包文件名结尾 |
+| Mac | Minimum OS | Filename suffix |
 | --- | --- | --- |
-| Apple Silicon（M 系列） | macOS 14 | `-macos-arm64.dmg` |
+| Apple Silicon (M series) | macOS 14 | `-macos-arm64.dmg` |
 | Intel | macOS 14 | `-macos-amd64.dmg` |
 
-1. 双击打开 DMG，把 **iloader-native** 拖到右侧的 **Applications（应用程序）** 文件夹。
-2. 推出磁盘映像，退出原版 iloader，然后从“应用程序”启动。
-3. 当前版本使用 ad hoc 签名，未经 Apple 公证。若系统拦截，请先确认下载来源，再按 macOS 的“隐私与安全性”提示操作。
+1. Open the DMG and drag **iloader-native** to the **Applications** folder on the right.
+2. Eject the disk image, quit the original iloader and launch the app from Applications.
+3. This build is ad hoc signed and has not been notarized by Apple. If macOS blocks it, verify the source before following the instructions under Privacy & Security.
 
-首次发布前可以[从源码运行](docs/development.md)。同一版本中的 `.tar.gz`、清单、签名和 `.patch` 供自动更新使用。
+The updater uses the `.tar.gz` archives, manifest, signature and `.patch` files.
 
-## 快速上手
+## Quick start
 
-1. 解锁 iPhone 或 iPad，首次连接建议使用 USB。按设备提示信任这台电脑，确认窗口右上角的设备名称。
-2. 选择已保存的 Apple ID 或添加账户，按提示完成验证。
-3. 选择要安装的版本或导入 IPA。安装预置应用时等待配对文件放置完成，再断开设备。
+1. Unlock your iPhone or iPad. For the first connection, use USB, trust the Mac when prompted and check the selected device.
+2. Select a saved Apple ID or add an account. Complete verification if prompted.
+3. Choose a build or import an IPA. For a bundled installation option, wait for pairing file placement to finish before disconnecting.
 
-按 ⌘R 刷新设备，⌘P 管理配对文件，⇧⌘C 管理证书，⇧⌘A 查看 App ID，⌘L 查看日志。
+Use ⌘R to refresh devices, ⌘P for pairing, ⇧⌘C for certificates, ⇧⌘A for App IDs and ⌘L for logs.
 
-### 自动更新
+### Automatic updates
 
-启动时应用在后台检查更新。也可以打开“设置 → 软件更新 → 检查更新”。查看版本说明后开始下载，完成后可立即安装并重启，或留到退出时安装。若当前版本没有匹配的补丁，NSH 会使用完整归档。应用更新只针对 iloader-native。
+The app checks in the background at startup. You can also use **Settings → Software update → Check for updates**. Review the version and release notes before downloading. Install and restart immediately, or install when you quit. NSH can download the complete archive when a matching patch is unavailable. This updates iloader-native itself.
 
-## 常见问题
+## FAQ
 
-**需要迁移原版的数据吗？**
+**Do I need to migrate my data?**
 
-两个应用读写同一份设置、已保存账户和配对数据。请勿同时运行。删除账户或配对信息也会影响原版。首次访问钥匙串时 macOS 可能要求确认，重启后仍需登录。
+Both apps share preferences, saved accounts and pairing data. Run one at a time. Deleting a login or pairing affects both. macOS may request Keychain access and you still need to sign in after restarting.
 
-**已经缓存，为什么还要联网？**
+**Why does a cached build need a network connection?**
 
-同一个 Nightly 标签的文件可能变化。程序会核对云端附件和本地摘要，确认一致后复用原始 IPA，再按当前账户和设备签名。可在“设置 → 下载缓存”中查看和清理。
+The file behind a nightly tag can change. The app checks the release and local digest before reusing an IPA, then signs it for the current account and device. Review or clear files under Settings → Download Cache.
 
-**反馈问题时要附上什么？**
+**What should I include in a bug report?**
 
-请注明 macOS 版本、芯片、应用版本和复现步骤。分享日志或截图前遮盖邮箱、设备标识、路径和凭据。请勿上传配对文件。
+Include the macOS version, chip, app version and steps to reproduce. Redact emails, device IDs, paths and credentials in screenshots and logs. Keep pairing files private.
 
-## 技术栈与本地存储
+## Technology and local storage
 
-界面使用 [NSH](https://nsh.dev/) 与 [shadcn-nsh](https://github.com/aningdev/shadcn-nsh)，TSX 编译为 QuickJS 字节码。账户、设备和签名功能沿用上游 Rust 模块。
+[NSH](https://nsh.dev/) and [shadcn-nsh](https://github.com/aningdev/shadcn-nsh) render the interface from TSX compiled to QuickJS bytecode. The Rust modules for accounts, devices and signing come from upstream.
 
-| 数据 | 位置 |
+| Data | Location |
 | --- | --- |
-| 原版账户、偏好及配对 | `~/Library/Application Support/me.nabdev.iloader/` |
-| 登录凭据 | 默认由 macOS 钥匙串的 `iloader` 服务管理 |
-| 已校验的 IPA | `~/Library/Caches/app.iloader.native.community/downloads/` |
+| Accounts, preferences and pairing | `~/Library/Application Support/me.nabdev.iloader/` |
+| Credentials | macOS Keychain service `iloader` by default |
+| Verified IPAs | `~/Library/Caches/app.iloader.native.community/downloads/` |
 
-## 从源码运行
+## Build from source
 
-在 Mac 上安装 NSH 0.12.0、Rust、Python 3 和 Xcode 命令行工具。
+Install NSH 0.12.0, Rust, Python 3 and Xcode Command Line Tools on macOS.
 
 ```sh
 git clone https://github.com/hinextxx/iloader-native.git
@@ -126,14 +126,14 @@ cd iloader-native
 ./scripts/dev.sh launch
 ```
 
-构建和测试见[开发指南](docs/development.md)，DMG 打包和签名更新见[发布指南](docs/releasing.md)。
+See the [development guide](docs/development.md) and [release guide](docs/releasing.md) for tests, DMG packaging and signed updates.
 
 ## Star History
 
 [![Star History](https://api.star-history.com/chart?repos=hinextxx/iloader-native&type=date)](https://star-history.com/#hinextxx/iloader-native&type=date)
 
-## 致谢与许可
+## Credits and license
 
-感谢 [nab138/iloader 2.4.8](https://github.com/nab138/iloader/tree/78dc66b5fdc5dcc18b67712b0802e718c61c610f) 及[翻译贡献者](https://github.com/nab138/iloader#credits)。本项目独立维护，原版图标由 [Transistor](https://github.com/transistor-exe) 设计。
+Thanks to [nab138/iloader 2.4.8](https://github.com/nab138/iloader/tree/78dc66b5fdc5dcc18b67712b0802e718c61c610f) and its [translators](https://github.com/nab138/iloader#credits). This port is maintained independently. [Transistor](https://github.com/transistor-exe) designed the original icon.
 
-源代码采用 [MIT 许可](LICENSE)。组件翻译见 [shadcn-nsh 许可](LICENSE-SHADCN)，名称与图标另受[品牌使用说明](LICENSE-BRANDING)约束。
+Source code is available under the [MIT license](LICENSE). See the [shadcn-nsh license](LICENSE-SHADCN) for component translations and the [branding notice](LICENSE-BRANDING) for the name and artwork.

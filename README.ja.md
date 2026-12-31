@@ -1,4 +1,4 @@
-<p align="center"><a href="README.md">简体中文</a> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="README.fr.md">Français</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
 <p align="center"><strong>Mac から iPhone と iPad にアプリを署名してインストール</strong><br>Rust と NSH を使った <a href="https://github.com/nab138/iloader">iloader</a> の非公式ネイティブ移植版です。保存したアカウント、ペアリング情報、従来の操作手順を引き継げます。</p>
@@ -77,7 +77,7 @@ Apple メニューの「この Mac について」でチップまたはプロセ
 2. ディスクイメージを取り出し、元の iloader を終了してから「アプリケーション」で起動します。
 3. このビルドはアドホック署名を使用し、Apple の公証を受けていません。起動がブロックされた場合は配布元を確認したうえで「プライバシーとセキュリティ」の案内に従ってください。
 
-初回リリース前は[ソースからビルド](docs/development.md)できます。`.tar.gz`、マニフェスト、署名、`.patch` は自動更新用です。
+`.tar.gz`、マニフェスト、署名、`.patch` は自動更新用です。
 
 ## 使い方
 
