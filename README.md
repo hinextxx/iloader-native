@@ -1,7 +1,7 @@
 <p align="center"><strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
-<p align="center"><strong>在 Mac 上为 iPhone 和 iPad 签名、安装应用</strong><br><a href="https://github.com/nab138/iloader">iloader</a> 的非官方原生移植版。使用 Rust 与 NSH 构建，保留原版的账户、配对数据和安装流程。</p>
+<p align="center"><strong>在 Mac 或 Windows 电脑上为 iPhone 和 iPad 签名、安装应用</strong><br><a href="https://github.com/nab138/iloader">iloader</a> 的非官方原生移植版。使用 Rust 与 NSH 构建，保留原版的账户、配对数据和安装流程。</p>
 
 <p align="center">
   <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="最新正式版"></a>
@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">下载正式版 ↓</a></strong>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">下载 macOS 正式版 ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#windows-preview">Windows x64 预览版</a>
   &nbsp;·&nbsp; <a href="#gallery">界面预览</a>
   &nbsp;·&nbsp; <a href="#installation">安装指南</a>
   &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">版本记录</a>
@@ -34,8 +35,8 @@
 | **下载进度** | 查看已下载大小、速度和预计剩余时间。遇到断流可重试，下载期间可以取消。签名和设备安装分别显示实际进度。 |
 | **本地缓存** | 每次先核对云端版本，再校验本地 IPA。版本一致便跳过重复下载，各产品的稳定版和 Nightly 独立缓存。 |
 | **账户与设备** | 使用已有的 Apple ID 登录，支持双重验证。刷新 USB 和网络设备，管理配对文件、证书与 App ID。 |
-| **原生界面** | AppKit 窗口与系统文件选择器，支持深浅色、键盘快捷键和多语言。运行时无需 WebView。 |
-| **软件更新** | NSH 验证签名，按 Mac 芯片类型选择更新。优先下载可用的增量补丁，安装时间由你选择。 |
+| **原生界面** | 使用原生窗口与系统文件选择器，支持深浅色、键盘快捷键和多语言。运行时无需 WebView。 |
+| **软件更新** | NSH 按系统和处理器架构查找正式版更新并验证签名，优先下载可用的增量补丁。Windows 预览版通过 GitHub Actions 获取。 |
 
 <a name="gallery"></a>
 
@@ -66,6 +67,8 @@
 
 ## 下载与安装
 
+### macOS 正式版
+
 从[最新正式版](https://github.com/hinextxx/iloader-native/releases/latest)选择与你的 Mac 匹配的 **DMG**。在苹果菜单的“关于本机”中查看芯片或处理器。
 
 | Mac | 最低系统 | 安装包文件名结尾 |
@@ -77,7 +80,20 @@
 2. 推出磁盘映像，退出原版 iloader，然后从“应用程序”启动。
 3. 当前版本使用 ad hoc 签名，未经 Apple 公证。若系统拦截，请先确认下载来源，再按 macOS 的“隐私与安全性”提示操作。
 
-首次发布前可以[从源码运行](docs/development.md)。同一版本中的 `.tar.gz`、清单、签名和 `.patch` 供自动更新使用。
+同一版本中的 `.tar.gz`、清单、签名和 `.patch` 供自动更新使用。
+
+<a name="windows-preview"></a>
+
+### Windows x64 预览版
+
+**Windows 尚无正式版。** 测试分支 [`windows-preview`](https://github.com/hinextxx/iloader-native/tree/windows-preview) 提供便携版，每次成功构建的产物保留 **7 天**。
+
+> **请为应用单独建一个空文件夹。** NSH 更新时可能替换安装目录中的全部内容。请把 IPA、配对文件及其他资料放在目录之外。
+
+1. 登录 GitHub，打开 [Windows x64 预览构建](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)，选择最近一次成功运行，在 **Artifacts** 下下载 `windows-x86_64`。
+2. 先解压 GitHub 的外层 ZIP，再将其中的 `iloader-native-版本号-windows-x86_64.zip` **完整解压**到一个新的可写目录。保留 `iloader-native.exe` 旁边的 `nsh/` 子目录。
+3. 安装 [iTunes](https://apple.co/ms) 或 [Apple 设备](https://apps.microsoft.com/detail/9np83lwlpz9k)。用 USB 数据线连接并解锁设备，按提示轻点“信任”。如果 iTunes 无法识别设备，请检查 Windows 的 Apple Mobile Device Service 是否正在运行，参阅 [Apple 的重启指南](https://support.apple.com/zh-cn/102347)。
+4. 退出原版 iloader，在解压后的 `iloader-native` 文件夹中运行 `iloader-native.exe`。确认设备已在 iTunes 或“Apple 设备”中显示后，按 `Ctrl+R` 刷新。
 
 ## 快速上手
 
@@ -85,11 +101,21 @@
 2. 选择已保存的 Apple ID 或添加账户，按提示完成验证。
 3. 选择要安装的版本或导入 IPA。安装预置应用时等待配对文件放置完成，再断开设备。
 
-按 ⌘R 刷新设备，⌘P 管理配对文件，⇧⌘C 管理证书，⇧⌘A 查看 App ID，⌘L 查看日志。
+| 操作 | macOS | Windows |
+| --- | --- | --- |
+| 刷新设备 | ⌘R | `Ctrl+R` |
+| 管理配对文件 | ⌘P | `Ctrl+P` |
+| 管理证书 | ⇧⌘C | `Ctrl+Shift+C` |
+| 查看 App ID | ⇧⌘A | `Ctrl+Shift+A` |
+| 查看日志 | ⌘L | `Ctrl+L` |
+
+在 Windows 上，单按 `Alt` 或 `F10` 可打开菜单栏。“帮助”菜单提供设备支持链接和软件更新入口。
 
 ### 自动更新
 
-启动时应用在后台检查更新。也可以打开“设置 → 软件更新 → 检查更新”。查看版本说明后开始下载，完成后可立即安装并重启，或留到退出时安装。若当前版本没有匹配的补丁，NSH 会使用完整归档。应用更新只针对 iloader-native。
+启动时应用在后台检查 iloader-native 正式版更新，也可打开“设置 → 软件更新 → 检查更新”。若有匹配的更新且安装目录可写，可查看说明、下载并选择立即重启安装或退出时安装。若没有匹配的补丁，NSH 会使用完整归档。无法自动安装时，应用会提供手动下载入口。
+
+应用内更新不会拉取 Actions 构建。要更新 [Windows 预览版](#windows-preview)，请退出应用，重新下载并解压到新的可写目录。
 
 ## 常见问题
 
@@ -103,17 +129,17 @@
 
 **反馈问题时要附上什么？**
 
-请注明 macOS 版本、芯片、应用版本和复现步骤。分享日志或截图前遮盖邮箱、设备标识、路径和凭据。请勿上传配对文件。
+请注明系统版本、处理器架构、应用版本和复现步骤。Windows 预览版请附上对应的 Actions 运行链接。分享日志或截图前遮盖邮箱、设备标识、路径和凭据。请勿上传配对文件。
 
 ## 技术栈与本地存储
 
 界面使用 [NSH](https://nsh.dev/) 与 [shadcn-nsh](https://github.com/aningdev/shadcn-nsh)，TSX 编译为 QuickJS 字节码。账户、设备和签名功能沿用上游 Rust 模块。
 
-| 数据 | 位置 |
-| --- | --- |
-| 原版账户、偏好及配对 | `~/Library/Application Support/me.nabdev.iloader/` |
-| 登录凭据 | 默认由 macOS 钥匙串的 `iloader` 服务管理 |
-| 已校验的 IPA | `~/Library/Caches/app.iloader.native.community/downloads/` |
+| 数据 | macOS | Windows |
+| --- | --- | --- |
+| 原版账户、偏好及配对 | `~/Library/Application Support/me.nabdev.iloader/` | `%APPDATA%\me.nabdev.iloader` |
+| 登录凭据（默认） | macOS 钥匙串的 `iloader` 服务 | Windows 凭据管理器 |
+| 已校验的 IPA | `~/Library/Caches/app.iloader.native.community/downloads/` | `%LOCALAPPDATA%\app.iloader.native.community\downloads` |
 
 ## 从源码运行
 
@@ -126,7 +152,7 @@ cd iloader-native
 ./scripts/dev.sh launch
 ```
 
-构建和测试见[开发指南](docs/development.md)，DMG 打包和签名更新见[发布指南](docs/releasing.md)。
+Windows x64 的工具链和构建步骤见[预览版工作流](.github/workflows/windows.yml)及[构建脚本](scripts/windows.py)。构建和测试见[开发指南](docs/development.md)，DMG 打包和签名更新见[发布指南](docs/releasing.md)。
 
 ## Star History
 

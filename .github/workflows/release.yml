@@ -1,4 +1,4 @@
-name: Draft macOS update
+name: Draft desktop update
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: macos-update-${{ github.ref }}
+  group: desktop-update-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -25,8 +25,12 @@ jobs:
         run: |
           echo "hosted=$HOSTED" >> "$GITHUB_OUTPUT"
           if [[ "$HOSTED" != true ]]; then
-            echo "Local signing selected. Download both build artifacts and sign the NSH manifest before publishing." >> "$GITHUB_STEP_SUMMARY"
+            echo "Local signing selected. Download all three build artifacts and sign the NSH manifest before publishing." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  windows:
+    if: github.repository == 'hinextxx/iloader-native' && github.event.created && !github.event.deleted
+    uses: ./.github/workflows/windows.yml
 
   build:
     if: github.repository == 'hinextxx/iloader-native' && github.event.created && !github.event.deleted
@@ -142,7 +146,7 @@ jobs:
 
   # A fresh runner keeps the signing key out of build tools and dependency scripts.
   sign:
-    needs: [build, signing]
+    needs: [build, windows, signing]
     if: needs.signing.outputs.hosted == 'true'
     runs-on: macos-15
     timeout-minutes: 20
@@ -166,7 +170,11 @@ jobs:
           pattern: macos-*
           merge-multiple: true
           path: ${{ runner.temp }}/app
-      - name: Require the most recent stable release's signed macOS archives
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: windows-x86_64
+          path: ${{ runner.temp }}/app
+      - name: Require the most recent stable release's signed archives
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -193,8 +201,14 @@ jobs:
                 exit 1
               fi
             done
+            # v0.1.0 predates Windows. Never infer this from a missing ZIP.
+            if jq -e '.platforms | has("windows-x86_64")' "$base/latest.json" >/dev/null; then
+              win="iloader-native-$previous-windows-x86_64.zip"
+              gh release download "v$previous" --repo "$GITHUB_REPOSITORY" --dir "$base" --pattern "$win"
+              [[ -f "$base/$win" && -s "$base/$win" && ! -L "$base/$win" ]]
+            fi
           fi
-      - name: Verify the previous release, generate both deltas and sign one manifest
+      - name: Verify the previous release, generate per-platform deltas and sign one manifest
         shell: bash
         env:
           NSH_UPDATE_SECRET: ${{ secrets.NSH_UPDATE_SECRET }}
@@ -207,6 +221,7 @@ jobs:
           prefix="$RUNNER_TEMP/app/iloader-native-${GITHUB_REF_NAME#v}-macos"
           python3 -I -B scripts/release-manifest.py --tag "$GITHUB_REF_NAME" \
             --app "$prefix-aarch64.tar.gz" --app "$prefix-x86_64.tar.gz" \
+            --app "$RUNNER_TEMP/app/iloader-native-${GITHUB_REF_NAME#v}-windows-x86_64.zip" \
             --out "$RUNNER_TEMP/verified" "$@"
       - name: Include both Finder installers with the NSH assets
         shell: bash

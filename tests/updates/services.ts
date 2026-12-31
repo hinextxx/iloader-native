@@ -9,6 +9,7 @@ let checks = 0;
 let downloads = 0;
 let schedules = 0;
 let restarts = 0;
+export const folder = { safe: true, changeDuringDownload: false };
 
 installMock({
   initialize: () => ({ preferences: { lang: "en" }, keyringAvailable: true }),
@@ -19,6 +20,7 @@ installMock({
   has_stored_rppairing: () => true,
   set_selected_device: () => wait(850),
   install_sidestore_operation: () => wait(1800),
+  windows_update_safe: () => folder.safe,
   openUrl: ({ url }) => {
     if (url !== "https://github.com/hinextxx/iloader-native/releases/tag/v0.2.0") throw new Error("Unexpected release URL");
     throw new Error("Browser unavailable");
@@ -52,7 +54,8 @@ installMock({
     await pause(900);
     progress?.({ received: 8_000_000, total: 20_000_000 });
     await pause(2200);
-    if (attempt === 1) throw new Error("Connection lost");
+    if (attempt === 1 && platform.os !== "windows") throw new Error("Connection lost");
+    if (folder.changeDuringDownload) folder.safe = false;
     progress?.({ received: 20_000_000, total: 20_000_000 });
   },
   installOnQuit: async () => {

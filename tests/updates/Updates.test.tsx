@@ -65,7 +65,7 @@ test("manual checks handle network errors, current builds and manual installatio
   await app.waitFor("Browser unavailable");
 });
 
-test("Windows offers a portable x64 ZIP only when the runtime cannot self-install", async () => {
+test("Windows offers a portable x64 ZIP when the runtime cannot self-install", async () => {
   const app = await review("windows");
   expect(app.shows("Download update")).toBe(true);
   expect(app.texts().some(text => text.includes("Windows x64 ZIP"))).toBe(false);
@@ -78,6 +78,46 @@ test("Windows offers a portable x64 ZIP only when the runtime cannot self-instal
   expect(app.texts().some(text => text.includes(".dmg"))).toBe(false);
   await app.press("Open release page");
   await app.waitFor("Browser unavailable");
+});
+
+test("Windows checks for personal files before downloading and opens the manual release", async () => {
+  const app = await open("./Mixed.tsx", { platform: "windows", width: 900, height: 1250, clock: {} });
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350);
+  await app.press("Update to 0.2.0");
+  await app.press("Download update");
+  await app.waitFor("Open release page");
+  expect(app.texts().some(t => t.includes("Automatic update stopped"))).toBe(true);
+  expect(app.texts().some(t => t.includes("new, empty folder"))).toBe(true);
+  expect(app.shows("Download update")).toBe(false);
+  expect(app.shows("Install and restart")).toBe(false);
+  await app.press("Open release page");
+  await app.waitFor("Browser unavailable");
+  expect(app.texts().some(t => t.includes("Automatic update stopped"))).toBe(true);
+});
+
+test("Windows checks the folder again after download and before restarting", async () => {
+  const app = await open("./Changed.tsx", { platform: "windows", width: 900, height: 1250, clock: {} });
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350);
+  await app.press("Update to 0.2.0");
+  await app.press("Download update");
+  await app.waitFor("Install and restart");
+  expect(app.shows("Install on quit")).toBe(false);
+  await app.press("Install and restart");
+  await app.waitFor("Open release page");
+  expect(app.shows("Install and restart")).toBe(false);
+  expect(app.shows("Install on quit")).toBe(false);
+});
+
+test("Windows with a dedicated folder can install and restart", async () => {
+  const app = await review("windows");
+  await app.press("Download update");
+  await app.waitFor("Install and restart");
+  await app.press("Install and restart");
+  await app.waitFor("Restart denied");
+  await app.press("Retry");
+  await app.waitFor("Installing and restarting…");
 });
 
 test("startup check stays in the background during pairing, login and installation", async () => {

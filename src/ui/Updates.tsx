@@ -102,6 +102,9 @@ export function UpdateSettings() {
             <Hint text={t("update.manual_dmg")} />
           </If>
           <If when={platform.os === "windows" && !release()?.canInstall}>
+            <If when={update().unsafeFolder}>
+              <Text class="text-sm font-medium text-destructive">{t("update.unsafe_folder")}</Text>
+            </If>
             <Hint text={t("update.manual_zip")} />
           </If>
           <If when={!update().failure}>
@@ -115,7 +118,7 @@ export function UpdateSettings() {
           <If when={update().failure?.task !== "restart"}>
             <Action label={t("update.restart")} disabled={nativeBusy()} onPress={() => install("restart")} />
           </If>
-          <If when={phase() === "ready" && update().failure?.task !== "schedule"}>
+          <If when={platform.os !== "windows" && phase() === "ready" && update().failure?.task !== "schedule"}>
             <Action label={t("update.on_quit")} variant="outline" disabled={nativeBusy()}
               onPress={() => install("schedule")} />
           </If>

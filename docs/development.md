@@ -1,18 +1,20 @@
 # iloader-native 开发指南
 
-本项目是 [nab138/iloader 2.4.8](https://github.com/nab138/iloader/tree/78dc66b5fdc5dcc18b67712b0802e718c61c610f) 的非官方移植，当前开发目标是 macOS。界面由 [NSH](https://nsh.dev/) 的 AppKit 宿主和 [shadcn-nsh](https://github.com/aningdev/shadcn-nsh/tree/23228df30548d5f4091907dc483360e3c13400c4) 组件渲染。TSX 编译为本地 QuickJS 字节码，运行独立应用无需浏览器、WebView 或开发服务器。
+本项目是 [nab138/iloader 2.4.8](https://github.com/nab138/iloader/tree/78dc66b5fdc5dcc18b67712b0802e718c61c610f) 的非官方移植。macOS 和 Windows x64 共用 Rust 后端与 [shadcn-nsh](https://github.com/aningdev/shadcn-nsh/tree/23228df30548d5f4091907dc483360e3c13400c4) 组件，由 [NSH](https://nsh.dev/) 的 AppKit 和 Windows 宿主分别渲染。TSX 编译为本地 QuickJS 字节码，运行独立应用无需浏览器、WebView 或开发服务器。
 
 ## 运行
 
-下文用 `$work` 表示独立的工作目录。构建后的应用位于 `$work/build/iloader-native.app`。先退出原版，再打开此应用。按原版流程连接设备、登录 Apple ID，选择设备后安装 SideStore、LiveContainer + SideStore 或导入 IPA。管理区提供配对文件、开发证书及 App ID 操作，设置区提供语言、Anisette、钥匙串和日志选项。
+下文用 `$work` 表示独立的工作目录。macOS 应用位于 `$work/build/iloader-native.app`，Windows ZIP 位于 `$work/artifacts`。先退出原版，再打开此应用。按原版流程连接设备、登录 Apple ID，选择设备后安装 SideStore、LiveContainer + SideStore 或导入 IPA。管理区提供配对文件、开发证书及 App ID 操作，设置区提供语言、Anisette、钥匙串和日志选项。
 
-| 操作 | macOS 快捷键 |
-| --- | --- |
-| 管理配对文件 | ⌘P |
-| 刷新设备 | ⌘R |
-| 证书 | ⇧⌘C |
-| App ID | ⇧⌘A |
-| 查看日志 | ⌘L |
+| 操作 | macOS | Windows |
+| --- | --- | --- |
+| 管理配对文件 | ⌘P | Ctrl+P |
+| 刷新设备 | ⌘R | Ctrl+R |
+| 证书 | ⇧⌘C | Ctrl+Shift+C |
+| App ID | ⇧⌘A | Ctrl+Shift+A |
+| 查看日志 | ⌘L | Ctrl+L |
+
+Windows 下按 Alt 或 F10 可打开菜单。设备连接依赖 Apple 移动设备服务，建议先在 Apple 设备或 iTunes 中确认 USB 连接和信任状态。
 
 ### 下载与安装
 
@@ -20,7 +22,7 @@
 
 连接超时为 12 秒，连续 30 秒未收到数据会触发读取超时。只要持续收到数据，大文件可以继续下载。遇到超时、断流、临时服务错误或包校验失败时最多尝试三次。下载阶段可以取消，取消或失败后可以重试原版本。更换 Apple ID 或设备后需要重新选择安装项。签名及安装不会自动重试。
 
-独立应用的本地缓存位于 `~/Library/Caches/app.iloader.native.community/downloads/`。通过开发脚本启动时使用 `$work/cache/downloads/`。SideStore 和 LiveContainer + SideStore 的稳定版、Nightly 分别保留最近一份完整的原始 IPA。
+macOS 下载缓存位于 `~/Library/Caches/app.iloader.native.community/downloads/`，Windows 使用 `%LOCALAPPDATA%\app.iloader.native.community\downloads`。开发脚本隔离测试时使用 `$work/cache/downloads/`。SideStore 和 LiveContainer + SideStore 的稳定版、Nightly 分别保留最近一份完整的原始 IPA。
 
 - 每次都先查询 GitHub Release。优先比较 SHA-256，没有发布摘要时比较版本、附件 ID、更新时间和大小。复用前再次核对本地文件的大小、SHA-256 和 IPA 结构。Nightly 的标签相同也可能有新包。
 - 查询限流或超时后使用原版下载地址。如果服务器提供强 ETag，会发起条件请求。不能确认云端版本时不会默认安装旧包。关闭网络不能用缓存绕过在线检查。
@@ -29,7 +31,7 @@
 
 ### 现有数据
 
-独立应用和交互式启动均使用原版的 `~/Library/Application Support/me.nabdev.iloader/`。无需导入或转换。两个版本会读写同一份数据，避免同时运行。删除登录、重置状态或删除配对也会影响原版。
+macOS 沿用 `~/Library/Application Support/me.nabdev.iloader/`，Windows 沿用 `%APPDATA%\me.nabdev.iloader` 和 Windows 凭据管理器。同一系统用户下无需导入或转换。两个版本会读写同一份数据，避免同时运行。删除登录、重置状态或删除配对也会影响原版。两台电脑间不会自动同步。
 
 - `data.json` 的 `ids` 保存登录名列表。原版账户密码仍由系统钥匙串的 `iloader` 服务管理。新签名的可执行文件可能触发 macOS 的访问确认。原版只在内存中持有在线会话，重新启动后需要再次登录，Apple 也可能要求双重验证。
 - `preferences.json` 保留原有键名和未知字段。解析失败时拒绝覆盖文件。切换语言、服务器等偏好会写回同一文件。
@@ -49,6 +51,22 @@
 | 设置与日志 | 预置和自定义 Anisette、重置、语言、钥匙串、日志分级和复制。偏好读取失败可以重试，读取成功前不会自动配对。见 `tests/pages`、`tests/native` 和 `tests/visual`。 |
 
 ## 构建和测试
+
+### Windows x64
+
+使用 64 位 Windows、PowerShell 7、Python 3.12 或更高版本、Rust 1.100.0 的 MSVC x64 工具链、Visual Studio C++ 生成工具及 Windows SDK、LLVM、NASM、curl 和 NSH 0.12.0。将 `nsh.exe` 和相关工具加入 PATH。首次构建需要联网。以下命令在项目根目录执行。
+
+```powershell
+$env:ILOADER_WORK_DIR = Join-Path $env:LOCALAPPDATA 'iloader-native-dev'
+python -B scripts/windows.py ci
+./scripts/test-windows.ps1
+```
+
+可单独运行 `check`、`test` 或 `package`。缓存齐全后可加 `--offline`。使用源码树外的专用目录，脚本会同步覆盖其中的 `build/app`。同一台电脑上的本地构建复用 `build/target` 下的 Debug 产物。Windows 宿主启用 js、svg、updater 和 net，网络后端为更新器提供下载能力。
+
+启动测试从 ZIP 解压到含中文和空格的临时目录，使用虚构的原版账户与偏好，验证主窗口响应、正常退出和文件校验和。真机验收需检查已保存账户、USB 信任和配对、本地只读 IPA、下载缓存复用及签名安装。测试用 IPA 请放在应用目录外。
+
+### macOS
 
 本机使用 NSH 0.12.0、Rust/Cargo、Xcode 命令行工具及 Python 3。部署目标固定为 macOS 14.0，与 NSH 宿主保持一致。使用与 Mac 芯片匹配的原生工具链，每台 Mac 只构建本机架构。打包清单和测试更新还需要 OpenSSL 3。可从 [NSH 的 v0.12.0 发布页](https://github.com/longbridge/nsh/releases/tag/v0.12.0) 获取对应 CLI。
 

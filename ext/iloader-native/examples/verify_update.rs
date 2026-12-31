@@ -1,11 +1,12 @@
-//! Exercise NSH's real manifest, download, delta, and macOS installation
-//! APIs against disposable local app copies. No GitHub or Apple account.
+//! Verify local NSH update fixtures. Windows only stages the two archives.
+//! macOS also installs the patch in a disposable copy and checks its signature.
 use nsh_updater::{Config, Download, delta, install::Installation, platform};
+#[cfg(not(windows))]
+use std::process::Command;
 use std::{
     env, fs,
     io::{self, Read},
     path::{Path, PathBuf},
-    process::Command,
 };
 
 fn check_download(path: &Path, sha: &str, size: Option<u64>) {
@@ -23,9 +24,15 @@ fn check_download(path: &Path, sha: &str, size: Option<u64>) {
 }
 
 fn read_config(app: &Path) -> Vec<u8> {
-    fs::read(app.join("Contents/Resources/nsh/assets/nsh-updater.json")).unwrap()
+    let resources = if cfg!(windows) {
+        app.to_owned()
+    } else {
+        app.join("Contents/Resources")
+    };
+    fs::read(resources.join("nsh/assets/nsh-updater.json")).unwrap()
 }
 
+#[cfg(not(windows))]
 fn check_installed(app: &Path, target: &Path) {
     let expected = delta::base(target, io::sink()).unwrap();
     assert_eq!(delta::base(app, io::sink()).unwrap(), expected);
@@ -46,19 +53,32 @@ fn main() {
     let signature = fs::read(latest.join("latest.json.sig")).unwrap();
     let platform = platform();
     let scratch = tempfile::tempdir().unwrap();
-    let app = scratch.path().join("iloader-native.app");
-    let target = root.join("next/iloader-native.app");
-    assert!(
-        Command::new("/usr/bin/ditto")
-            .arg(root.join("base/iloader-native.app"))
-            .arg(&app)
-            .status()
-            .unwrap()
-            .success()
+    #[cfg(windows)]
+    let (app, target, binary) = (
+        root.join("base/iloader-native"),
+        root.join("next/iloader-native"),
+        "iloader-native.exe",
     );
+    #[cfg(not(windows))]
+    let (app, target, binary) = {
+        let app = scratch.path().join("iloader-native.app");
+        assert!(
+            Command::new("/usr/bin/ditto")
+                .arg(root.join("base/iloader-native.app"))
+                .arg(&app)
+                .status()
+                .unwrap()
+                .success()
+        );
+        (
+            app,
+            root.join("next/iloader-native.app"),
+            "Contents/MacOS/iloader-native",
+        )
+    };
     let bytes = read_config(&app);
     let config = Config::parse(&bytes).unwrap();
-    let exe = app.join("Contents/MacOS/iloader-native");
+    let exe = app.join(binary);
     let installation = Installation::of(&exe, &config.id, &bytes).unwrap();
     assert!(installation.can_install());
     assert!(config.public_key.is_some());
@@ -93,9 +113,21 @@ fn main() {
     )
     .unwrap();
     drop(base);
-    installation.install(&rebuilt).unwrap();
-    check_installed(&app, &target);
-    let current = Config::parse(&read_config(&app)).unwrap();
+    #[cfg(windows)]
+    let current = {
+        // A ZIP patch rebuilds NSH's canonical tar. apply() checked its
+        // digest above. Compute it independently from the expected tree.
+        assert_eq!(delta::tree(&target, io::sink()).unwrap(), patch.result);
+        drop(installation.stage(&rebuilt).unwrap());
+        assert_eq!(installation.delta_base(io::sink()).unwrap(), patch.base);
+        Config::parse(&read_config(&target)).unwrap()
+    };
+    #[cfg(not(windows))]
+    let current = {
+        installation.install(&rebuilt).unwrap();
+        check_installed(&app, &target);
+        Config::parse(&read_config(&app)).unwrap()
+    };
     assert_eq!(current.version, available.version);
     assert!(
         current

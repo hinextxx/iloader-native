@@ -1,7 +1,7 @@
-import { appInfo, locale, signal } from "nsh";
+import { appInfo, locale, platform, signal } from "nsh";
 import * as updater from "nsh/updater";
 import type { AppUpdate, UpdateProgress } from "nsh/updater";
-import { nativeBusy, openUrl, transport } from "./bridge";
+import { invoke, nativeBusy, openUrl, transport } from "./bridge";
 import { hasOpenModal, normalizeError } from "./ui";
 
 type Phase = "idle" | "unavailable" | "checking" | "current" | "available" | "downloading"
@@ -11,6 +11,7 @@ type State = {
   phase: Phase;
   release?: AppUpdate;
   progress?: UpdateProgress;
+  unsafeFolder?: boolean;
   failure?: { task: Task; message: string };
 };
 
@@ -64,20 +65,35 @@ export function releasePage(url: string) {
   return /^(https:\/\/github\.com\/[^/?#]+\/[^/?#]+\/releases\/latest)\/download\//i.exec(url)?.[1];
 }
 
+// Windows replaces the whole portable folder. A failed inspection must
+// leave only the manual release action, including after a download.
+async function checkFolder(release: AppUpdate) {
+  const safe = await invoke<boolean>("windows_update_safe").catch(() => false);
+  if (safe === true) return true;
+  update.set({ phase: "available", release: { ...release, canInstall: false }, unsafeFolder: true });
+  return false;
+}
+
 export async function download() {
   const api = client();
-  const { phase, release } = update();
+  const state = update();
+  const { phase, release } = state;
   if (!api || phase !== "available" || !release || nativeBusy()) return;
   if (!release.canInstall) {
-    update.set({ phase, release });
+    update.set({ ...state, failure: undefined });
     try { await openUrl(releasePage(release.url) ?? release.url); }
-    catch (error) { fail({ phase, release }, "open", error); }
+    catch (error) { fail(state, "open", error); }
     return;
   }
   const controller = new AbortController();
   transfer = controller;
   update.set({ phase: "downloading", release });
   try {
+    if (platform.os === "windows" && !await checkFolder(release)) return;
+    if (controller.signal.aborted) {
+      update.set({ phase, release });
+      return;
+    }
     await api.downloadUpdate(progress => {
       // The runtime may start a full transfer after trying a patch. Use each
       // callback's own extent, including when the total is still unknown.
@@ -95,12 +111,15 @@ export async function download() {
 }
 
 export async function install(task: "restart" | "schedule") {
+  // NSH 0.12 cannot recheck the directory from its deferred quit hook.
+  if (platform.os === "windows" && task === "schedule") return;
   const api = client();
   const state = update();
-  if (!api || !updateOpen() || nativeBusy() ||
+  if (!api || !state.release || !updateOpen() || nativeBusy() ||
       !(state.phase === "ready" || (state.phase === "scheduled" && task === "restart"))) return;
   update.set({ ...state, failure: undefined, phase: task === "restart" ? "restarting" : "scheduling" });
   try {
+    if (platform.os === "windows" && !await checkFolder(state.release)) return;
     if (task === "restart") {
       // Successful desktop restarts end this process without resolving.
       await api.installAndRestart();

@@ -30,7 +30,7 @@ def fetch_tree(cache, name, url, *, sha256=None, revision=None):
         raise SystemExit(f"Missing offline cache for {name}")
     with tempfile.TemporaryDirectory(dir=cache) as scratch:
         archive = Path(scratch) / "download.tar.gz"
-        run("curl.exe", "--proto", "=https", "-fsSL", "--retry", "3", url, "-o", archive)
+        run("curl.exe", "--proto", "=https", "-fsSL", "--retry", "3", "--max-time", "240", url, "-o", archive)
         if sha256 and hashlib.sha256(archive.read_bytes()).hexdigest() != sha256:
             raise SystemExit("Unexpected crate hash")
         with tarfile.open(archive) as bundle:
@@ -53,17 +53,19 @@ def fetch_tree(cache, name, url, *, sha256=None, revision=None):
 def mirror(work, cache):
     base = work / "build/app"
     base.mkdir(parents=True, exist_ok=True)
+    marker = base / ".iloader-mirror"
+    if base.resolve() != base or (not marker.is_file() and any(base.iterdir())):
+        raise SystemExit("Choose an empty, dedicated work directory")
+    marker.touch()
     # Keep the generated workspace and target between runs, but synchronize all app inputs.
     for name in ("App.tsx", "tsconfig.json", "LICENSE", "LICENSE-BRANDING", "LICENSE-SHADCN"):
         shutil.copy2(ROOT / name, base / name)
     for name in ("src", "ext", "assets", "tests", "locales"):
         dest = base / name
         if dest.exists():
-            if not (base / ".iloader-mirror").is_file():
-                raise SystemExit("Choose an empty, dedicated work directory")
             shutil.rmtree(dest)
-        shutil.copytree(ROOT / name, dest, ignore=shutil.ignore_patterns("target", ".nsh", "*.secret", "*.local"))
-    (base / ".iloader-mirror").touch()
+        shutil.copytree(ROOT / name, dest, ignore=shutil.ignore_patterns(
+            "target", ".nsh", "*.secret", "*.local", ".env*", ".DS_Store", "signing", "keys"))
     config = json.loads((ROOT / "nsh.json").read_bytes())
     dep = config["dependencies"]["shadcn-nsh"]
     revision = dep["rev"]
@@ -91,6 +93,7 @@ def configure(work):
     os.environ.update(CARGO_HOME=str(work / "cargo"), CARGO_TARGET_DIR=str(target),
                       CARGO_PROFILE_DEV_DEBUG="0", CARGO_ENCODED_RUSTFLAGS="\x1f".join(flags),
                       CARGO_INCREMENTAL="0" if os.getenv("CI") else "1", RUST_MIN_STACK="268435456",
+                      CARGO_NET_RETRY="5", CARGO_HTTP_TIMEOUT="120",
                       NSH_CACHE=str(cache / "nsh"), XDG_CACHE_HOME=str(cache),
                       TMP=str(work / "tmp"), TEMP=str(work / "tmp"), TMPDIR=str(work / "tmp"),
                       ILOADER_ISOLATED="1", ILOADER_DATA_DIR=str(work / "data"),
@@ -142,14 +145,16 @@ END
 
 
 def package(base, target, config, out):
-    run("nsh", "build", cwd=base)
+    offline = os.getenv("CARGO_NET_OFFLINE") == "true"
+    run("nsh", "build", *(["--offline"] if offline else []), cwd=base)
     manifest = next((p for p in (base / ".nsh/rust-describe", base / ".nsh/rust")
                      if (p / "windows-app/Cargo.toml").is_file()), None)
     if not manifest:
         raise SystemExit("NSH did not generate the Windows Rust workspace")
     res = resource(base, config)
+    # Windows wires the NSH updater to the network backend provided by net.
     run("cargo", "rustc", "--manifest-path", manifest / "Cargo.toml", "-p", RUNNER,
-        "--bin", RUNNER, "--no-default-features", "--features", "js,svg,updater", "--",
+        "--bin", RUNNER, "--no-default-features", "--features", "js,svg,updater,net", "--",
         "-C", f"link-arg={res}", "-C", "link-arg=/INCREMENTAL:NO", "-C", "link-arg=/DEBUG:NONE",
         "-C", "link-arg=/OPT:REF", cwd=base)
     generated = base / ".nsh/out"
@@ -170,14 +175,14 @@ def package(base, target, config, out):
         (resources / "app.json").write_text(json.dumps(runtime), encoding="utf-8")
         (resources / "assets/nsh-updater.json").write_text(
             json.dumps({**identity, **config["updater"]}), encoding="utf-8")
-        with tempfile.TemporaryDirectory(dir=target.parent) as dist:
-            run(sys.executable, "-I", "-B", ROOT / "scripts/release-manifest.py", "--archive-only",
-                "--arch", "x86_64", "--app", app, "--out", dist, "--tag", "v" + config["version"])
-            archive, = Path(dist).glob("*.zip")
-            run(sys.executable, "-I", "-B", ROOT / "scripts/check-privacy.py", archive)
-            out.mkdir(parents=True, exist_ok=True)
-            archive.replace(out / archive.name)
-            print(out / archive.name)
+        dist = Path(scratch) / "archives"
+        # The archive verifier also runs the privacy scanner on the completed ZIP.
+        run(sys.executable, "-I", "-B", ROOT / "scripts/release-manifest.py", "--archive-only",
+            "--arch", "x86_64", "--app", app, "--out", dist, "--tag", "v" + config["version"])
+        archive, = dist.glob("*.zip")
+        out.mkdir(parents=True, exist_ok=True)
+        archive.replace(out / archive.name)
+        print(out / archive.name)
 
 
 def main():

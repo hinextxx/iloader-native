@@ -1,7 +1,7 @@
 <p align="center"><a href="README.md">简体中文</a> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
-<p align="center"><strong>Mac から iPhone と iPad にアプリを署名してインストール</strong><br>Rust と NSH を使った <a href="https://github.com/nab138/iloader">iloader</a> の非公式ネイティブ移植版です。保存したアカウント、ペアリング情報、従来の操作手順を引き継げます。</p>
+<p align="center"><strong>Mac または Windows PC でアプリに署名し、iPhone や iPad にインストール</strong><br>Rust と NSH を使った <a href="https://github.com/nab138/iloader">iloader</a> の非公式ネイティブ移植版です。保存したアカウント、ペアリング情報、従来の操作手順を引き継げます。</p>
 
 <p align="center">
   <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="最新リリース"></a>
@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">ダウンロード ↓</a></strong>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">macOS 正式版をダウンロード ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#windows-preview">Windows x64 プレビュー版</a>
   &nbsp;·&nbsp; <a href="#gallery">画面例</a>
   &nbsp;·&nbsp; <a href="#installation">インストール</a>
   &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">更新履歴</a>
@@ -34,8 +35,8 @@
 | **進捗表示** | ダウンロード量、速度、残り時間を確認できます。ダウンロードのキャンセルと再試行に対応し、署名とインストールの進捗も個別に表示します。 |
 | **ダウンロードキャッシュ** | 最新の配布ファイルと一致する検証済みの IPA を再利用します。アプリごとに安定版と Nightly を区別して保存します。 |
 | **アカウントとデバイス** | 保存した Apple ID、2 ファクタ認証、USB とネットワーク接続、ペアリングファイル、証明書、App ID の管理に対応します。 |
-| **ネイティブ UI** | AppKit のウインドウ、システムのファイル選択画面、キーボードショートカット、ダークモード、多言語表示に対応します。WebView は不要です。 |
-| **アップデート** | NSH が署名を検証し、Mac のチップに対応した差分があれば優先してダウンロードします。インストールのタイミングも選べます。 |
+| **ネイティブ UI** | OS 標準のウインドウとファイル選択画面、キーボードショートカット、ダークモード、多言語表示に対応します。WebView は不要です。 |
+| **アップデート** | NSH が OS とプロセッサに合う正式版の署名を検証し、差分があれば優先してダウンロードします。Windows プレビュー版は GitHub Actions から入手できます。 |
 
 <a name="gallery"></a>
 
@@ -66,6 +67,8 @@ macOS で実際に動作している画面です。アカウント、デバイ�
 
 ## ダウンロードとインストール
 
+### macOS 正式版
+
 Apple メニューの「この Mac について」でチップまたはプロセッサを確認し、[最新リリース](https://github.com/hinextxx/iloader-native/releases/latest)から対応する **DMG** を選んでください。
 
 | Mac | 対応 OS | ファイル名の末尾 |
@@ -77,25 +80,48 @@ Apple メニューの「この Mac について」でチップまたはプロセ
 2. ディスクイメージを取り出し、元の iloader を終了してから「アプリケーション」で起動します。
 3. このビルドはアドホック署名を使用し、Apple の公証を受けていません。起動がブロックされた場合は配布元を確認したうえで「プライバシーとセキュリティ」の案内に従ってください。
 
-初回リリース前は[ソースからビルド](docs/development.md)できます。`.tar.gz`、マニフェスト、署名、`.patch` は自動更新用です。
+`.tar.gz`、マニフェスト、署名、`.patch` は自動更新用です。
+
+<a name="windows-preview"></a>
+
+### Windows x64 プレビュー版
+
+**Windows 正式版はまだ公開されていません。** テスト用の [`windows-preview` ブランチ](https://github.com/hinextxx/iloader-native/tree/windows-preview)でビルドが成功すると、ポータブル版を **7 日間** ダウンロードできます。
+
+> **アプリ専用の空のフォルダを用意してください。** NSH は更新時にインストール先のフォルダ全体を置き換えることがあります。IPA、ペアリングファイル、個人のデータは別の場所に保存してください。
+
+1. GitHub にサインインし、[Windows x64 プレビュー版のワークフロー](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)を開きます。直近の成功した実行を選び、**Artifacts** から `windows-x86_64` をダウンロードします。
+2. GitHub から取得した外側の ZIP を展開します。中にある `iloader-native-<バージョン>-windows-x86_64.zip` の**すべてのファイル**を書き込み可能な新しいフォルダに展開し、`nsh/` サブフォルダは `iloader-native.exe` と同じ場所に残してください。
+3. [iTunes](https://apple.co/ms) または [Apple デバイス](https://apps.microsoft.com/detail/9np83lwlpz9k)をインストールします。データ通信対応の USB ケーブルで接続し、ロックを解除して、確認画面で「信頼」をタップします。iTunes がデバイスを認識しない場合は、Windows の「サービス」で Apple Mobile Device Service が実行中か確認してください。[Apple の再起動手順](https://support.apple.com/ja-jp/102347)も参照できます。
+4. 元の iloader を終了し、展開した `iloader-native` フォルダ内の `iloader-native.exe` を起動します。iTunes または Apple デバイスに端末が表示されたら、`Ctrl+R` で一覧を更新します。
 
 ## 使い方
 
-1. iPhone または iPad のロックを解除します。初回は USB で接続し、画面の指示に従って Mac を信頼してから、選択中のデバイスを確認します。
+1. iPhone または iPad のロックを解除します。初回は USB で接続し、画面の指示に従ってコンピュータを信頼してから、選択中のデバイスを確認します。
 2. 保存済みの Apple ID を選ぶか、アカウントを追加して認証を完了します。
 3. バージョンを選ぶか、IPA を読み込みます。用意されたアプリを選んだ場合は、ペアリングファイルの配置が完了してから接続を解除します。
 
-⌘R でデバイスの更新、⌘P でペアリング、⇧⌘C で証明書、⇧⌘A で App ID、⌘L でログを開けます。
+| 操作 | macOS | Windows |
+| --- | --- | --- |
+| デバイスを更新 | ⌘R | `Ctrl+R` |
+| ペアリングファイルを管理 | ⌘P | `Ctrl+P` |
+| 証明書を管理 | ⇧⌘C | `Ctrl+Shift+C` |
+| App ID を表示 | ⇧⌘A | `Ctrl+Shift+A` |
+| ログを表示 | ⌘L | `Ctrl+L` |
+
+Windows では `Alt` または `F10` でメニューバーを開けます。「ヘルプ」からデバイスのサポート情報とソフトウェアアップデートにアクセスできます。
 
 ### 自動アップデート
 
-起動時にバックグラウンドで更新を確認します。「設定 → ソフトウェアアップデート → アップデートを確認」からも確認できます。変更点を読んでダウンロードしたら、すぐに再起動してインストールするか、終了時にインストールするかを選べます。適切な差分がない場合は完全版を取得します。対象は iloader-native 本体です。
+起動時にバックグラウンドで iloader-native 正式版の更新を確認します。「設定 → ソフトウェアアップデート → アップデートを確認」からも確認できます。対応する更新があり、インストール先に書き込める場合は、変更点を読んでダウンロードした後、すぐに再起動してインストールするか、終了時にインストールするかを選べます。適切な差分がない場合は完全版を取得します。自動インストールができない場合は手動ダウンロード用のリンクが表示されます。
+
+アプリ内の更新機能は Actions のビルドを取得しません。[Windows プレビュー版](#windows-preview)を更新するには、アプリを終了し、最新のプレビュー版をダウンロードして書き込み可能な新しいフォルダに展開してください。
 
 ## よくある質問
 
 **元のアプリからデータを移行する必要はありますか？**
 
-設定、保存済みアカウント、ペアリング情報は共有されます。同時起動は避けてください。アカウントやペアリングの削除は両方に反映されます。キーチェーンへのアクセス許可を求められる場合があり、再起動後は再ログインが必要です。
+設定、保存済みアカウント、ペアリング情報は共有されます。同時起動は避けてください。アカウントやペアリングの削除は両方に反映されます。macOS ではキーチェーンへのアクセス許可を求められることがあります。再起動後は再ログインが必要です。
 
 **キャッシュがあっても通信するのはなぜですか？**
 
@@ -103,17 +129,17 @@ Nightly は同じタグでも内容が変わります。配布ファイルとロ
 
 **不具合の報告には何が必要ですか？**
 
-macOS とアプリのバージョン、チップ、再現手順をお知らせください。画像とログからメールアドレス、デバイス識別子、パス、認証情報を除き、ペアリングファイルは添付しないでください。
+OS とアプリのバージョン、プロセッサの種類、再現手順をお知らせください。Windows プレビュー版の場合は、ダウンロード元の Actions 実行ページのリンクを添えてください。画像とログからメールアドレス、デバイス識別子、パス、認証情報を除き、ペアリングファイルは添付しないでください。
 
 ## 技術構成とデータの保存先
 
 [NSH](https://nsh.dev/) と [shadcn-nsh](https://github.com/aningdev/shadcn-nsh) を使用し、TSX を QuickJS バイトコードに変換しています。アカウント、デバイス、署名処理は元の Rust モジュールを利用しています。
 
-| データ | 保存先 |
-| --- | --- |
-| アカウント、設定、ペアリング | `~/Library/Application Support/me.nabdev.iloader/` |
-| 認証情報 | 標準では macOS キーチェーンの `iloader` サービス |
-| 検証済み IPA | `~/Library/Caches/app.iloader.native.community/downloads/` |
+| データ | macOS | Windows |
+| --- | --- | --- |
+| アカウント、設定、ペアリング | `~/Library/Application Support/me.nabdev.iloader/` | `%APPDATA%\me.nabdev.iloader` |
+| 認証情報（既定） | macOS キーチェーンの `iloader` サービス | Windows 資格情報マネージャー |
+| 検証済み IPA | `~/Library/Caches/app.iloader.native.community/downloads/` | `%LOCALAPPDATA%\app.iloader.native.community\downloads` |
 
 ## ソースからビルド
 
@@ -126,7 +152,7 @@ cd iloader-native
 ./scripts/dev.sh launch
 ```
 
-テストは[開発ガイド](docs/development.md)、DMG の作成と署名付き更新は[リリースガイド](docs/releasing.md)をご覧ください。
+Windows x64 のツールとビルド手順は[プレビュー版のワークフロー](.github/workflows/windows.yml)と[ビルドスクリプト](scripts/windows.py)をご覧ください。テストは[開発ガイド](docs/development.md)、DMG の作成と署名付き更新は[リリースガイド](docs/releasing.md)をご覧ください。
 
 ## Star History
 

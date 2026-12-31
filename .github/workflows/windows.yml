@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-x64-${{ github.ref }}
+  group: windows-x64-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -53,11 +53,46 @@ jobs:
           python -m zipfile -e nsh.zip .
           .\nsh\bin\nsh.exe --version
           "$env:RUNNER_TEMP\nsh\bin" >> $env:GITHUB_PATH
-      - name: Check, test and package the Windows runner
-        run: python -B scripts/windows.py ci
+      - name: Reuse Windows preview dependencies
+        id: dependencies
+        if: github.ref == 'refs/heads/windows-preview'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: &build-cache |
+            ${{ runner.temp }}/il/cargo/registry/cache
+            ${{ runner.temp }}/il/cargo/registry/index
+            ${{ runner.temp }}/il/build/target
+          key: windows-2025-x64-nsh-0.12-${{ env.RUSTUP_TOOLCHAIN }}-${{ hashFiles('ext/iloader-native/Cargo.*', 'scripts/windows.py') }}
+          restore-keys: |
+            windows-2025-x64-nsh-0.12-${{ env.RUSTUP_TOOLCHAIN }}-
+      - name: Check NSH and Rust bindings
+        id: check
+        run: python -B scripts/windows.py check
+      - name: Test UI, backend and data compatibility
+        run: python -B scripts/windows.py test
+      - name: Build, archive and scan the Windows runner
+        id: package
+        if: "!cancelled() && steps.check.outcome == 'success'"
+        run: python -B scripts/windows.py package
+      - name: Apply a signed NSH patch to a disposable Windows copy
+        if: "!cancelled() && steps.package.outcome == 'success'"
+        run: python -B scripts/test-windows-update.py
       - name: Launch the extracted ZIP with isolated test data
+        if: "!cancelled() && steps.package.outcome == 'success'"
         shell: pwsh
         run: ./scripts/test-windows.ps1
+      - name: Keep preview builds incremental across test runs
+        if: "!cancelled() && github.ref == 'refs/heads/windows-preview' && steps.dependencies.outputs.cache-hit != 'true' && steps.check.outcome == 'success'"
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        continue-on-error: true
+        with:
+          path: *build-cache
+          key: ${{ steps.dependencies.outputs.cache-primary-key }}
+      - name: Record the portable ZIP checksum
+        shell: pwsh
+        run: |
+          $file = Get-Item "$env:ILOADER_WORK_DIR/artifacts/iloader-native-*-windows-x86_64.zip"
+          "$($file.Name) SHA-256 $((Get-FileHash $file.FullName).Hash.ToLowerInvariant())" >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: windows-x86_64

@@ -11,6 +11,8 @@ mod operation;
 mod pairing;
 mod secure_storage;
 mod sideload;
+#[cfg(any(windows, test))]
+mod windows_update;
 
 use error::AppError;
 use nsh_core::prelude::{Registry, blocking, module, native_module};
@@ -161,6 +163,10 @@ fn store_set(key: &str, value: Value) -> Result<(), AppError> {
 
 async fn request(command: &str, args: Value) -> Result<Value, AppError> {
     match command {
+        #[cfg(windows)]
+        "windows_update_safe" => Ok(json!(
+            std::env::current_exe().is_ok_and(|exe| windows_update::safe(&exe))
+        )),
         // Never let an isolated startup auto-select or pair a real device.
         "list_devices" if isolated() => Ok(json!([])),
         // One trip to the worker before mounting the workspace. Never apply a

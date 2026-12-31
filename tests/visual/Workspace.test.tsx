@@ -97,11 +97,14 @@ test("Windows uses Ctrl shortcuts, protects dialogs and offers Apple setup links
   ]) {
     expect(app.accessibility("role:button[" + label + "]")?.description).toBe(key);
   }
+  await app.wait(5000); // The device-found toast handles Escape while visible.
   await app.keyboard.press("ctrl+l");
   await app.waitFor("role:dialog[Logs]");
+  await app.wait(350);
   await app.keyboard.press("ctrl+r");
   await app.keyboard.press("escape");
   await app.wait(350);
+  expect(app.shows("role:dialog[Logs]")).toBe(false);
   expect(app.shows("Phone · USB · Selected")).toBe(true);
   await app.keyboard.press("ctrl+r");
   await app.waitFor("No devices found.");

@@ -1,6 +1,6 @@
 # iloader-native
 
-This is an unofficial macOS port of [iloader](https://github.com/nab138/iloader). The primary task is to install a chosen build on the selected device with the current Apple ID. Keep the original two-column workspace, header links, section order, direct actions, shortcuts and dialogs. At narrow window widths stack the sections in reading order. Use platform text, keyboard focus, window controls and file pickers. No browser, dashboards or new workflows.
+This is an unofficial macOS and Windows x64 port of [iloader](https://github.com/nab138/iloader). The primary task is to install a chosen build on the selected device with the current Apple ID. Keep the original two-column workspace, header links, section order, direct actions, shortcuts and dialogs. At narrow window widths stack the sections in reading order. Use platform text, keyboard focus, window controls and file pickers. No browser, dashboards or new workflows.
 
 Use the shadcn-nsh theme through shared controls in src/ui. Background, card, foreground, muted, border, destructive, primary, secondary and ring roles follow light and dark mode. Use system text at 12–14 pt for hints and controls, 16 pt section titles, 22 pt app title, spacing multiples of 4 pt, 32 pt controls, theme corners and 1 pt separators. Keep the upstream app logo and use the library's SVG icons. Label every field and action. Show meaningful empty, busy, success and error states. Support Tab, Enter, Space, Escape and the original Command or Control shortcuts.
 
@@ -15,6 +15,10 @@ Keep the library's motion tokens and platform reduced-motion behavior. Prefer sh
 - App IDs, certificates and pairing lists retain data during refresh where possible. Keep the original confirmation prompts for resets, pairing deletion and export. Batch placement updates in sequence.
 - Settings switch between preset and custom input, apply the locale and credential mode after saving, and load download cache details on demand. The log dialog filters records without stealing focus as events arrive.
 - Notifications fade in and out. Detailed errors, confirmations, update prompts and management dialogs use the same overlay behavior. Scrolling and window resizing follow the system.
+
+## Windows
+
+Use Control for workspace shortcuts. Keep the menu hidden until Alt or F10 so that it takes no space in the workspace. Show links to Apple's device software and service help when needed. Keep the portable app in a dedicated directory and offer manual ZIP installation if the updater cannot safely replace its contents. Only macOS offers deferred installation.
 
 ## AppKit review
 

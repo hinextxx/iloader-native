@@ -51,7 +51,8 @@ def windows_archive(root, project):
     (resources / "app.json").write_text(json.dumps(project))
     (resources / "bundle.nshc").write_bytes(b"synthetic bundle")
     feed = resources / "assets/nsh-updater.json"
-    config = {**project, **project["updater"]}
+    config = {key: project[key] for key in ("id", "name", "version", "build")}
+    config.update(project["updater"])
     exe = app / "iloader-native.exe"
     # DOS header, PE signature, COFF and the PE32+ magic. No executable code.
     header = bytearray(512)
@@ -65,6 +66,10 @@ def windows_archive(root, project):
     exe.write_bytes(header + payload)
     feed.write_text(json.dumps({**config, "publicKey": "wrong"}))
     run(*args, reject="public key does not match")
+    feed.write_text(json.dumps({**config, "build": config["build"] + 1}))
+    run(*args, reject="Mismatched Windows build")
+    feed.write_text(json.dumps({**config, "channel": "other"}))
+    run(*args, reject="Unexpected Windows runtime")
     feed.write_text(json.dumps(config))
     run(*args, "--arch", "aarch64", reject="does not match --arch")
     for field, value in [(132, 0xAA64), (150, 0x2022), (152, 0x10B)]:
@@ -106,6 +111,7 @@ def main(work):
         root.mkdir()
         (root / "App.tsx").touch()
         project["version"] = version
+        project["build"] += 1
         (root / "nsh.json").write_text(json.dumps(project))
         inputs = []
         for arch in ARCHES:

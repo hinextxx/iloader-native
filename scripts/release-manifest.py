@@ -156,6 +156,12 @@ def verify_windows(archive, config):
         verify_resources(runtime, updater, config)
         require(runtime.get("name") == updater.get("name") == config["name"],
                 "Windows app name does not match nsh.json")
+        build = runtime.get("build")
+        require(type(build) is int and build == updater.get("build")
+                and build == config.get("build", build), "Mismatched Windows build number")
+        require(not {"dataDir", "logDir", "packages", "extensions"} & runtime.keys()
+                and set(updater) == {"id", "name", "version", "build", "github", "publicKey"},
+                "Unexpected Windows runtime or updater settings")
     # Scan the same bytes on the Windows builder and the signing host. This
     # also reads every member to completion, checking compressed data and CRCs.
     scanner = Path(__file__).with_name("check-privacy.py")
@@ -349,7 +355,9 @@ def main():
                 require(source.is_file() and not source.is_symlink(), f"Missing previous {platform} archive")
                 shutil.copyfile(source, old)
                 verify_asset(old, old_assets[platform], previous)
-                require(verify_bundle(old, {**config, "version": previous}) == platform,
+                previous_config = {**config, "version": previous}
+                previous_config.pop("build", None)
+                require(verify_bundle(old, previous_config) == platform,
                         f"Previous archive does not match {platform}")
                 command.extend(["--previous", old])
                 patch_platforms.add(platform)
