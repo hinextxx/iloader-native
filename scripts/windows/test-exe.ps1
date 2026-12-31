@@ -32,7 +32,9 @@ function Invoke-Inno([string]$Path, [int]$Expected = 0) {
 
 function Assert-ProductVersion([string]$Path) {
     $info = (Get-Item -LiteralPath $Path).VersionInfo
-    if ($info.ProductVersion -ne $AppVersion) { throw 'Unexpected Windows product version.' }
+    # Compare VS_FIXEDFILEINFO, independent of padding in localized display strings.
+    $actual = "$($info.ProductMajorPart).$($info.ProductMinorPart).$($info.ProductBuildPart)"
+    if ($actual -ne $AppVersion) { throw "Expected $AppVersion, got $actual in $([IO.Path]::GetFileName($Path))." }
 }
 
 function Assert-Payload {

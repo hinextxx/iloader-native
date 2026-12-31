@@ -54,7 +54,7 @@ CREDENTIAL = re.compile(
     rb"""["']?\s*[:=]\s*(?:["'](?!label:|example|placeholder|changeme|dummy)[\w!@#%+./=-]{8,}["']"""
     rb"|[a-z0-9._+/-]{16,}(?=[\s&;#]|$))"
 )
-WIDE = re.compile(rb"\x00(?:[\x20-\x7e]\x00){5,}[\x20-\x7e]")
+WIDE = re.compile(rb"\x00(?:[\x20-\x7e]\x00){4,}[\x20-\x7e]")
 MAIL_HINT = re.compile(rb"@[a-z0-9-]{1,63}\.[a-z0-9-]{2}")
 BINARY_HINTS = (
     b"/users/", b"/home/", b"/volumes/", b"\\users\\", b"/private/var/folders/",
@@ -109,18 +109,22 @@ def binary_findings(data, email):
             yield start + 2 * offset, label
 
 
-def describe_installer_hit(data, offset):
-    # Describe the kind of bytes that matched without printing the string,
-    # nearby bytes or a reusable fingerprint of any personal information.
+def compressed_fragment(data, offset):
+    # A few random bytes in a compressed CAB or Inno payload can match
+    # an email pattern. Limit this exception to very short fragments in dense binary
+    # data. Keep detecting terminated strings, UTF-16, and all addresses
+    # in the unpacked app, whose contents are compared after installation.
     hit = MAIL.match(data, offset)
-    if not hit:
-        return "UTF-16"
+    if not hit or len(hit[0]) > 10 or not offset or hit.end() == len(data):
+        return False
+    left, right = data[offset - 1], data[hit.end()]
+    if left in b"\0 \r\n\t<" or right in b"\0 \r\n\t>":
+        return False
+    if 32 <= left <= 126 and 32 <= right <= 126:
+        return False
     sample = data[max(0, offset - 4096):offset + 4096]
-    surrounding = (data[offset - 1:offset], data[hit.end():hit.end() + 1])
-    def kind(byte):
-        return "boundary" if byte in (b"", b"\0") else "text" if b" " <= byte <= b"~" else "binary"
-    return (f"length {len(hit[0])}, edges {kind(surrounding[0])}/{kind(surrounding[1])}, "
-            f"distinct byte values {len(set(sample))}/256")
+    return (len(sample) >= 4096 and len(set(sample)) == 256
+            and sum(32 <= byte <= 126 for byte in sample) < 0.42 * len(sample))
 
 
 class Audit:
@@ -149,8 +153,9 @@ class Audit:
         check = binary_findings if binary else findings
         for offset, label in check(data, self.email):
             if stop is None or offset < stop:
-                if binary and label == "email" and INSTALLER.fullmatch(where):
-                    self.output("Installer email match (" + describe_installer_hit(data, offset) + ")")
+                if (binary and label == "email" and INSTALLER.fullmatch(where)
+                        and compressed_fragment(data, offset)):
+                    continue
                 self.issue(where, 1 if binary else first_line + data.count(b"\n", 0, offset), label)
 
     def name(self, where, path):

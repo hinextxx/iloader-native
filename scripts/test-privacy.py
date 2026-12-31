@@ -98,6 +98,20 @@ class Privacy(unittest.TestCase):
         self.audit.artifact(Path.cwd().parent / "other-setup.exe")
         self.assertTrue(self.audit.incomplete)
 
+    def test_installer_binary_fragments_do_not_mask_identity_strings(self):
+        dense = bytes(range(256)) * 28
+        label = "iloader-native-0.1.1-windows-x64.exe"
+        short = b"a" + b"@" + b"b.co"
+        sample = dense + b"\x96" + short + b"\xfe" + dense
+        self.audit.text(sample, label)
+        self.assertEqual(self.log, [])
+        self.audit.text(sample, "app.exe")
+        self.assertEqual(self.labels(), {"email"})
+        for value in (short + b"\0", b"<" + short + b">", ADDRESS, short.decode().encode("utf-16-le") + b"\0"):
+            self.audit.errors.clear()
+            self.audit.text(dense + b"\x96" + value + b"\xfe" + dense, label)
+            self.assertEqual(self.labels(), {"email"})
+
     def test_local_files(self):
         with patch.object(Path, "is_dir", return_value=True), \
                 patch.object(Path, "is_symlink", return_value=False), \

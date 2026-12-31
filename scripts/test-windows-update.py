@@ -65,6 +65,11 @@ def main():
             ], check=True)
             previous = archive
 
+        # A per-user install has an uninstaller in addition to the portable
+        # payload. It must match the same NSH delta base as the ZIP.
+        for name in ("unins000.exe", "unins000.dat"):
+            (root / "base" / windows.NAME / name).write_bytes(b"installer-owned test fixture")
+
         subprocess.run([
             "cargo", "run", "--locked", "--manifest-path", "ext/iloader-native/Cargo.toml",
             "--example", "verify_update", "--", root,
