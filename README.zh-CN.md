@@ -1,20 +1,21 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="README.fr.md">Français</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
-<p align="center"><strong>在 Mac 或 Windows 电脑上为 iPhone 和 iPad 签名、安装应用</strong><br><a href="https://github.com/nab138/iloader">iloader</a> 的非官方原生移植版。使用 Rust 与 NSH 构建，保留原版的账户、配对数据和安装流程。</p>
+<p align="center"><strong>在 macOS 和 Windows x64 上为 iPhone 和 iPad 签名、安装应用</strong><br><a href="https://github.com/nab138/iloader">iloader</a> 的非官方原生移植版。使用 Rust 与 NSH 构建，保留原版的账户、配对数据和安装流程。</p>
 
 <p align="center">
   <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="最新正式版"></a>
   <a href="https://github.com/hinextxx/iloader-native/releases"><img src="https://img.shields.io/github/downloads/hinextxx/iloader-native/total?color=087e8b" alt="发布附件累计下载次数"></a>
   <a href="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml"><img src="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml/badge.svg" alt="构建发布草稿"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64%20%7C%20amd64-445774" alt="macOS 14+ · arm64 | amd64"></a>
+  <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
   <a href="https://github.com/longbridge/nsh"><img src="https://img.shields.io/badge/Rust-NSH-087e8b?logo=rust" alt="Rust + NSH"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-525b70" alt="MIT"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">下载 macOS 正式版 ↓</a></strong>
-  &nbsp;·&nbsp; <a href="#windows-preview">Windows x64 预览版</a>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">下载 macOS 和 Windows x64 正式版 ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#windows">Windows 安装指南</a>
   &nbsp;·&nbsp; <a href="#gallery">界面预览</a>
   &nbsp;·&nbsp; <a href="#installation">安装指南</a>
   &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">版本记录</a>
@@ -36,7 +37,7 @@
 | **本地缓存** | 每次先核对云端版本，再校验本地 IPA。版本一致便跳过重复下载，各产品的稳定版和 Nightly 独立缓存。 |
 | **账户与设备** | 使用已有的 Apple ID 登录，支持双重验证。刷新 USB 和网络设备，管理配对文件、证书与 App ID。 |
 | **原生界面** | 使用原生窗口与系统文件选择器，支持深浅色、键盘快捷键和多语言。运行时无需 WebView。 |
-| **软件更新** | NSH 按系统和处理器架构查找正式版更新并验证签名，优先下载可用的增量补丁。Windows 预览版通过 GitHub Actions 获取。 |
+| **软件更新** | macOS、Windows EXE 版和便携 ZIP 版支持 NSH 签名更新，优先下载可用的增量补丁。MSI 版手动升级。 |
 
 <a name="gallery"></a>
 
@@ -82,25 +83,23 @@
 
 同一版本中的 `.tar.gz`、清单、签名和 `.patch` 供自动更新使用。
 
-<a name="windows-preview"></a>
+<a name="windows"></a>
 
-### Windows x64 预览版
+### Windows x64 正式版
 
-**Windows x64 正在预览。** 登录 GitHub，打开 [Windows 测试分支的构建记录](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)，选择最近一次成功运行，下载并解压 **Artifacts** 下的 `windows-x86_64`。构建产物保留 7 天。
-
-参照[原版 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8)，提供 EXE 和 MSI 两种安装包。以下三种方式**任选一种**，升级时沿用同一种方式。
+从[最新正式版](https://github.com/hinextxx/iloader-native/releases/latest)中**选择一种**安装方式，升级时沿用同一格式。Windows 版已通过自动化测试，尚未在 Windows 上连接 iPhone 真机验证应用安装。
 
 | 文件名结尾 | 适用场景 | 安装方法 |
 | --- | --- | --- |
-| `-windows-x64.exe` | **推荐，个人使用** | 安装到当前用户的应用目录，从开始菜单启动。 |
-| `-windows-x64.msi` | 多用户、集中部署 | 由管理员通过 Windows Installer 安装到 Program Files。 |
-| `-windows-x86_64.zip` | 便携版、NSH 更新 | 将内层 ZIP 完整解压到可写位置，保留独立的 `iloader-native` 文件夹及其 `nsh/` 子目录，运行 `iloader-native.exe`。 |
+| `-windows-x64.exe` | **推荐，个人使用** | 安装到当前用户的应用目录，从开始菜单启动。支持 NSH 更新。 |
+| `-windows-x64.msi` | 多用户、集中部署 | 由管理员通过 Windows Installer 安装到 Program Files，使用新版 MSI 手动升级。 |
+| `-windows-x86_64.zip` | 便携版 | 将 ZIP 完整解压到新的可写空目录，保留 `iloader-native` 文件夹及其 `nsh/` 子目录，运行 `iloader-native.exe`。支持 NSH 更新。 |
 
-> 更新会替换应用目录内的文件。请把 IPA、配对文件及其他个人资料放在目录之外。
+> Windows 程序和安装包均未使用 Authenticode 签名。NSH 更新会替换整个应用目录，请把 IPA、配对文件及其他个人资料放在目录之外。
 
 退出原版 iloader。按[原版说明](https://github.com/nab138/iloader#how-to-use)先用 [iTunes](https://apple.co/ms) 确认 USB 连接。已使用 [Apple 设备](https://apps.microsoft.com/detail/9np83lwlpz9k) 的用户可在其中确认。解锁 iPhone 或 iPad，按提示信任电脑，再按 `Ctrl+R` 刷新。若设备仍未出现，检查线缆、接口和 [Apple 移动设备服务](https://support.apple.com/zh-cn/102347)。
 
-如果启动时提示缺少 `VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请安装或修复 [Microsoft Visual C++ v14 x64 运行库](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)。预览程序和安装包均未使用 Authenticode 签名。
+如果启动时提示缺少 `VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请安装或修复 [Microsoft Visual C++ v14 x64 运行库](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)。
 
 ## 快速上手
 
@@ -124,7 +123,7 @@
 
 应用在启动时检查正式版，也可从“设置 → 软件更新”手动检查。macOS、Windows EXE 安装版和便携版优先使用 NSH 签名增量更新，无匹配补丁时下载完整包。Windows 会在下载前和重启安装前检查目录，遇到混放文件时提示手动更新。仅 macOS 可选择退出时安装。MSI 版请使用新版 MSI 升级。
 
-应用内更新不拉取 Actions 构建。更新[预览版](#windows-preview)时，先退出应用，再按原方式安装，便携版请解压到新目录。
+手动更新 [Windows 版](#windows)时，请先退出应用，再使用相同格式的安装包。便携版请解压到新的空目录。
 
 ## 常见问题
 
@@ -138,7 +137,7 @@
 
 **反馈问题时要附上什么？**
 
-请注明系统版本、处理器架构、应用版本和复现步骤。Windows 预览版请附上对应的 Actions 运行链接。分享日志或截图前遮盖邮箱、设备标识、路径和凭据。请勿上传配对文件。
+请注明系统版本、处理器架构、应用版本和复现步骤。Windows 用户请注明使用的安装包格式（EXE、MSI 或 ZIP）。分享日志或截图前遮盖邮箱、设备标识、路径和凭据。请勿上传配对文件。
 
 ## 技术栈与本地存储
 
@@ -161,7 +160,7 @@ cd iloader-native
 ./scripts/dev.sh launch
 ```
 
-Windows x64 的工具链和构建步骤见[预览版工作流](.github/workflows/windows.yml)及[构建脚本](scripts/windows.py)。构建和测试见[开发指南](docs/development.md)，DMG 打包和签名更新见[发布指南](docs/releasing.md)。
+Windows x64 的工具链和构建步骤见[Windows 工作流](.github/workflows/windows.yml)及[构建脚本](scripts/windows.py)。构建和测试见[开发指南](docs/development.md)，安装包制作和签名更新见[发布指南](docs/releasing.md)。
 
 ## Star History
 

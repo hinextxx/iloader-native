@@ -8,13 +8,14 @@
   <a href="https://github.com/hinextxx/iloader-native/releases"><img src="https://img.shields.io/github/downloads/hinextxx/iloader-native/total?color=087e8b" alt="Release downloads"></a>
   <a href="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml"><img src="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml/badge.svg" alt="Draft desktop update"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64%20%7C%20amd64-445774" alt="macOS 14+ · arm64 | amd64"></a>
+  <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
   <a href="https://github.com/longbridge/nsh"><img src="https://img.shields.io/badge/Rust-NSH-087e8b?logo=rust" alt="Rust + NSH"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-525b70" alt="MIT"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">Download for macOS ↓</a></strong>
-  &nbsp;·&nbsp; <a href="#windows-preview">Windows x64 preview</a>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">Download for macOS and Windows ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#windows">Windows x64</a>
   &nbsp;·&nbsp; <a href="#gallery">Screenshots</a>
   &nbsp;·&nbsp; <a href="#installation">Installation</a>
   &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">Release notes</a>
@@ -36,7 +37,7 @@
 | **Download cache** | Reuse a verified local IPA when it matches the current remote release. Stable and nightly builds are cached separately for each product. |
 | **Accounts and devices** | Sign in with a saved Apple ID, handle two-factor authentication, refresh USB and network devices, and manage pairing files, certificates and App IDs. |
 | **Native interface** | Native windows, system file pickers, keyboard shortcuts, dark mode and multiple languages. No WebView required. |
-| **Software updates** | NSH verifies signed releases for your OS and processor and downloads a delta when available. Windows previews are available through GitHub Actions. |
+| **Software updates** | NSH verifies the signed update manifest for your OS and processor and downloads a delta when available. For MSI installations, use the latest MSI. |
 
 <a name="gallery"></a>
 
@@ -82,25 +83,25 @@ Choose the **DMG** for your Mac from the [latest release](https://github.com/hin
 
 The updater uses the `.tar.gz` archives, manifest, signature and `.patch` files.
 
-<a name="windows-preview"></a>
+<a name="windows"></a>
 
-### Windows x64 preview
+### Windows x64
 
-**Windows x64 is in preview.** Sign in to GitHub, open the [Windows preview workflow](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview) and choose the latest successful run. Download and extract `windows-x86_64` under **Artifacts**. Each build is available for 7 days.
-
-As in [upstream 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8), both EXE and MSI installers are available. **Choose one** of the following options and use the same format for upgrades.
+Download **one** Windows package from the [latest release](https://github.com/hinextxx/iloader-native/releases/latest). For most users, choose the **EXE**. Keep the same format for upgrades.
 
 | File suffix | Intended use | Installation |
 | --- | --- | --- |
 | `-windows-x64.exe` | **Recommended for personal use** | Install for your user account and launch from the Start menu. |
 | `-windows-x64.msi` | Shared computers or managed deployment | An administrator installs the app in Program Files using Windows Installer. |
-| `-windows-x86_64.zip` | Portable use and NSH updates | Extract the entire inner ZIP to a writable location. Keep the dedicated `iloader-native` folder and the `nsh/` folder inside it. Run `iloader-native.exe`. |
+| `-windows-x86_64.zip` | Portable use and NSH updates | Extract the entire ZIP to a writable location. Keep the dedicated `iloader-native` folder and the `nsh/` folder inside it. Run `iloader-native.exe`. |
 
 > Updates can replace the contents of the installation folder. Store IPAs, pairing files and personal data elsewhere.
 
 Quit the original iloader. Following the [upstream instructions](https://github.com/nab138/iloader#how-to-use), verify that [iTunes](https://apple.co/ms) detects your device over USB. If you already use [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k), check there. Unlock your device, tap **Trust** when prompted and press `Ctrl+R` to refresh. If needed, check the cable, USB port and [Apple Mobile Device Service](https://support.apple.com/en-us/102347).
 
-If Windows reports a missing `VCRUNTIME140.dll` or `VCRUNTIME140_1.dll`, install or repair the [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170). The preview executable and installers have no Authenticode signature.
+If Windows reports a missing `VCRUNTIME140.dll` or `VCRUNTIME140_1.dll`, install or repair the [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
+
+Windows builds have no Authenticode signature. Automated tests cover installation, startup, updates and removal. Signing and installing an IPA on a physical iPhone from Windows remains unverified.
 
 ## Quick start
 
@@ -124,7 +125,7 @@ On Windows, press `Alt` or `F10` to open the menu bar. The **Help** menu has dev
 
 The app checks for stable releases at startup and in **Settings → Software update**. macOS, per-user Windows installations and portable builds use signed NSH updates, with full downloads when no matching patch is available. Windows checks the folder before downloading and before restarting. Unexpected files trigger a manual update prompt. Only macOS offers installation on quit. Upgrade MSI installations with a newer MSI.
 
-The app does not fetch Actions builds. To update a [Windows preview](#windows-preview), quit the app and use the same installer format or extract a new portable copy into a fresh directory.
+If you installed a Windows test build with the same version number, quit the app and install the release manually using the same installer format. For a portable installation, extract the release ZIP into a fresh directory.
 
 ## FAQ
 
@@ -138,7 +139,7 @@ The file behind a nightly tag can change. The app checks the release and local d
 
 **What should I include in a bug report?**
 
-Include your OS version, processor architecture, app version and steps to reproduce. For Windows previews, link to the Actions run you used. Redact emails, device IDs, paths and credentials in screenshots and logs. Keep pairing files private.
+Include your OS version, processor architecture, app version and steps to reproduce. On Windows, mention which package you used. Redact emails, device IDs, paths and credentials in screenshots and logs. Keep pairing files private.
 
 ## Technology and local storage
 
@@ -161,7 +162,7 @@ cd iloader-native
 ./scripts/dev.sh launch
 ```
 
-For Windows x64 tools and build steps, see the [preview workflow](.github/workflows/windows.yml) and [build script](scripts/windows.py). See the [development guide](docs/development.md) and [release guide](docs/releasing.md) for tests, DMG packaging and signed updates.
+For Windows x64 tools and build steps, see the [Windows workflow](.github/workflows/windows.yml) and [build script](scripts/windows.py). See the [development guide](docs/development.md) and [release guide](docs/releasing.md) for tests, DMG packaging and signed updates.
 
 ## Star History
 

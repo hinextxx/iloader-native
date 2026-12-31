@@ -1,20 +1,21 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="README.fr.md">Français</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
-<p align="center"><strong>Mac または Windows PC でアプリに署名し、iPhone や iPad にインストール</strong><br>Rust と NSH を使った <a href="https://github.com/nab138/iloader">iloader</a> の非公式ネイティブ移植版です。保存したアカウント、ペアリング情報、従来の操作手順を引き継げます。</p>
+<p align="center"><strong>macOS または Windows x64 でアプリに署名し、iPhone や iPad にインストール</strong><br>Rust と NSH を使った <a href="https://github.com/nab138/iloader">iloader</a> の非公式ネイティブ移植版です。保存したアカウント、ペアリング情報、従来の操作手順を引き継げます。</p>
 
 <p align="center">
   <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="最新リリース"></a>
   <a href="https://github.com/hinextxx/iloader-native/releases"><img src="https://img.shields.io/github/downloads/hinextxx/iloader-native/total?color=087e8b" alt="累計ダウンロード数"></a>
   <a href="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml"><img src="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml/badge.svg" alt="リリースのビルド"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64%20%7C%20amd64-445774" alt="macOS 14+ · arm64 | amd64"></a>
+  <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
   <a href="https://github.com/longbridge/nsh"><img src="https://img.shields.io/badge/Rust-NSH-087e8b?logo=rust" alt="Rust + NSH"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-525b70" alt="MIT"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">macOS 正式版をダウンロード ↓</a></strong>
-  &nbsp;·&nbsp; <a href="#windows-preview">Windows x64 プレビュー版</a>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">macOS・Windows x64 正式版をダウンロード ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#windows">Windows のインストール手順</a>
   &nbsp;·&nbsp; <a href="#gallery">画面例</a>
   &nbsp;·&nbsp; <a href="#installation">インストール</a>
   &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">更新履歴</a>
@@ -36,7 +37,7 @@
 | **ダウンロードキャッシュ** | 最新の配布ファイルと一致する検証済みの IPA を再利用します。アプリごとに安定版と Nightly を区別して保存します。 |
 | **アカウントとデバイス** | 保存した Apple ID、2 ファクタ認証、USB とネットワーク接続、ペアリングファイル、証明書、App ID の管理に対応します。 |
 | **ネイティブ UI** | OS 標準のウインドウとファイル選択画面、キーボードショートカット、ダークモード、多言語表示に対応します。WebView は不要です。 |
-| **アップデート** | NSH が OS とプロセッサに合う正式版の署名を検証し、差分があれば優先してダウンロードします。Windows プレビュー版は GitHub Actions から入手できます。 |
+| **アップデート** | macOS 版、Windows の EXE 版とポータブル ZIP 版は NSH の署名付き更新に対応し、差分があれば優先してダウンロードします。MSI 版は手動で更新します。 |
 
 <a name="gallery"></a>
 
@@ -82,25 +83,23 @@ Apple メニューの「この Mac について」でチップまたはプロセ
 
 `.tar.gz`、マニフェスト、署名、`.patch` は自動更新用です。
 
-<a name="windows-preview"></a>
+<a name="windows"></a>
 
-### Windows x64 プレビュー版
+### Windows x64 正式版
 
-**Windows x64 はプレビュー版です。** GitHub にサインインし、[Windows のビルド履歴](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)から直近の成功した実行を開きます。**Artifacts** の `windows-x86_64` をダウンロードして展開してください。保存期間は 7 日間です。
-
-[オリジナル版 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8) と同様に EXE と MSI を用意しています。以下のうち **1 つ**を選び、更新時にも同じ形式を使用してください。
+[最新リリース](https://github.com/hinextxx/iloader-native/releases/latest)から以下の形式を **1 つ** 選び、更新時も同じ形式を使用してください。Windows 版は自動テストに合格しています。Windows から実機の iPhone へのアプリのインストールは未検証です。
 
 | ファイル名の末尾 | 用途 | インストール方法 |
 | --- | --- | --- |
-| `-windows-x64.exe` | **個人利用に推奨** | 現在のユーザー用にインストールし、スタートメニューから起動します。 |
-| `-windows-x64.msi` | 共有 PC、一括導入 | 管理者が Windows Installer で Program Files にインストールします。 |
-| `-windows-x86_64.zip` | ポータブル版、NSH 更新用 | 内側の ZIP 全体を書き込み可能な場所に展開し、専用の `iloader-native` フォルダとその中の `nsh/` を残して `iloader-native.exe` を起動します。 |
+| `-windows-x64.exe` | **個人利用に推奨** | 現在のユーザー用にインストールし、スタートメニューから起動します。NSH 更新に対応します。 |
+| `-windows-x64.msi` | 共有 PC、一括導入 | 管理者が Windows Installer で Program Files にインストールします。新しい MSI で手動更新します。 |
+| `-windows-x86_64.zip` | ポータブル版 | ZIP 全体を書き込み可能な新しい空のフォルダに展開します。`iloader-native` フォルダとその中の `nsh/` を残し、`iloader-native.exe` を起動します。NSH 更新に対応します。 |
 
-> 更新時にアプリのフォルダ内のファイルが置き換わります。IPA、ペアリングファイル、個人データは別の場所に保存してください。
+> Windows 版の実行ファイルとインストーラーには Authenticode 署名がありません。NSH は更新時にアプリのフォルダ全体を置き換えます。IPA、ペアリングファイル、個人データは別の場所に保存してください。
 
 元の iloader を終了します。[オリジナル版の手順](https://github.com/nab138/iloader#how-to-use)に従い、[iTunes](https://apple.co/ms) で USB 接続を確認してください。すでに [Apple デバイス](https://apps.microsoft.com/detail/9np83lwlpz9k) をお使いの場合はそちらで確認できます。端末のロックを解除して「信頼」を選び、`Ctrl+R` で一覧を更新します。検出されない場合はケーブル、USB ポート、[Apple Mobile Device Service](https://support.apple.com/ja-jp/102347) を確認してください。
 
-`VCRUNTIME140.dll` または `VCRUNTIME140_1.dll` が見つからない場合は [Microsoft Visual C++ v14 x64 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)をインストールまたは修復してください。プレビュー版の実行ファイルとインストーラーには Authenticode 署名がありません。
+`VCRUNTIME140.dll` または `VCRUNTIME140_1.dll` が見つからない場合は [Microsoft Visual C++ v14 x64 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)をインストールまたは修復してください。
 
 ## 使い方
 
@@ -124,7 +123,7 @@ Windows では `Alt` または `F10` でメニューバーを開けます。「�
 
 起動時または「設定 → ソフトウェアアップデート」で正式版の更新を確認できます。macOS、Windows の EXE 版とポータブル版は、NSH の署名付き差分更新を優先し、対応する差分がなければ完全版を取得します。Windows ではダウンロード前と再起動前にフォルダを確認し、他のファイルがある場合は手動更新を案内します。終了時の更新は macOS のみです。MSI 版の更新には新しい MSI を使用してください。
 
-アプリ内から Actions のビルドは取得できません。[プレビュー版](#windows-preview)を更新するときはアプリを終了し、同じ形式でインストールしてください。ポータブル版は新しいフォルダに展開します。
+[Windows 版](#windows)を手動で更新する場合は、アプリを終了してから同じ形式のパッケージを使用してください。ポータブル版は新しい空のフォルダに展開します。
 
 ## よくある質問
 
@@ -138,7 +137,7 @@ Nightly は同じタグでも内容が変わります。配布ファイルとロ
 
 **不具合の報告には何が必要ですか？**
 
-OS とアプリのバージョン、プロセッサの種類、再現手順をお知らせください。Windows プレビュー版の場合は、ダウンロード元の Actions 実行ページのリンクを添えてください。画像とログからメールアドレス、デバイス識別子、パス、認証情報を除き、ペアリングファイルは添付しないでください。
+OS とアプリのバージョン、プロセッサの種類、再現手順をお知らせください。Windows の場合は使用したパッケージ形式（EXE、MSI、ZIP）もお知らせください。画像とログからメールアドレス、デバイス識別子、パス、認証情報を除き、ペアリングファイルは添付しないでください。
 
 ## 技術構成とデータの保存先
 
@@ -161,7 +160,7 @@ cd iloader-native
 ./scripts/dev.sh launch
 ```
 
-Windows x64 のツールとビルド手順は[プレビュー版のワークフロー](.github/workflows/windows.yml)と[ビルドスクリプト](scripts/windows.py)をご覧ください。テストは[開発ガイド](docs/development.md)、DMG の作成と署名付き更新は[リリースガイド](docs/releasing.md)をご覧ください。
+Windows x64 のツールとビルド手順は [Windows のワークフロー](.github/workflows/windows.yml)と[ビルドスクリプト](scripts/windows.py)をご覧ください。テストは[開発ガイド](docs/development.md)、パッケージの作成と署名付き更新は[リリースガイド](docs/releasing.md)をご覧ください。
 
 ## Star History
 

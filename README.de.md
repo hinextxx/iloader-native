@@ -1,20 +1,21 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <strong>Deutsch</strong> &nbsp;·&nbsp; <a href="README.fr.md">Français</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
-<p align="center"><strong>Apps für iPhone und iPad signieren und installieren</strong><br>Inoffizielle native Portierung von <a href="https://github.com/nab138/iloader">iloader</a> mit Rust und NSH. Gespeicherte Konten, Kopplungsdaten und der gewohnte Installationsablauf bleiben erhalten.</p>
+<p align="center"><strong>Mit macOS oder Windows x64 Apps für iPhone und iPad signieren und installieren</strong><br>Inoffizielle native Portierung von <a href="https://github.com/nab138/iloader">iloader</a> mit Rust und NSH. Gespeicherte Konten, Kopplungsdaten und der gewohnte Installationsablauf bleiben erhalten.</p>
 
 <p align="center">
   <a href="https://github.com/hinextxx/iloader-native/releases/latest"><img src="https://img.shields.io/github/v/release/hinextxx/iloader-native?color=1674ce" alt="Aktuelle Version"></a>
   <a href="https://github.com/hinextxx/iloader-native/releases"><img src="https://img.shields.io/github/downloads/hinextxx/iloader-native/total?color=087e8b" alt="Downloads"></a>
   <a href="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml"><img src="https://github.com/hinextxx/iloader-native/actions/workflows/release.yml/badge.svg" alt="Build"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64%20%7C%20amd64-445774" alt="macOS 14+ · arm64 | amd64"></a>
+  <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64"></a>
   <a href="https://github.com/longbridge/nsh"><img src="https://img.shields.io/badge/Rust-NSH-087e8b?logo=rust" alt="Rust + NSH"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-525b70" alt="MIT"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">Für macOS herunterladen ↓</a></strong>
-  &nbsp;·&nbsp; <a href="#windows-preview">Vorschau für Windows x64</a>
+  <strong><a href="https://github.com/hinextxx/iloader-native/releases/latest">Für macOS und Windows x64 herunterladen ↓</a></strong>
+  &nbsp;·&nbsp; <a href="#windows">Windows-Installation</a>
   &nbsp;·&nbsp; <a href="#gallery">Bildschirmfotos</a>
   &nbsp;·&nbsp; <a href="#installation">Installation</a>
   &nbsp;·&nbsp; <a href="https://github.com/hinextxx/iloader-native/releases">Versionshinweise</a>
@@ -36,7 +37,7 @@
 | **Download-Cache** | Eine geprüfte IPA-Datei wird wiederverwendet, wenn sie der aktuellen Veröffentlichung entspricht. Stabile Versionen und Nightly-Builds werden getrennt gespeichert. |
 | **Konten und Geräte** | Melde dich mit einer gespeicherten Apple-ID an, bestätige den zweiten Faktor und verwalte USB- und Netzwerkgeräte, Kopplungsdateien, Zertifikate und App-IDs. |
 | **Native Oberfläche** | Systemfenster, Dateiauswahl, Tastaturkürzel, Dunkelmodus und mehrere Sprachen ohne WebView. |
-| **Updates** | NSH prüft die Signatur und lädt bei Verfügbarkeit ein passendes inkrementelles Update. |
+| **Updates** | NSH prüft die Signatur und lädt bei Verfügbarkeit ein passendes inkrementelles Update. MSI-Installationen werden manuell aktualisiert. |
 
 <a name="gallery"></a>
 
@@ -67,6 +68,8 @@ Die macOS-Aufnahmen zeigen simulierte Konten, Geräte und Downloads. Ein Klick �
 
 ## Download und Installation
 
+### macOS
+
 Lade das passende **DMG** aus der [aktuellen macOS-Version](https://github.com/hinextxx/iloader-native/releases/latest) herunter. Den Prozessor findest du im Apple-Menü unter „Über diesen Mac“.
 
 | Mac | Mindestversion | Dateiendung |
@@ -80,19 +83,21 @@ Lade das passende **DMG** aus der [aktuellen macOS-Version](https://github.com/h
 
 Die `.tar.gz`-Archive, das signierte Manifest und die Patches dienen den automatischen Updates.
 
-<a name="windows-preview"></a>
+<a name="windows"></a>
 
-### Vorschau für Windows x64
+### Windows x64
 
-Melde dich bei GitHub an. Öffne den [letzten erfolgreichen Windows-Build](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview) und entpacke `windows-x86_64` unter **Artifacts**. Die Dateien stehen sieben Tage zur Verfügung. Wähle ein Format und bleibe bei Updates dabei.
+Wähle bei der [aktuellen stabilen Version](https://github.com/hinextxx/iloader-native/releases/latest) ein Format und behalte es bei Updates bei.
 
 | Datei | Verwendung |
 | --- | --- |
-| `-windows-x64.exe` | **Empfohlen.** Installation für das aktuelle Benutzerkonto mit Eintrag im Startmenü. |
-| `-windows-x64.msi` | Systemweite Installation mit Administratorrechten. Für Updates das neue MSI verwenden. |
-| `-windows-x86_64.zip` | Entpacke das innere ZIP vollständig in einen beschreibbaren Ordner. Behalte den eigenen Ordner `iloader-native` mit dem Unterordner `nsh/` bei und starte `iloader-native.exe`. |
+| `-windows-x64.exe` | **Empfohlen.** Installation für dein Benutzerkonto mit Eintrag im Startmenü und Updates über NSH direkt in der App. |
+| `-windows-x64.msi` | Systemweite Installation mit Administratorrechten. Beende die App und führe für ein manuelles Update die neue MSI-Datei aus. |
+| `-windows-x86_64.zip` | Portable Version mit Updates über NSH. Entpacke die gesamte ZIP-Datei in einen neuen, beschreibbaren Ordner. Behalte `iloader-native/nsh/` bei und starte `iloader-native.exe`. |
 
-Speichere IPAs und persönliche Daten außerhalb des Installationsordners. NSH kann seinen Inhalt beim Update ersetzen. Die Vorschau hat keine Authenticode-Signatur. Fehlt VCRUNTIME140, installiere das [Visual C++ Redistributable für x64](https://learn.microsoft.com/de-de/cpp/windows/latest-supported-vc-redist?view=msvc-170).
+Die Windows-Version hat die automatisierten Tests bestanden. Die Installation von Apps auf einem echten iPhone wurde bisher noch nicht von Windows aus getestet. Die Windows-Dateien haben keine Authenticode-Signatur.
+
+Speichere IPAs und persönliche Daten außerhalb des Installationsordners. NSH kann seinen Inhalt beim Update ersetzen. Fehlt VCRUNTIME140, installiere das [Visual C++ Redistributable für x64](https://learn.microsoft.com/de-de/cpp/windows/latest-supported-vc-redist?view=msvc-170).
 
 Prüfe die USB-Verbindung in [iTunes](https://apple.co/ms) oder [Apple-Geräte](https://apps.microsoft.com/detail/9np83lwlpz9k). Falls dein Gerät fehlt, prüfe das Kabel und den [Apple Mobile Device-Dienst](https://support.apple.com/de-de/102347).
 
@@ -104,11 +109,11 @@ Prüfe die USB-Verbindung in [iTunes](https://apple.co/ms) oder [Apple-Geräte](
 
 Die Standardsprache ist Englisch. Unter **Settings → Language** (Einstellungen → Sprache) kannst du sie ändern. Die in iloader gespeicherte Sprache bleibt erhalten. Unter macOS aktualisiert ⌘R die Geräteliste. ⌘P öffnet die Kopplung, ⇧⌘C die Zertifikate, ⇧⌘A die App-IDs und ⌘L die Protokolle.
 
-Unter Windows ersetzt Strg die Taste ⌘. Alt oder F10 öffnet das Menü. Neue Vorschauversionen gibt es über Actions. Die Installation beim Beenden steht nur unter macOS zur Verfügung.
+Unter Windows ersetzt Strg die Taste ⌘. Alt oder F10 öffnet das Menü. Die Installation beim Beenden steht nur unter macOS zur Verfügung.
 
 ### Automatische Updates
 
-Die App sucht beim Start nach stabilen Versionen. Du kannst die Suche auch unter **Einstellungen → Softwareupdate** starten. Lies vor dem Download die Versionshinweise. Gibt es keinen passenden Patch, lädt NSH das vollständige Paket.
+Die App sucht beim Start nach stabilen Versionen. Du kannst die Suche auch unter **Einstellungen → Softwareupdate** starten. Lies vor dem Download die Versionshinweise. Unter macOS und bei der EXE- oder ZIP-Version für Windows lädt NSH das vollständige Paket, wenn kein passender Patch verfügbar ist.
 
 ## Häufige Fragen
 
