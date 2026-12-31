@@ -164,8 +164,36 @@ function suggestions(error: AppError) {
     pref("anisetteServer3-1", "mac-ani.jkcoxson.com"));
 }
 
-export function visit(url: string) {
-  void openUrl(url).catch(e => report(t("app.open_github_failed"), e));
+export function visit(url: string, failureKey = "app.open_github_failed") {
+  void openUrl(url).catch(e => report(t(failureKey), e));
+}
+
+// The iTunes URL is the one in nab138/iloader's Windows prerequisites.
+export function windowsHelpLinks(troubleshoot = false) {
+  const links = [
+    { label: t("windows.itunes"), url: "https://apple.co/ms" },
+    { label: t("windows.devices"), url: "https://apps.microsoft.com/detail/9np83lwlpz9k" },
+  ];
+  if (troubleshoot) {
+    const lang = pref<string>("lang", "en");
+    const region = lang === "zh_cn" ? "zh-cn" : lang === "ja" ? "ja-jp" : "en-us";
+    links.push({ label: t("windows.service_guide"), url: "https://support.apple.com/" + region + "/102347" });
+  }
+  return links;
+}
+
+export function WindowsDeviceHelp(props: { troubleshoot?: boolean }) {
+  return (
+    <View class="gap-1">
+      <Hint text={t("windows.connect")} />
+      <If when={props.troubleshoot}><Hint text={t("windows.service")} /></If>
+      <View class="flex-row flex-wrap gap-x-3 gap-y-1">
+        <Each of={windowsHelpLinks(props.troubleshoot)} key={item => item.url}>
+          {link => <ExternalLink label={link().label} onPress={() => visit(link().url, "windows.open_failed")} />}
+        </Each>
+      </View>
+    </View>
+  );
 }
 
 function HelpLine(props: { text: string }) {
@@ -187,7 +215,10 @@ export function ErrorDetails(props: {error: AppError; operation?: boolean}) {
   const expanded = signal(false);
   const full = () => props.error.message.trim();
   const short = () => full().split("\n").filter(line => line.includes("●")).pop()?.replace(/●\s*/, "").trim();
-  const tips = () => suggestions(props.error);
+  // Some older translation packs recommend uninstalling Apple software.
+  // Offer the service and driver checks first, in every Windows locale.
+  const windowsUsb = () => platform.os === "windows" && props.error.type === "usbmuxd";
+  const tips = () => windowsUsb() ? [] : suggestions(props.error);
   const support = () => t("error.support_message")
     .replace(/<discord>(.*?)<\/discord>/g, "((link:https://discord.gg/EA6yVgydBz:$1))")
     .replace(/<github>(.*?)<\/github>/g, "((link:https://github.com/nab138/iloader/issues:$1))");
@@ -203,6 +234,7 @@ export function ErrorDetails(props: {error: AppError; operation?: boolean}) {
       <If when={short() && short() !== full()}>
         <Action label={t("common.more_details")} variant="outline" onPress={() => expanded.set(!expanded())} />
       </If>
+      <If when={windowsUsb()}><WindowsDeviceHelp troubleshoot /></If>
       <If when={tips().length > 0}>
         <Text class="font-semibold text-foreground">{t("error.suggestions_heading")}</Text>
         <Each of={tips()}>{tip => <HelpLine text={tip()} />}</Each>

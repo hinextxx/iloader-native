@@ -19,7 +19,13 @@ pub(super) fn root() -> PathBuf {
                 std::env::home_dir()
                     .map(|home| home.join("Library/Caches/app.iloader.native.community/downloads"))
             }
-            #[cfg(not(target_os = "macos"))]
+            #[cfg(windows)]
+            {
+                // Large downloads must not roam with the original account store.
+                crate::windows_app_data("LOCALAPPDATA", "Local")
+                    .map(|dir| dir.join("app.iloader.native.community").join("downloads"))
+            }
+            #[cfg(not(any(target_os = "macos", windows)))]
             {
                 None
             }

@@ -1,0 +1,67 @@
+name: Windows x64 preview
+
+on:
+  push:
+    branches: [windows-preview]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-x64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.0"
+      LIBCLANG_PATH: 'C:\Program Files\LLVM\bin'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check the source and select the native tools
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -B -c "import sys; assert sys.version_info >= (3, 12)"
+          python -B scripts/test-privacy.py
+          python -B scripts/check-privacy.py .
+          $version = (Get-Content -Raw nsh.json | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$version") { throw "Wrong tag" }
+          rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --no-self-update
+          if (-not (rustc -vV | Select-String 'host: x86_64-pc-windows-msvc')) { throw "Wrong host" }
+          "ILOADER_WORK_DIR=$env:RUNNER_TEMP\il" >> $env:GITHUB_ENV
+          "RUSTC=$(rustup which rustc)" >> $env:GITHUB_ENV
+          if (-not (Get-Command nasm.exe -ErrorAction SilentlyContinue)) {
+            choco install nasm -y --no-progress
+            "C:\Program Files\NASM" >> $env:GITHUB_PATH
+          }
+      - name: Install pinned NSH 0.12.0
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location $env:RUNNER_TEMP
+          curl.exe --proto '=https' -fsSL --retry 3 --max-time 300 https://github.com/longbridge/nsh/releases/download/v0.12.0/nsh-windows-x86_64.zip -o nsh.zip
+          if ((Get-FileHash nsh.zip).Hash -ne 'd2301b25c0356f74ff3fdbcf738a527f0eaec168ede43b5263639e7460073430') { throw "NSH digest mismatch" }
+          python -m zipfile -e nsh.zip .
+          .\nsh\bin\nsh.exe --version
+          "$env:RUNNER_TEMP\nsh\bin" >> $env:GITHUB_PATH
+      - name: Check, test and package the Windows runner
+        run: python -B scripts/windows.py ci
+      - name: Launch the extracted ZIP with isolated test data
+        shell: pwsh
+        run: ./scripts/test-windows.ps1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: windows-x86_64
+          path: ${{ runner.temp }}/il/artifacts/iloader-native-*-windows-x86_64.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

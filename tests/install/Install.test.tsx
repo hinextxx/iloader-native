@@ -61,7 +61,21 @@ test("disconnecting the selected device blocks even the IPA picker", async () =>
   const app = await start();
   await app.press("Refresh");
   await app.waitFor("No devices found.");
+  expect(app.shows("Get iTunes")).toBe(false);
   await app.press("Import IPA");
   await app.waitFor("You must select a device!");
   expect(app.texts()).toContain("No installation requested");
+});
+
+test("Windows forwards a Unicode IPA path without changing drive or separators", async () => {
+  const app = await open("./Fixture.tsx", { platform: "windows", width: 900, height: 1050, clock: {} });
+  await app.waitFor("Logged in as");
+  await app.waitFor("Phone · USB · Selected");
+  await app.press("Import IPA");
+  await app.waitFor("Picker opened");
+  await app.waitUntil(() => app.enabled("Import IPA"));
+  await app.press("Import IPA");
+  await app.waitFor("App limit reached");
+  await app.press("Dismiss");
+  await app.waitFor("sideload C:\\Apps\\My App 测试.ipa");
 });

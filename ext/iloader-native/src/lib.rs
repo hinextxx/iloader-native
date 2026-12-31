@@ -52,12 +52,26 @@ fn isolated() -> bool {
     cfg!(test) || std::env::var_os("ILOADER_ISOLATED").is_some()
 }
 
+#[cfg(windows)]
+fn windows_app_data(variable: &str, fallback: &str) -> Option<PathBuf> {
+    // Respect redirected profile folders. An empty or drive-relative value
+    // must never put account data beside the executable or in the CWD.
+    std::env::var_os(variable)
+        .map(PathBuf::from)
+        .filter(|path| path.is_absolute())
+        .or_else(|| {
+            std::env::home_dir()
+                .filter(|path| path.is_absolute())
+                .map(|home| home.join("AppData").join(fallback))
+        })
+}
+
 // Match Tauri BaseDirectory::AppData, independent of the fork's package identity.
 fn app_data() -> Option<PathBuf> {
     #[cfg(target_os = "macos")]
     let base = std::env::home_dir()?.join("Library/Application Support");
-    #[cfg(target_os = "windows")]
-    let base = PathBuf::from(std::env::var_os("APPDATA")?);
+    #[cfg(windows)]
+    let base = windows_app_data("APPDATA", "Roaming")?;
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     let base = std::env::var_os("XDG_DATA_HOME")
         .map(PathBuf::from)
@@ -111,7 +125,15 @@ fn update(path: &Path, key: &str, value: Value) -> Result<(), AppError> {
     let _guard = FILES.lock().unwrap_or_else(|e| e.into_inner());
     let mut store = read_json(path)?;
     store[key] = value;
-    let tmp = path.with_extension(format!("{}.tmp", uuid::Uuid::new_v4()));
+    write_private(path, store.to_string().as_bytes())
+        .map_err(|e| AppError::Filesystem("Unable to save settings".into(), e.to_string()))
+}
+
+// Keep the old file intact on a failed write or Windows sharing violation.
+// Close the temporary handle before replacing the destination on its volume.
+fn write_private(path: &Path, contents: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let tmp = path.with_file_name(format!(".iloader-{}.tmp", uuid::Uuid::new_v4()));
     let mut options = fs::OpenOptions::new();
     options.write(true).create_new(true);
     #[cfg(unix)]
@@ -119,18 +141,14 @@ fn update(path: &Path, key: &str, value: Value) -> Result<(), AppError> {
         use std::os::unix::fs::OpenOptionsExt;
         options.mode(0o600);
     }
-    let failure =
-        |e: std::io::Error| AppError::Filesystem("Unable to save settings".into(), e.to_string());
-    let mut file = options.open(&tmp).map_err(failure)?;
-    use std::io::Write;
-    let result = file
-        .write_all(store.to_string().as_bytes())
-        .and_then(|_| file.sync_all());
+    let mut file = options.open(&tmp)?;
+    let result = file.write_all(contents).and_then(|_| file.sync_all());
     drop(file);
-    result.and_then(|_| fs::rename(&tmp, path)).map_err(|err| {
-        let _ = fs::remove_file(&tmp);
-        failure(err)
-    })
+    result
+        .and_then(|_| fs::rename(&tmp, path))
+        .inspect_err(|_| {
+            let _ = fs::remove_file(&tmp);
+        })
 }
 
 fn store_get(key: &str) -> Result<Option<Value>, AppError> {
@@ -221,6 +239,20 @@ mod tests {
     // These tests share the process-wide session. One deliberately holds it
     // while a verification callback runs, the other expects a fresh login.
     pub(crate) static ACCOUNT_TEST: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+    #[test]
+    fn replacing_private_files_preserves_unicode_paths_and_cleans_up_after_failure() {
+        let folder = tempfile::tempdir().unwrap();
+        let file = folder.path().join("配对 文件.mobiledevicepairing");
+        write_private(&file, b"old pairing").unwrap();
+        write_private(&file, b"new").unwrap();
+        assert_eq!(fs::read(&file).unwrap(), b"new");
+        let occupied = folder.path().join("existing");
+        fs::create_dir(&occupied).unwrap();
+        assert!(write_private(&occupied, b"uncommitted").is_err());
+        assert!(occupied.is_dir());
+        assert_eq!(fs::read_dir(folder.path()).unwrap().count(), 2);
+    }
 
     #[test]
     fn preferences_update_individual_keys_and_preserve_malformed_files() {

@@ -85,6 +85,16 @@
     "continue": "继续",
     "no_keyring_available": "此设备无法保存登录凭据。"
   },
+  "windows": {
+    "edit": "编辑",
+    "help": "帮助",
+    "connect": "请安装 iTunes 或“Apple 设备”。用 USB 连接并解锁设备，按提示轻点“信任”。在 Apple 应用中看到设备后，点击“刷新”。",
+    "itunes": "获取 iTunes",
+    "devices": "获取“Apple 设备”",
+    "service": "如果 iTunes 仍无法识别设备，请在 Windows 的“服务”中检查 Apple Mobile Device Service 是否正在运行。",
+    "service_guide": "如何重新启动 Apple Mobile Device Service",
+    "open_failed": "无法打开支持链接"
+  },
   "device": {
     "title": "iDevice",
     "failed_select_prefix": "选择设备失败：",
@@ -263,6 +273,7 @@
     "browser": "在浏览器中打开下载链接",
     "release_page": "打开发布页面",
     "manual_dmg": "请在发布页面下载适用于这台 Mac 的 .dmg 安装包。",
+    "manual_zip": "下载 Windows x64 便携版 ZIP。退出 iloader-native，将整个压缩包解压到新文件夹，再运行 iloader-native.exe。请保留同目录下的 nsh 文件夹。",
     "download": "下载更新",
     "downloading": "正在下载更新",
     "received": "已下载 {{amount}}",

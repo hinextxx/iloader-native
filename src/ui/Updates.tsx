@@ -101,6 +101,9 @@ export function UpdateSettings() {
           <If when={platform.os === "macos" && manualRelease()}>
             <Hint text={t("update.manual_dmg")} />
           </If>
+          <If when={platform.os === "windows" && !release()?.canInstall}>
+            <Hint text={t("update.manual_zip")} />
+          </If>
           <If when={!update().failure}>
             <Action label={t(release()?.canInstall ? "update.download" : manualRelease() ? "update.release_page" : "update.browser")}
               disabled={nativeBusy()} onPress={download} />

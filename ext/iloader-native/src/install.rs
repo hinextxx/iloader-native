@@ -91,9 +91,16 @@ impl StagedArchive {
         if !source.is_file() {
             return Err(AppError::Misc("Select an existing IPA file".into()));
         }
-        Self::stage(source, |from, to| fs::hard_link(from, to)).map_err(|e| {
-            AppError::Filesystem("Failed to prepare temporary IPA".into(), e.to_string())
+        Self::stage(source, |from, to| {
+            // NTFS shares the read-only attribute across hard links. A
+            // read-only staging link cannot be deleted independently.
+            #[cfg(windows)]
+            if from.metadata()?.permissions().readonly() {
+                return Err(io::ErrorKind::Unsupported.into());
+            }
+            fs::hard_link(from, to)
         })
+        .map_err(|e| AppError::Filesystem("Failed to prepare temporary IPA".into(), e.to_string()))
     }
 
     fn stage(source: &Path, link: impl FnOnce(&Path, &Path) -> io::Result<()>) -> io::Result<Self> {
@@ -122,7 +129,14 @@ impl StagedArchive {
             if error.kind() == io::ErrorKind::AlreadyExists {
                 return Err(error);
             }
+            #[cfg(not(windows))]
             fs::copy(&source, &path)?;
+            // fs::copy would copy the read-only attribute as well.
+            #[cfg(windows)]
+            io::copy(
+                &mut fs::File::open(&source)?,
+                &mut fs::File::create_new(&path)?,
+            )?;
         }
         if !path.symlink_metadata()?.is_file() {
             return Err(io::Error::other("Invalid temporary IPA file"));
@@ -325,6 +339,26 @@ mod tests {
         assert_eq!(fs::read(&other.path).unwrap(), original);
         drop(other);
         assert_eq!(fs::read(source).unwrap(), original);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn read_only_original_keeps_its_attributes_and_the_stage_is_removable() {
+        let files = tempfile::tempdir().unwrap();
+        let source = files.path().join("测试 app.ipa");
+        fs::write(&source, b"original").unwrap();
+        let original = source.metadata().unwrap().permissions();
+        let mut read_only = original.clone();
+        read_only.set_readonly(true);
+        fs::set_permissions(&source, read_only).unwrap();
+        let staged = StagedArchive::new(&source).unwrap();
+        let input = staged.path.parent().unwrap().to_owned();
+        assert_eq!(fs::read(&staged.path).unwrap(), b"original");
+        drop(staged);
+        assert!(!input.exists());
+        assert!(source.metadata().unwrap().permissions().readonly());
+        assert_eq!(fs::read(&source).unwrap(), b"original");
+        fs::set_permissions(source, original).unwrap();
     }
 
     #[cfg(unix)]

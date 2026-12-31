@@ -132,17 +132,29 @@ fn new_host_label() -> String {
     format!("iloader-{}", &id[..6])
 }
 
-// These names are also used as file paths when keyring access is disabled.
-fn remote_pairing_key(udid: &str) -> String {
-    format!("rppairing1.1_file_{udid}")
+// FsStorage uses the key as a filename. Keep the original credential names,
+// but never interpret a device ID as a directory or an NTFS stream.
+fn pairing_key(prefix: &str, udid: &str) -> Result<String, AppError> {
+    if udid.is_empty()
+        || !udid
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+    {
+        return Err(AppError::DeviceComs("Invalid device identifier".into()));
+    }
+    Ok(format!("{prefix}{udid}"))
 }
 
-fn host_label_key(udid: &str) -> String {
-    format!("host_label_{udid}")
+fn remote_pairing_key(udid: &str) -> Result<String, AppError> {
+    pairing_key("rppairing1.1_file_", udid)
+}
+
+fn host_label_key(udid: &str) -> Result<String, AppError> {
+    pairing_key("host_label_", udid)
 }
 
 fn host_label(storage: &dyn SideloadingStorage, udid: &str) -> Result<String, AppError> {
-    let key = host_label_key(udid);
+    let key = host_label_key(udid)?;
     if let Some(value) = storage.retrieve_data(&key).map_err(|e| {
         AppError::Storage(
             "Failed to get pairing hostname from storage".into(),
@@ -166,7 +178,7 @@ fn cached_pairing(
     udid: &str,
 ) -> Result<Option<Vec<u8>>, AppError> {
     storage
-        .retrieve_data(&remote_pairing_key(udid))
+        .retrieve_data(&remote_pairing_key(udid)?)
         .map_err(|e| AppError::Storage("Failed to retrieve stored RPPairing".into(), e.to_string()))
 }
 
@@ -254,25 +266,12 @@ pub async fn place_pairing_cmd(
     place_file(device.pairing, &provider, bundle_id, path).await
 }
 
-pub async fn export_pairing_cmd(
+pub fn export_pairing_cmd(
     path: std::path::PathBuf,
     expected_udid: Option<String>,
 ) -> Result<(), AppError> {
     let device = selected_device_for(expected_udid.as_deref())?;
-    let mut options = tokio::fs::OpenOptions::new();
-    options.write(true).create(true).truncate(true);
-    #[cfg(unix)]
-    options.mode(0o600);
-    use tokio::io::AsyncWriteExt;
-    let mut file = options
-        .open(path)
-        .await
-        .map_err(|e| AppError::Filesystem("Failed to open pairing file".into(), e.to_string()))?;
-    file.write_all(&device.pairing)
-        .await
-        .map_err(|e| AppError::Filesystem("Failed to write pairing file".into(), e.to_string()))?;
-    file.flush()
-        .await
+    crate::write_private(&path, &device.pairing)
         .map_err(|e| AppError::Filesystem("Failed to save pairing file".into(), e.to_string()))
 }
 
@@ -347,7 +346,7 @@ pub async fn pairing_file(
         }
         with_pairing_storage(|storage| {
             storage
-                .store_data(&remote_pairing_key(&device.udid), &bytes)
+                .store_data(&remote_pairing_key(&device.udid)?, &bytes)
                 .map_err(|e| AppError::Storage("Failed to store RPPairing".into(), e.to_string()))
         })?;
         generated
@@ -380,8 +379,8 @@ fn pairing_xml(lockdown: plist::Value, remote: Option<plist::Value>) -> Result<V
 pub async fn delete_stored_rppairing(expected_udid: Option<String>) -> Result<(), AppError> {
     let device = selected_device_for(expected_udid.as_deref())?;
 
-    let cache_key = remote_pairing_key(&device.info.udid);
-    let host_label_key = host_label_key(&device.info.udid);
+    let cache_key = remote_pairing_key(&device.info.udid)?;
+    let host_label_key = host_label_key(&device.info.udid)?;
 
     with_pairing_storage(|storage| {
         storage.delete(&cache_key).map_err(|e| {
@@ -578,6 +577,19 @@ mod tests {
             fs::remove_file(file).unwrap();
         }
         fs::remove_dir(dir).unwrap();
+    }
+
+    #[test]
+    fn pairing_names_cannot_select_other_paths_or_ntfs_streams() {
+        for id in ["", r"test\..\name", "test/../name", "test:data", "test."] {
+            assert!(host_label_key(id).is_err());
+            assert!(remote_pairing_key(id).is_err());
+        }
+        assert_eq!(host_label_key("A-01").unwrap(), "host_label_A-01");
+        assert_eq!(
+            remote_pairing_key("A-01").unwrap(),
+            "rppairing1.1_file_A-01"
+        );
     }
 
     #[test]

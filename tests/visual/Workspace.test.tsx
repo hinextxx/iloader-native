@@ -86,3 +86,33 @@ test("installation dialogs block background refresh until dismissal", async () =
   await app.keyboard.press("mod+r");
   await app.waitFor("No devices found.");
 });
+
+test("Windows uses Ctrl shortcuts, protects dialogs and offers Apple setup links on disconnect", async () => {
+  const app = await open("../install/Fixture.tsx", { platform: "windows", width: 800, height: 900, clock: {} });
+  await app.waitFor("Phone · USB · Selected");
+  expect(app.shows("Get iTunes")).toBe(false);
+  for (const [label, key] of [
+    ["Manage Pairing File", "Ctrl+P"], ["Refresh Devices", "Ctrl+R"],
+    ["Certificates", "Ctrl+Shift+C"], ["App IDs", "Ctrl+Shift+A"],
+  ]) {
+    expect(app.accessibility("role:button[" + label + "]")?.description).toBe(key);
+  }
+  await app.keyboard.press("ctrl+l");
+  await app.waitFor("role:dialog[Logs]");
+  await app.keyboard.press("ctrl+r");
+  await app.keyboard.press("escape");
+  await app.wait(350);
+  expect(app.shows("Phone · USB · Selected")).toBe(true);
+  await app.keyboard.press("ctrl+r");
+  await app.waitFor("No devices found.");
+  await app.press("Get iTunes");
+  await app.waitFor("open https://apple.co/ms");
+  await app.press("Get Apple Devices");
+  await app.waitFor("open https://apps.microsoft.com/detail/9np83lwlpz9k");
+  await app.keyboard.press("ctrl+r");
+  await app.waitFor("Failed to connect to usbmuxd");
+  expect(app.texts().some(text => text.includes("Uninstall iTunes"))).toBe(false);
+  await app.press("How to restart Apple Mobile Device Service");
+  await app.press("Dismiss");
+  await app.waitFor("open https://support.apple.com/en-us/102347");
+});

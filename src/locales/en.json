@@ -85,6 +85,16 @@
     "continue": "Continue",
     "no_keyring_available": "Unable to save credentials on this device."
   },
+  "windows": {
+    "edit": "Edit",
+    "help": "Help",
+    "connect": "Install iTunes or Apple Devices. Connect by USB, unlock your device and tap Trust if prompted. Once it appears in the Apple app, click Refresh.",
+    "itunes": "Get iTunes",
+    "devices": "Get Apple Devices",
+    "service": "If iTunes still can’t see your device, check that Apple Mobile Device Service is running in Windows Services.",
+    "service_guide": "How to restart Apple Mobile Device Service",
+    "open_failed": "Could not open the support link"
+  },
   "device": {
     "title": "iDevice",
     "loading_devices": "Loading devices...",
@@ -335,6 +345,7 @@
     "browser": "Open download in browser",
     "release_page": "Open release page",
     "manual_dmg": "Download the .dmg for your Mac from the release page.",
+    "manual_zip": "Download the Windows x64 ZIP. Quit iloader-native, extract the entire ZIP to a new folder and run iloader-native.exe. Keep the nsh folder beside the executable.",
     "download": "Download update",
     "downloading": "Downloading update",
     "received": "Downloaded {{amount}}",

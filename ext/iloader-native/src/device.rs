@@ -120,12 +120,7 @@ pub async fn list_devices() -> Result<Vec<Result<DeviceInfo, AppError>>, AppErro
         return Ok(vec![]);
     }
 
-    let usbmuxd_addr = UsbmuxdAddr::from_env_var().map_err(|e| {
-        AppError::Usbmuxd(
-            "Invalid usbmuxd address from environment".into(),
-            e.to_string(),
-        )
-    })?;
+    let usbmuxd_addr = usbmuxd_address()?;
 
     let device_info_futures: Vec<_> = devs
         .iter()
@@ -215,8 +210,20 @@ pub fn cancel_pairing() -> Result<Option<DeviceInfo>, AppError> {
     Ok(selection()?.cancel_pairing())
 }
 
-pub async fn get_usbmuxd() -> Result<UsbmuxdConnection, AppError> {
-    UsbmuxdConnection::default()
+// Enumeration, pairing records and device services must use the same
+// endpoint. idevice defaults to the Apple service on loopback on Windows.
+fn usbmuxd_address() -> Result<UsbmuxdAddr, AppError> {
+    UsbmuxdAddr::from_env_var().map_err(|e| {
+        AppError::Usbmuxd(
+            "Invalid usbmuxd address from environment".into(),
+            e.to_string(),
+        )
+    })
+}
+
+async fn get_usbmuxd() -> Result<UsbmuxdConnection, AppError> {
+    usbmuxd_address()?
+        .connect(0)
         .await
         .map_err(|e| AppError::Usbmuxd("Failed to connect to usbmuxd".into(), e.to_string()))
 }
@@ -236,19 +243,19 @@ pub async fn get_provider_from_connection(
             AppError::DeviceComsWithMessage("Failed to get device".into(), e.to_string())
         })?;
 
-    let addr = UsbmuxdAddr::from_env_var().map_err(|e| {
-        AppError::Usbmuxd(
-            "Invalid usbmuxd address from environment".into(),
-            e.to_string(),
-        )
-    })?;
-    let provider = device.to_provider(addr, "iloader");
-    Ok(provider)
+    Ok(device.to_provider(usbmuxd_address()?, "iloader"))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[test]
+    fn default_windows_device_service_is_local() {
+        let UsbmuxdAddr::TcpSocket(addr) = UsbmuxdAddr::default();
+        assert_eq!(addr, std::net::SocketAddr::from(([127, 0, 0, 1], 27015)));
+    }
 
     fn device(id: u32) -> DeviceInfo {
         DeviceInfo {

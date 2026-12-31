@@ -87,13 +87,10 @@ pub async fn dispatch(command: &str, mut args: Value) -> Result<Value, AppError>
             )
             .await?
         }
-        "export_pairing_cmd" => {
-            pairing::export_pairing_cmd(
-                argument(&mut args, "path")?,
-                argument(&mut args, "expectedUdid")?,
-            )
-            .await?
-        }
+        "export_pairing_cmd" => pairing::export_pairing_cmd(
+            argument(&mut args, "path")?,
+            argument(&mut args, "expectedUdid")?,
+        )?,
         "delete_stored_rppairing" => {
             pairing::delete_stored_rppairing(argument(&mut args, "expectedUdid")?).await?
         }

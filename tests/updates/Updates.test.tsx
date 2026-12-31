@@ -1,9 +1,10 @@
 import { expect, open, test } from "nsh/test";
 
-const start = () => open("./Preview.tsx", { platform: "macos", width: 900, height: 1250, clock: {} });
+const start = (platform: "macos" | "windows" = "macos") =>
+  open("./Preview.tsx", { platform, width: 900, height: 1250, clock: {} });
 
-async function review() {
-  const app = await start();
+async function review(platform: "macos" | "windows" = "macos") {
+  const app = await start(platform);
   await app.waitFor("Update to 0.2.0");
   await app.wait(350); // Let the initial pairing dialog finish its exit transition.
   expect(app.shows("role:dialog[Software update]")).toBe(false);
@@ -60,6 +61,21 @@ test("manual checks handle network errors, current builds and manual installatio
   await app.press("Check for updates");
   await app.waitFor("Download the .dmg for your Mac from the release page.");
   expect(app.shows("Download update")).toBe(false);
+  await app.press("Open release page");
+  await app.waitFor("Browser unavailable");
+});
+
+test("Windows offers a portable x64 ZIP only when the runtime cannot self-install", async () => {
+  const app = await review("windows");
+  expect(app.shows("Download update")).toBe(true);
+  expect(app.texts().some(text => text.includes("Windows x64 ZIP"))).toBe(false);
+  await app.press("Check for updates");
+  await app.waitFor("Open release page");
+  expect(app.shows("Download update")).toBe(false);
+  const instructions = app.texts().find(text => text.includes("Windows x64 ZIP")) ?? "";
+  expect(instructions).toContain("iloader-native.exe");
+  expect(instructions).toContain("nsh folder");
+  expect(app.texts().some(text => text.includes(".dmg"))).toBe(false);
   await app.press("Open release page");
   await app.waitFor("Browser unavailable");
 });

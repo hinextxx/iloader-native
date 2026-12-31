@@ -1,8 +1,8 @@
-import { batch, cleanup, effect, signal, Text, View } from "nsh";
+import { batch, cleanup, effect, platform, signal, Text, View } from "nsh";
 import { invoke, type AppError } from "./bridge";
 import { t } from "./i18n";
 import { selectedDevice, type DeviceInfo } from "./store";
-import { Action, Busy, Hint, Modal, notify, report } from "./ui";
+import { Action, Busy, Hint, Modal, notify, report, WindowsDeviceHelp } from "./ui";
 
 type DeviceResult = { Ok: DeviceInfo } | { Err: AppError };
 
@@ -128,7 +128,10 @@ export function Device() {
         <Action label={t("common.refresh")} variant="outline" size="sm" disabled={blocked()} onPress={refreshDevices} />
       </View>
       <If when={loading()} else={
-        <If when={!devices().length}><Hint text={t("device.no_devices_found_period")} /></If>
+        <If when={!devices().length}>
+          <Hint text={t("device.no_devices_found_period")} />
+          <If when={platform.os === "windows"}><WindowsDeviceHelp /></If>
+        </If>
       }>
         <View class="flex-row items-center gap-2">
           <Busy />

@@ -1,5 +1,7 @@
-import { appInfo, Image, keymap, Scroll, signal, Text, View, windowSize } from "nsh";
+import { appInfo, cleanup, effect, Image, keymap, platform, Scroll, signal, Text, View, windowSize } from "nsh";
+import { Menu } from "nsh/desktop";
 import { AppleID } from "./AppleID";
+import { nativeBusy } from "./bridge";
 import { Device, refreshDevices } from "./Device";
 import { Installer } from "./Installer";
 import { t } from "./i18n";
@@ -9,8 +11,9 @@ import { Certificates } from "./pages/Certificates";
 import { Pairing } from "./pages/Pairing";
 import { Settings } from "./pages/Settings";
 import { ensureLoggedIn, ensureSelectedDevice, logsOpen, selectedDevice } from "./store";
-import { Action, hasOpenModal, Modal, Panel, ShortcutAction, visit } from "./ui";
+import { Action, hasOpenModal, Modal, Panel, ShortcutAction, visit, windowsHelpLinks } from "./ui";
 import { UpdateNotice } from "./ui/Updates";
+import { showUpdates } from "./updates";
 
 export function Workspace() {
   const page = signal<"certificates" | "app_ids" | "pairing" | null>(null);
@@ -29,11 +32,35 @@ export function Workspace() {
     { key: "mod+shift+c", label: "app.certificates", run: () => manage("certificates") },
     { key: "mod+shift+a", label: "app.app_ids", run: () => manage("app_ids") },
   ];
-  function bind(key: string, run: () => void) {
-    keymap.bind(key, () => { if (!hasOpenModal()) run(); });
+  const commands = [...actions, { key: "mod+l", label: "settings.view_logs", run: () => logsOpen.set(true) }];
+  const guarded = (run: () => void) => () => {
+    if (!hasOpenModal() && (platform.os !== "windows" || !nativeBusy())) run();
+  };
+  for (const action of commands) keymap.bind(action.key, guarded(action.run));
+  if (platform.os === "windows") {
+    // Alt or F10 opens the menu without taking a row from smaller windows.
+    Menu.setMenuBar("autoHide");
+    effect(() => Menu.setApplicationMenu([
+      { label: t("windows.edit"), submenu: [
+        { role: "undo" }, { role: "redo" }, { type: "separator" },
+        { role: "cut" }, { role: "copy" }, { role: "paste" }, { role: "selectAll" },
+      ] },
+      { label: t("app.section_management"), submenu: commands.map(action => ({
+        label: t(action.label), shortcut: action.key, onSelect: guarded(action.run),
+      })) },
+      { label: t("windows.help"), submenu: [
+        ...windowsHelpLinks(true).map(link => ({
+          label: link.label, onSelect: guarded(() => visit(link.url, "windows.open_failed")),
+        })),
+        { type: "separator" },
+        { label: t("update.title"), onSelect: guarded(showUpdates) },
+      ] },
+    ]));
+    cleanup(() => {
+      Menu.setApplicationMenu(null);
+      Menu.setMenuBar("shown");
+    });
   }
-  for (const action of actions) bind(action.key, action.run);
-  bind("mod+l", () => logsOpen.set(true));
   return (
     <View class="flex-1 bg-background">
       <View class="py-3 flex-row items-center gap-3 border-b border-border"

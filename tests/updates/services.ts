@@ -1,3 +1,4 @@
+import { platform } from "nsh";
 import { installMock } from "../../src/testing";
 
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
@@ -28,11 +29,13 @@ installMock({
     if (!options?.locale?.startsWith("en")) throw new Error("Missing locale");
     const n = ++checks;
     await wait(400);
-    if (n === 2) throw new Error("Feed unavailable");
+    const windows = platform.os === "windows";
+    if (n === 2 && !windows) throw new Error("Feed unavailable");
     if (n === 3) return null;
     return {
       version: "0.2.0", shell: false, canInstall: n === 1,
-      url: "https://github.com/hinextxx/iloader-native/releases/download/v0.2.0/iloader-native.tar.gz",
+      url: "https://github.com/hinextxx/iloader-native/releases/download/v0.2.0/" +
+        (windows ? "iloader-native-0.2.0-windows-x86_64.zip" : "iloader-native.tar.gz"),
       notes: "Improved device detection and installation progress.",
     };
   },

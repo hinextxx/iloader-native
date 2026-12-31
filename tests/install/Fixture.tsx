@@ -1,4 +1,4 @@
-import { Clipboard, mount, signal, Text, View } from "nsh";
+import { Clipboard, mount, platform, signal, Text, View } from "nsh";
 import { Window } from "nsh/desktop";
 import { Workspace } from "../../src/Workspace";
 import { fire, installMock } from "../../src/testing";
@@ -17,7 +17,14 @@ installMock({
   logged_in_as: () => account,
   stored_ids: () => [],
   invalidate_account: () => { account = null; },
-  list_devices: () => ++scans === 1 ? [{ Ok: phone }] : [],
+  list_devices: () => {
+    if (++scans === 1) return [{ Ok: phone }];
+    if (platform.os === "windows" && scans === 3) {
+      throw { type: "usbmuxd", message: "Failed to connect to usbmuxd" };
+    }
+    return [];
+  },
+  openUrl: ({url}) => request.set("open " + String(url)),
   has_stored_rppairing: () => true,
   copy: ({ text }) => Clipboard.writeText(String(text)),
   install_sidestore_operation: async ({ nightly, liveContainer, expectedUdid, requestId }) => {
@@ -49,7 +56,8 @@ installMock({
   },
   chooseIPA: () => {
     request.set("Picker opened");
-    return ++picks === 1 ? null : "/mock/My App 测试.ipa";
+    if (++picks === 1) return null;
+    return platform.os === "windows" ? "C:\\Apps\\My App 测试.ipa" : "/mock/My App 测试.ipa";
   },
   sideload_operation: ({ appPath, expectedUdid }) => {
     if (expectedUdid !== phone.udid) throw new Error("Missing installation target");

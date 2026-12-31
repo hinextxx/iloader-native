@@ -85,6 +85,15 @@
     "credentials_not_saved": "サインインしましたが、認証情報を保存できませんでした。",
     "refresh_failed": "アカウント情報を更新できませんでした"
   },
+  "windows": {
+    "edit": "編集",
+    "help": "iTunes または Apple デバイスをインストールしてください。USB で接続し、ロックを解除して、確認画面で「信頼」をタップします。アプリにデバイスが表示されたら「更新」をクリックしてください。",
+    "itunes": "iTunes を入手",
+    "devices": "Apple デバイスを入手",
+    "service": "iTunes がデバイスを認識しない場合は、Windows の「サービス」で Apple Mobile Device Service が実行中か確認してください。",
+    "service_guide": "Apple Mobile Device Service の再起動方法",
+    "open_failed": "サポートリンクを開けませんでした"
+  },
   "device": {
     "title": "デバイス",
     "loading_devices": "デバイスを読み込み中...",
@@ -313,6 +322,7 @@
     "browser": "ブラウザでダウンロード",
     "release_page": "リリースページを開く",
     "manual_dmg": "リリースページからお使いの Mac 用の .dmg ファイルをダウンロードしてください。",
+    "manual_zip": "Windows x64 用のポータブル版 ZIP をダウンロードしてください。iloader-native を終了し、ZIP 全体を新しいフォルダに展開してから iloader-native.exe を実行します。nsh フォルダは実行ファイルと同じ場所に置いてください。",
     "download": "アップデートをダウンロード",
     "downloading": "アップデートをダウンロード中",
     "received": "{{amount}} をダウンロード済み",
