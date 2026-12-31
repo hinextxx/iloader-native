@@ -10,7 +10,8 @@
     "copy_to_clipboard": "Panoya Kopyala",
     "more_details": "Daha Fazla Ayrıntı",
     "no_error": "Hata yok",
-    "copied_success": "Panoya kopyalandı"
+    "copied_success": "Panoya kopyalandı",
+    "retry": "Yeniden dene"
   },
   "dropdown": {
     "custom_value": "Özel değer",
@@ -39,12 +40,13 @@
     "sidestore_nightly": "SideStore (Geliştirme Sürümü)",
     "livecontainer_sidestore_stable": "LiveContainer + SideStore (Kararlı)",
     "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Geliştirme Sürümü)",
-    "import_ipa": "iPA İçe Aktar",
+    "import_ipa": "IPA İçe Aktar",
     "settings": "Ayarlar",
     "must_be_logged_in": "Oturum açmış olmalısınız!",
     "must_select_device": "Bir aygıt seçmelisiniz!",
     "ipa_files": "iPA Dosyaları",
-    "logo_alt": "iloader logosu"
+    "logo_alt": "iloader logosu",
+    "donate": "Bağış yap"
   },
   "apple_id": {
     "title": "Apple Kimliği",
@@ -79,7 +81,19 @@
     "hide_certificate_list": "Sertifika listesini gizle",
     "choose_what_to_revoke": "İptal edilecek sertifikayı seçin",
     "continue": "Devam Et",
-    "no_keyring_available": "Kimlik bilgileri bu aygıta kaydedilemiyor."
+    "no_keyring_available": "Kimlik bilgileri bu aygıta kaydedilemiyor.",
+    "credentials_not_saved": "Giriş yapıldı ancak giriş bilgileri kaydedilemedi.",
+    "refresh_failed": "Hesap bilgileri yenilenemedi"
+  },
+  "windows": {
+    "edit": "Düzen",
+    "help": "Yardım",
+    "connect": "iTunes veya Apple Aygıtları uygulamasını yükleyin. Aygıtı USB ile bağlayın, kilidini açın ve sorulduğunda Güven’e dokunun. Aygıt Apple uygulamasında göründüğünde Yenile’ye tıklayın.",
+    "itunes": "iTunes’u indir",
+    "devices": "Apple Aygıtları’nı indir",
+    "service": "iTunes veya Apple Aygıtları uygulamasının aygıtınızı algılayıp algılamadığını kontrol edin. iTunes algılamıyorsa Windows Hizmetleri’nde Apple Mobile Device Service’in çalıştığından emin olun.",
+    "service_guide": "Apple Mobile Device Service nasıl yeniden başlatılır?",
+    "open_failed": "Destek bağlantısı açılamadı"
   },
   "device": {
     "title": "iDevice",
@@ -100,6 +114,28 @@
     "completed": "İşlem tamamlandı.",
     "please_wait": "Lütfen bekleyin...",
     "copy_error_clipboard": "Hatayı panoya kopyala"
+  },
+  "progress": {
+    "checking": "Önbellekte kopya aranıyor",
+    "connecting": "Bağlanılıyor",
+    "downloading": "İndiriliyor",
+    "retrying": "İndirme yeniden deneniyor",
+    "cached": "Önbellekteki kopya kullanılıyor",
+    "verifying": "IPA doğrulanıyor",
+    "preparing": "Uygulama hazırlanıyor",
+    "signing": "Uygulama imzalanıyor",
+    "transferring": "Aygıta aktarılıyor",
+    "installing": "Aygıta yükleniyor",
+    "remaining": "{{time}} kaldı",
+    "waiting": "Bekliyor",
+    "skipped": "Atlandı",
+    "cancel": "İndirmeyi iptal et",
+    "canceling": "İptal ediliyor…",
+    "canceled": "İndirme iptal edildi",
+    "cancel_unavailable": "İndirme artık iptal edilemez.",
+    "cancel_failed": "İndirme iptal edilemedi. Yeniden deneyin.",
+    "retry": "İndirmeyi yeniden dene",
+    "target_changed": "Aygıt veya Apple ID değişti. Yeni bir yükleme başlatmadan önce ikisini de kontrol edin."
   },
   "operations": {
     "install_sidestore_title": "SideStore Yükleniyor",
@@ -197,7 +233,21 @@
     "stored_rppairing_deleted_success": "Kayıtlı eşleştirme başarıyla silindi!",
     "failed_delete_stored_rppairing": "Kayıtlı eşleştirme silinemedi",
     "dont_use_keyring": "Anahtar Zinciri'ni kullanma",
-    "dont_use_keyring_message": "Bu seçenek eşleştirme dosyalarını, anisette verilerini ve sertifikaları doğrudan diskte saklayarak iloader'ı daha az güvenli hâle getirir. Bunu yalnızca varsayılan anahtar zinciri depolaması çalışmıyorsa ve risklerin farkındaysanız etkinleştirin."
+    "dont_use_keyring_message": "Bu seçenek eşleştirme dosyalarını, anisette verilerini ve sertifikaları doğrudan diskte saklayarak iloader'ı daha az güvenli hâle getirir. Bunu yalnızca varsayılan anahtar zinciri depolaması çalışmıyorsa ve risklerin farkındaysanız etkinleştirin.",
+    "load_failed": "Ayarlar yüklenemedi",
+    "save_failed": "Ayarlar kaydedilemedi",
+    "restore_failed": "Önceki ayarlar geri yüklenemedi",
+    "previous_server": "Son kullanılan adres {{address}}",
+    "download_cache": "İndirme önbelleği",
+    "download_cache_hint": "iloader, doğrulanan indirmeleri yeniden kullanır ve her yüklemede yeni bir kopya imzalar.",
+    "loading_cache": "İndirilen dosyalar denetleniyor…",
+    "load_cache_failed": "İndirme önbelleği okunamadı",
+    "cache_empty": "Önbellekte indirilmiş dosya yok.",
+    "cache_total": "Toplam {{size}}",
+    "clear_cache": "İndirme önbelleğini temizle",
+    "clear_cache_message": "Önbellekteki tüm indirmeler ({{size}}) silinsin mi? iloader gerektiğinde bu dosyaları yeniden indirir. İçe aktarılan IPA dosyaları ve yüklü uygulamalar etkilenmez.",
+    "clearing_cache": "İndirme önbelleği temizleniyor…",
+    "clear_cache_failed": "İndirme önbelleği temizlenemedi"
   },
   "dialog": {
     "confirm": "Onayla",
@@ -221,7 +271,7 @@
         "Güvenlik Anahtarı ile 2FA desteklenmemektedir. Mümkünse 2FA'sı olmayan veya güvenilen aygıt 2FA'sına sahip bir Apple ID kullanın."
       ],
       "download": [
-        "SideStore'u ((link:https://github.com/SideStore/SideStore/releases)) üzerinden manuel olarak indirin ve yüklemek için \"iPA İçe Aktar\" düğmesini kullanın."
+        "SideStore’u ((link:https://github.com/SideStore/SideStore/releases)) adresinden indirin ve yüklemek için “IPA İçe Aktar” düğmesini kullanın."
       ],
       "house_arrest": [
         "[ios::26.3]Cihazınızın iOS 26.3 geliştirici beta sürümünde olmadığından emin olun, bu sürüm house arrest ile ilgili bir hata barındırır."
@@ -234,8 +284,8 @@
       "canceled": [],
       "operation_update": [],
       "usbmuxd": [
-        "[platform::windows]iTunes uygulamasının yüklü olduğundan ve aygıtınızı algılayabildiğinden emin olun.",
-        "[platform::windows]iTunes ve Apple Mobile Device Support uygulamalarını kaldırıp Microsoft Store üzerinden \"Apple Devices\" uygulamasını yükleyin.",
+        "[platform::windows]((link:https://apple.co/ms:iTunes)) uygulamasının yüklü olduğundan ve aygıtınızı algılayabildiğinden emin olun.",
+        "[platform::windows]Microsoft Store’dan Apple Aygıtları uygulamasını yükleyip aygıtınızı algılayıp algılamadığını kontrol edebilirsiniz.",
         "[platform::linux]usbmuxd paketinin kurulu olduğundan ve çalıştığından emin olun."
       ],
       "trust": [
@@ -257,7 +307,7 @@
         "Tarayıcıdan ((link:{{anisetteServerUrl}})) adresine erişebildiğinizden emin olun."
       ],
       "keyring": [
-        "Bu sorunu atlamak için ayarlarda \"Kimlik Bilgilerini kullanma\" seçeneğini etkinleştirmeyi deneyin. Unutmayın, bu yöntem daha az güvenlidir."
+        "Ayarlarda “Anahtar Zinciri'ni kullanma” seçeneğini etkinleştirmeyi deneyin. Bu yöntemin daha az güvenli olduğunu unutmayın."
       ],
       "misc": [
         "Tekrar deneyin. Uygulamayı, bilgisayarınızı ve/veya aygıtınızı yeniden başlatmak da yardımcı olabilir."
@@ -285,6 +335,38 @@
     "new_version_available": "Yeni bir sürüm mevcut: {{version}}. Güncellemek istiyor musunuz?",
     "updating": "Güncelleniyor...",
     "downloaded_restarting": "Güncelleme indirildi! Uygulama yeniden başlatılıyor...",
-    "failed_download": "Güncelleme indirilemedi: {{error}}"
+    "failed_download": "Güncelleme indirilemedi: {{error}}",
+    "title": "Yazılım güncellemesi",
+    "installed": "Yüklü sürüm {{version}}",
+    "latest": "En son sürüm {{version}}",
+    "notes": "Sürüm notları",
+    "available": "{{version}} sürümüne güncelle",
+    "current": "En son sürümü kullanıyorsunuz.",
+    "unavailable": "Bu sürümde güncelleme kullanılamıyor.",
+    "check": "Güncellemeleri denetle",
+    "checking": "Güncellemeler denetleniyor…",
+    "review": "Güncellemeyi görüntüle",
+    "browser": "İndirme bağlantısını tarayıcıda aç",
+    "release_page": "Sürüm sayfasını aç",
+    "manual_dmg": "Sürüm sayfasından Mac’inize uygun .dmg dosyasını indirin.",
+    "unsafe_folder": "Otomatik güncelleme durduruldu. Güncelleme sırasında klasörün tamamı değiştirilir. IPA dosyalarınızı ve diğer kişisel dosyalarınızı uygulama klasörünün dışında tutun.",
+    "manual_windows": "iloader-native’i kapatın. EXE ile kurulum yaptıysanız Windows x64 için yeni EXE yükleyicisini çalıştırın. Taşınabilir sürüm için Windows x64 ZIP dosyasının tamamını yeni, boş bir klasöre çıkarın. nsh klasörünü iloader-native.exe ile aynı konumda tutun.",
+    "manual_msi": "Bu kurulumu Windows Installer yönetiyor. Sürüm sayfasından Windows x64 MSI dosyasını indirin, iloader-native’i kapatın ve güncellemek için MSI dosyasını çalıştırın.",
+    "unknown_install": "Kurulum türü doğrulanamadığı için otomatik güncelleme durduruldu. iloader-native’i kapatın ve önceki paket türünü (EXE, MSI veya ZIP) kullanın. Taşınabilir sürümü yeni, boş bir klasöre çıkarın.",
+    "download": "Güncellemeyi indir",
+    "downloading": "Güncelleme indiriliyor",
+    "received": "{{amount}} indirildi",
+    "ready": "{{version}} sürümü yüklenmeye hazır.",
+    "restart": "Yükle ve yeniden başlat",
+    "on_quit": "Çıkışta yükle",
+    "restarting": "Yükleniyor ve yeniden başlatılıyor…",
+    "scheduling": "Çıkışta yüklemeye hazırlanılıyor…",
+    "scheduled": "Uygulamadan çıktığınızda {{version}} sürümü yüklenecek.",
+    "busy": "Yüklemeden önce devam eden işlemlerin tamamlanmasını bekleyin.",
+    "error_check": "Güncellemeler denetlenemedi",
+    "error_download": "Güncelleme indirilemedi",
+    "error_open": "İndirme bağlantısı açılamadı",
+    "error_restart": "Yükleme ve yeniden başlatma başarısız oldu",
+    "error_schedule": "Güncelleme çıkışta yüklenmek üzere hazırlanamadı"
   }
 }

@@ -10,7 +10,8 @@
     "copy_to_clipboard": "نسخ إلى الحافظة",
     "more_details": "مزيد من التفاصيل",
     "no_error": "لم يوجد خطأ",
-    "copied_success": "تم النسخ"
+    "copied_success": "تم النسخ",
+    "retry": "إعادة المحاولة"
   },
   "dropdown": {
     "custom_value": "قيمة محددة",
@@ -22,7 +23,7 @@
   "app": {
     "language": "لغة",
     "github": "GitHub",
-    "open_github_failed": "GitHub غير قادر على فتح رابط",
+    "open_github_failed": "تعذّر فتح رابط GitHub",
     "section_account": "الحساب",
     "section_placeholder": "نص مؤقت",
     "section_management": "إدارة",
@@ -31,20 +32,21 @@
     "certificates": "الشهادات",
     "app_ids": "معرفات التطبيقات",
     "devices": "الأجهزة",
-    "active_device": "{{name}} :فعال",
+    "active_device": "الجهاز النشط {{name}}",
     "select_device": "اختر جهاز",
     "installers": "المثبتون",
     "choose_build": "اختر إصدار",
-    "sidestore_stable": "SideStore (Stable)",
-    "sidestore_nightly": "SideStore (Nightly)",
-    "livecontainer_sidestore_stable": "LiveContainer + SideStore (Stable)",
-    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Nightly)",
-    "import_ipa": "IPA استورد",
+    "sidestore_stable": "SideStore (إصدار مستقر)",
+    "sidestore_nightly": "SideStore (إصدار ليلي)",
+    "livecontainer_sidestore_stable": "LiveContainer + SideStore (إصدار مستقر)",
+    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (إصدار ليلي)",
+    "import_ipa": "استيراد IPA",
     "settings": "الإعدادات",
     "must_be_logged_in": "عليك تسجيل الدخول",
     "must_select_device": "عليك اختيار جهاز",
     "ipa_files": "IPA ملفات",
-    "logo_alt": "iLoader أيقونة"
+    "logo_alt": "شعار iloader",
+    "donate": "تبرّع"
   },
   "apple_id": {
     "title": "معرف آبل",
@@ -75,11 +77,23 @@
     "valid_6digit": "يرجى ادخال الرمز الصحيح من 6 خانات",
     "submit": "ارسال",
     "max_certs_title": "تم الوصول للحد الأقصى من الشهادات",
-    "max_certs_desc": "سيحذف شهادتك ويقوم بإنتاج شهادة جديدة iLoader",
+    "max_certs_desc": "سيلغي iloader شهاداتك الحالية ويُنشئ شهادة جديدة.",
     "hide_certificate_list": "اخفاء قائمة الشهادات",
-    "choose_what_to_revoke": "اختر الشهادة التي تريد حذفها",
+    "choose_what_to_revoke": "اختيار الشهادات المراد إلغاؤها",
     "continue": "استمر",
-    "no_keyring_available": "فشل حفظ البيانات على هذا الجهاز"
+    "no_keyring_available": "فشل حفظ البيانات على هذا الجهاز",
+    "credentials_not_saved": "تم تسجيل الدخول، لكن تعذّر حفظ بيانات الدخول.",
+    "refresh_failed": "تعذّر تحديث تفاصيل الحساب"
+  },
+  "windows": {
+    "edit": "تحرير",
+    "help": "مساعدة",
+    "connect": "ثبّت iTunes أو تطبيق «أجهزة Apple». صِل جهازك عبر USB، ثم افتح قفله واضغط على «الوثوق» عند ظهور الطلب. عندما يظهر الجهاز في تطبيق Apple، انقر على «تحديث».",
+    "itunes": "تنزيل iTunes",
+    "devices": "تنزيل تطبيق «أجهزة Apple»",
+    "service": "تحقق من ظهور جهازك في iTunes أو تطبيق «أجهزة Apple». إذا لم يتعرّف عليه iTunes، فتأكد من تشغيل خدمة Apple Mobile Device Service ضمن خدمات Windows.",
+    "service_guide": "كيفية إعادة تشغيل خدمة Apple Mobile Device Service",
+    "open_failed": "تعذّر فتح رابط الدعم"
   },
   "device": {
     "title": "iDevice",
@@ -90,7 +104,7 @@
     "unable_load_devices_prefix": ":فشل تحديث الأجهزة",
     "no_devices_found_period": "لم يتم العثور على أجهزة",
     "selected": "تم الاختيار",
-    "pairing_in_progress_header": "{{device}} يتم الاقتران مع",
+    "pairing_in_progress_header": "جارٍ الاقتران مع {{device}}…",
     "pairing_in_progress_hint": "يرجى فتح قفل جهازك والضغط على \"الوثوق\" ثم كتابة رمزك للدخول في حال طلب منك ذلك",
     "pairing_cancel": "إلغاء",
     "failed_select": "فشل تحديد جهاز"
@@ -101,18 +115,40 @@
     "please_wait": "...يرجى الانتظار",
     "copy_error_clipboard": "نسخ نص الخطأ الى الحافظة"
   },
+  "progress": {
+    "checking": "جارٍ البحث عن نسخة مخزنة مؤقتًا",
+    "connecting": "جارٍ الاتصال",
+    "downloading": "جارٍ التنزيل",
+    "retrying": "جارٍ إعادة محاولة التنزيل",
+    "cached": "جارٍ استخدام النسخة المخزنة مؤقتًا",
+    "verifying": "جارٍ التحقق من ملف IPA",
+    "preparing": "جارٍ تجهيز التطبيق",
+    "signing": "جارٍ توقيع التطبيق",
+    "transferring": "جارٍ النقل إلى الجهاز",
+    "installing": "جارٍ التثبيت على الجهاز",
+    "remaining": "الوقت المتبقي {{time}}",
+    "waiting": "قيد الانتظار",
+    "skipped": "تم التخطي",
+    "cancel": "إلغاء التنزيل",
+    "canceling": "جارٍ الإلغاء…",
+    "canceled": "تم إلغاء التنزيل",
+    "cancel_unavailable": "لم يعد بإمكانك إلغاء التنزيل.",
+    "cancel_failed": "تعذّر إلغاء التنزيل. حاول مجددًا.",
+    "retry": "إعادة محاولة التنزيل",
+    "target_changed": "تغيّر الجهاز أو حساب Apple ID. تحقق منهما قبل بدء تثبيت جديد."
+  },
   "operations": {
-    "install_sidestore_title": "SideStore يتم تثيبت",
-    "install_sidestore_success_title": "!SideStore تم تثبيت",
-    "install_sidestore_success_message": "وقم بتحديث كل التطبيقات لاستكمال العملية SideStore افتح",
-    "install_sidestore_step_download": "SideStore تحميل",
-    "install_sidestore_step_install": "SideStore توقيع وتثبيت",
+    "install_sidestore_title": "جارٍ تثبيت SideStore",
+    "install_sidestore_success_title": "تم تثبيت SideStore!",
+    "install_sidestore_success_message": "افتح SideStore وحدّث جميع التطبيقات لإكمال التثبيت.",
+    "install_sidestore_step_download": "تنزيل SideStore",
+    "install_sidestore_step_install": "توقيع SideStore وتثبيته",
     "install_sidestore_step_pairing": "قم بوضع ملف الإقتران",
-    "install_livecontainer_title": "LiveContainer+SideStore يتم تثبيت",
-    "install_livecontainer_success_title": "LiveContainer+SideStore تم تثبيت",
-    "install_livecontainer_success_message": "لاستكمال العملية عليك فتح لايف كونتينر والذهاب الى الاعدادات ثم الضغط على \"استيراد الشهادة من سايدستور\" ثم من قائمة التطبيقات اضغط على أيقونة سايدستور وقم يتحديث لايف كونتينر",
-    "install_livecontainer_step_download": "LiveContainer+SideStore تحميل",
-    "install_livecontainer_step_install": "LiveContainer+SideStore توقيع وتثبيت",
+    "install_livecontainer_title": "جارٍ تثبيت LiveContainer وSideStore",
+    "install_livecontainer_success_title": "تم تثبيت LiveContainer وSideStore!",
+    "install_livecontainer_success_message": "لإكمال التثبيت، افتح LiveContainer وانتقل إلى الإعدادات واضغط على «Import Certificate From SideStore». ثم انتقل إلى التطبيقات واضغط على أيقونة SideStore وحدّث LiveContainer.",
+    "install_livecontainer_step_download": "تنزيل LiveContainer وSideStore",
+    "install_livecontainer_step_install": "توقيع LiveContainer وSideStore وتثبيتهما",
     "install_livecontainer_step_pairing": "قم بوضع ملف الإقتران",
     "sideload_title": "يتم تثبيت التطبيق",
     "sideload_step_install": "توقيع وتثبيت التطبيق"
@@ -139,7 +175,7 @@
     "failed_load": "فشل تحديث معرفات التطبيقات",
     "deleted_success": "!تم حذف معرف التطبيق",
     "failed_delete": "فشل حذف معرف التطبيق",
-    "available": "{{available}}/{{max}} عدد المعرفات المتوفرة",
+    "available": "المعرّفات المتاحة {{available}} من {{max}}",
     "none_found": "لم يتم العثور على معرفات تطبيقات",
     "name": "الاسم",
     "expiration": "مدة انتهاء الصلاحية",
@@ -166,7 +202,7 @@
     "exporting_pairing_file": "...يتم استخراج ملف الإقتران",
     "pairing_file_exported_success": "تم استخراج ملف الإقتران!",
     "failed_export_pairing_file": "فشل استخراج ملف الإقتران",
-    "export_not_recommended": "(استخراجه (لا ينصح بهذه الطريقة",
+    "export_not_recommended": "تصدير (غير مستحسن)",
     "refresh_installed_apps": "تحديث التطبيقات المثبتة",
     "place_all": "ضع ملف الاقتران في كل التطبيقات"
   },
@@ -190,21 +226,35 @@
     "info": "معلومات",
     "warn": "تحذير",
     "error": "خطأ",
-    "language_hint": "<translation>هنا</translation> بإمكانك المساعدة في الترجمة من",
+    "language_hint": "يمكنك المساهمة في الترجمة من <translation>هنا</translation>.",
     "delete_stored_rppairing": "حذف ملف الإقتران المحفوظ",
     "delete_stored_rppairing_message": "هل أنت متأكد من رغبتك بحذف ملف الإقتران المحفوظ؟ هذا سيتطلب منك إعادة الإقتران مجدداً",
     "deleting_stored_rppairing": "...يتم حذف ملف الإقتران المحفوظ",
     "stored_rppairing_deleted_success": "!تم حذف ملف الإقتران المحفوظ",
     "failed_delete_stored_rppairing": "فشل حذف ملف الإقتران المحفوظ",
-    "dont_use_keyring": "keyring لا تستعمل تشفير حلقة المفاتيح",
-    "dont_use_keyring_message": "لا يعمل وأنت على دراية بالمخاطر keyring أقل أمانً عبر تخزينه لملفات الإقتران، حالة سيرفير أنيسيت وشهاداتك على القرص المحلي لجهازك الحالي. قم بتفعيل هذا الإعداد فقط في حال أن تشفير حلقة المفاتيح iLoader هذا الإجراء يجعل"
+    "dont_use_keyring": "عدم استخدام سلسلة المفاتيح",
+    "dont_use_keyring_message": "يؤدي تخزين ملفات الاقتران وحالة Anisette والشهادات على القرص إلى تقليل أمان iloader. لا تفعّل هذا الخيار إلا إذا تعذّر استخدام سلسلة المفاتيح الافتراضية وكنت تدرك المخاطر.",
+    "load_failed": "تعذّر تحميل الإعدادات",
+    "save_failed": "تعذّر حفظ الإعدادات",
+    "restore_failed": "تعذّرت استعادة الإعدادات السابقة",
+    "previous_server": "آخر عنوان مستخدم هو {{address}}",
+    "download_cache": "ذاكرة التنزيلات المؤقتة",
+    "download_cache_hint": "يعيد iloader استخدام التنزيلات التي تم التحقق منها ويوقّع نسخة جديدة عند كل تثبيت.",
+    "loading_cache": "جارٍ التحقق من التنزيلات…",
+    "load_cache_failed": "تعذّرت قراءة ذاكرة التنزيلات المؤقتة",
+    "cache_empty": "لا توجد تنزيلات مخزنة مؤقتًا.",
+    "cache_total": "الإجمالي {{size}}",
+    "clear_cache": "مسح ذاكرة التنزيلات المؤقتة",
+    "clear_cache_message": "هل تريد حذف جميع التنزيلات المخزنة مؤقتًا ({{size}})؟ سيعيد iloader تنزيلها عند الحاجة. لن تتأثر ملفات IPA المستوردة أو التطبيقات المثبتة.",
+    "clearing_cache": "جارٍ مسح ذاكرة التنزيلات المؤقتة…",
+    "clear_cache_failed": "تعذّر مسح ذاكرة التنزيلات المؤقتة"
   },
   "dialog": {
     "confirm": "تأكيد",
     "cancel": "إلغاء"
   },
   "error": {
-    "title": "{{msg}} :حدث خطأ",
+    "title": "حدث خطأ — {{msg}}",
     "unknown": "غير معروف",
     "suggestions_heading": "اقتراحات",
     "suggestions": {
@@ -212,19 +262,19 @@
         "معرف آبل الخاص بك قد يكون تحت السن المسموح به لاستعمال خاصيات المطور"
       ],
       "account_locked": [
-        "لا تقلق! هذا الخطأ عادة سببه عدة محاولات فاشلة لتسجيل الدخول، ولن يسبب لك أي مشاكل",
-        "قم بزيارة الرابط ((link:https://iforgot.apple.com)) لإلغاء القفل عن حسابك"
+        "لا داعي للقلق، يحدث هذا عادةً بعد عدة محاولات فاشلة لتسجيل الدخول.",
+        "تفضّل بزيارة ((link:https://iforgot.apple.com/)) لإلغاء قفل حسابك."
       ],
       "auth": [
-        "تأكد أن بياناتك المدخلة صحيحة وأعد المحاولة مجدداً، حتى لو كانو صحيحين",
-        "اذا استمر هذا الخطأ، حاول باستعمال حساب آبل مختلف",
-        "حماية التحقق بخطوتين غير مدعومة، إن أمكن استعمل معرف آبل بدون تحقق بخطوتين او تحقق بخطوتين مفعل على الأجهزة المقترنة"
+        "تأكد من صحة بيانات الدخول ثم حاول مجددًا، حتى لو كانت صحيحة.",
+        "إذا استمرت المشكلة، فجرّب حساب Apple ID آخر.",
+        "المصادقة الثنائية باستخدام مفتاح أمان غير مدعومة. إن أمكن، استخدم حساب Apple ID يعتمد على جهاز موثوق للمصادقة الثنائية أو حسابًا لم تُفعّل فيه المصادقة الثنائية."
       ],
       "download": [
-        "قم بتحميل سايدستور يدوياً من الرابط ((link:https://github.com/SideStore/SideStore/releases)) واضغط على \"استيراد\" لتثبيته"
+        "نزّل SideStore يدويًا من ((link:https://github.com/SideStore/SideStore/releases)) ثم اضغط على «استيراد IPA» لتثبيته."
       ],
       "house_arrest": [
-        "تأكد أن نظام جهازك ليس على نسخة تجريبية من اصدار 26.3 حيث هناك مشكلة بما يدعى الإقامة الإجبارية [ios::26.3]"
+        "[ios::26.3]تأكد من أن جهازك لا يعمل بالإصدار التجريبي للمطورين من iOS 26.3، إذ يحتوي على خلل في خدمة House Arrest."
       ],
       "pairing": [
         "حاول إعادة توصيل جهازك والقيام بذلك مجدداً",
@@ -234,9 +284,9 @@
       "canceled": [],
       "operation_update": [],
       "usbmuxd": [
-        "[platform::windows]تأكد من تثبيتك لأيتونز وأنه يتعرف على جهازك",
-        "[platform::windows]من متجر مايكروسوفت apple devices وقم بتثبيت  apple mobile device support قم بإلغاء تثبيت أيتونز و ",
-        "[platform::linux]تم تثبيته وقيد التشغيل USBMUXD تأكد أن "
+        "[platform::windows]تأكد من تثبيت ((link:https://apple.co/ms:iTunes)) وتحقق من قدرته على اكتشاف جهازك.",
+        "[platform::windows]يمكنك أيضًا تثبيت تطبيق «أجهزة Apple» من Microsoft Store والتحقق من ظهور جهازك فيه.",
+        "[platform::linux]تأكد من تثبيت usbmuxd وتشغيله."
       ],
       "trust": [
         "قم بفتح قفل جهازك واذهب الى الشاشة الرئيسية ثم وافق على اقتراح الإقتران عبر الضغط على الوثوق"
@@ -245,20 +295,26 @@
         "تأكد أن جهازك فعلاً متصل",
         "حاول إعادة توصيل جهازك مجدداً. اذا استمر الخطأ حاول استعمال منفذ آخر او وصلة مختلفة"
       ],
-      "not_logged_in": ["سجل دخول لمعرف آبل الخاص بك اولاً"],
-      "no_device_selected": ["قم باختيار جهاز اولاً عبر الضغط عليه"],
+      "not_logged_in": [
+        "سجل دخول لمعرف آبل الخاص بك اولاً"
+      ],
+      "no_device_selected": [
+        "قم باختيار جهاز اولاً عبر الضغط عليه"
+      ],
       "anisette": [
         "تأكد أن لديك اتصال انترنت فعال",
         "قم بتغيير سيرفير أنيسيت. حاول عدة سيرفيرات",
         "تأكد أن بامكانك الدخول إلى الرابط ((link:{{anisetteServerUrl}})) في متصفحك"
       ],
       "keyring": [
-        "حاول تفعيل إعداد \"لا تستخدم تشفير حلقة المفاتيح\" لتفادي هذا الخطأ. مع العلم أن هذا أقل أماناً"
+        "جرّب تفعيل «عدم استخدام سلسلة المفاتيح» في الإعدادات. يرجى الانتباه إلى أن هذه الطريقة أقل أمانًا."
       ],
       "misc": [
         "حاول مجدداً. إعادة تشغيل التطبيق، حاسوبك وجهازك قد يفيد في بعض الحالات"
       ],
-      "admin": ["حاول إعادة تشغيل التطبيق كمسؤول"],
+      "admin": [
+        "حاول إعادة تشغيل التطبيق كمسؤول"
+      ],
       "filesystem": [
         "تأكد أن التطبيق يمتلك صلاحيات القراءة والكتابة على حاسوبك"
       ],
@@ -273,12 +329,44 @@
         "التطبيقات المنتهية صلاحيتها ولا يمكن فتحها أيضاً تحسب من ضمن الثلاث تطبيقات المسموحة فقط"
       ]
     },
-    "support_message": "للحصول على المساعدة <github>GitHub مشاكل</github> أو <discord>Discord</discord> اذا استمر هذا الخطأ اضغط على \"نسخ إلى الحافظة\" وأرسله إلى سيرفير"
+    "support_message": "إذا استمرت المشكلة، فاضغط على «نسخ إلى الحافظة» وأرسل رسالة الخطأ عبر <discord>Discord</discord> أو أبلغ عن المشكلة على <github>GitHub</github> لطلب المساعدة."
   },
   "update": {
     "new_version_available": "هل ترغب بتحميله؟ {{version}} :هناك إصدار أحدث من التطبيق متوفر للتحميل",
     "updating": "...يتم التحميل",
     "downloaded_restarting": "...تم التحميل، يجرى إعادة تشغيل التطبيق ",
-    "failed_download": "{{error}}:فشل تحميل الإصدار الجديد"
+    "failed_download": "تعذّر تنزيل التحديث — {{error}}",
+    "title": "تحديث البرنامج",
+    "installed": "الإصدار المثبّت {{version}}",
+    "latest": "أحدث إصدار {{version}}",
+    "notes": "ملاحظات الإصدار",
+    "available": "التحديث إلى {{version}}",
+    "current": "تستخدم أحدث إصدار.",
+    "unavailable": "التحديثات غير متاحة في هذه النسخة.",
+    "check": "البحث عن تحديثات",
+    "checking": "جارٍ البحث عن تحديثات…",
+    "review": "عرض التحديث",
+    "browser": "فتح رابط التنزيل في المتصفح",
+    "release_page": "فتح صفحة الإصدار",
+    "manual_dmg": "نزّل ملف ‎.dmg المناسب لجهاز Mac من صفحة الإصدار.",
+    "unsafe_folder": "تم إيقاف التحديث التلقائي. يستبدل برنامج التحديث المجلد بأكمله. احتفظ بملفات IPA وملفاتك الشخصية الأخرى خارج مجلد التطبيق.",
+    "manual_windows": "أغلق iloader-native. إذا استخدمت ملف EXE للتثبيت، فشغّل برنامج التثبيت الجديد بصيغة EXE لنظام Windows x64. للنسخة المحمولة، استخرج محتويات ملف ZIP الخاص بنظام Windows x64 بالكامل إلى مجلد جديد فارغ. أبقِ المجلد nsh بجوار الملف iloader-native.exe.",
+    "manual_msi": "يدير Windows Installer هذا التثبيت. نزّل ملف MSI لنظام Windows x64 من صفحة الإصدار، ثم أغلق iloader-native وشغّل ملف MSI للتحديث.",
+    "unknown_install": "تم إيقاف التحديث التلقائي لتعذّر التحقق من نوع التثبيت. أغلق iloader-native واستخدم نوع الحزمة السابق نفسه (EXE أو MSI أو ZIP). استخرج النسخة المحمولة إلى مجلد جديد فارغ.",
+    "download": "تنزيل التحديث",
+    "downloading": "جارٍ تنزيل التحديث",
+    "received": "تم تنزيل {{amount}}",
+    "ready": "الإصدار {{version}} جاهز للتثبيت.",
+    "restart": "تثبيت وإعادة تشغيل",
+    "on_quit": "التثبيت عند الخروج",
+    "restarting": "جارٍ التثبيت وإعادة التشغيل…",
+    "scheduling": "جارٍ التحضير للتثبيت عند الخروج…",
+    "scheduled": "سيتم تثبيت الإصدار {{version}} عند الخروج.",
+    "busy": "انتظر حتى تكتمل المهام الحالية قبل التثبيت.",
+    "error_check": "تعذّر البحث عن تحديثات",
+    "error_download": "تعذّر تنزيل التحديث",
+    "error_open": "تعذّر فتح رابط التنزيل",
+    "error_restart": "تعذّر التثبيت وإعادة التشغيل",
+    "error_schedule": "تعذّر تجهيز التحديث للتثبيت عند الخروج"
   }
 }

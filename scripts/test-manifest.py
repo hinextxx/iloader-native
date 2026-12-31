@@ -129,8 +129,18 @@ def main(work):
             platforms.add("windows-x86_64")
         dest = root / "signed"
         args = ["--entry", root, "--key", work / "test.secret", *inputs]
+        if previous:
+            for tag in ["", ".es", ".de", ".fr", ".zh-CN", ".ja"]:
+                source = SCRIPT.parent.parent / f"RELEASE_NOTES{tag}.md"
+                (root / source.name).write_bytes(source.read_bytes())
+            if version == "1.0.2":
+                args.extend(["--notes", root / "RELEASE_NOTES.md"])
         run(*args, "--out", dest, *(["--previous", previous] if previous else []))
-        actual = json.loads((dest / "latest.json").read_bytes())["platforms"]
+        manifest = json.loads((dest / "latest.json").read_bytes())
+        expected_languages = {"es", "de", "fr", "zh-CN", "ja"} if version == "1.0.1" else set()
+        if set(manifest.get("localizedNotes", {})) != expected_languages:
+            raise RuntimeError("Incorrect release notes selection")
+        actual = manifest["platforms"]
         if actual.keys() != platforms:
             raise RuntimeError("Wrong signed platforms")
         if previous is None:

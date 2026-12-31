@@ -4,6 +4,7 @@
   "common": {
     "confirm": "Bestätigen",
     "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
     "dismiss": "Schließen",
     "refresh": "Aktualisieren",
     "delete": "Löschen",
@@ -22,6 +23,7 @@
   "app": {
     "language": "Sprache",
     "github": "GitHub",
+    "donate": "Spenden",
     "open_github_failed": "GitHub-Link konnte nicht geöffnet werden",
     "section_account": "Konto",
     "section_placeholder": "Platzhalter",
@@ -52,6 +54,8 @@
     "sign_out": "Abmelden",
     "signing_out": "Wird abgemeldet...",
     "sign_out_failed": "Abmeldung fehlgeschlagen",
+    "credentials_not_saved": "Du bist angemeldet, aber deine Anmeldedaten konnten nicht gespeichert werden.",
+    "refresh_failed": "Kontodaten konnten nicht aktualisiert werden",
     "signed_out_success": "Erfolgreich abgemeldet!",
     "saved_logins": "Gespeicherte Anmeldungen",
     "sign_in": "Anmelden",
@@ -78,24 +82,61 @@
     "max_certs_desc": "iloader widerruft deine vorhandenen Zertifikate und erstellt ein neues.",
     "hide_certificate_list": "Zertifikatliste ausblenden",
     "choose_what_to_revoke": "Auswählen, was widerrufen werden soll",
-    "continue": "Weiter"
+    "continue": "Weiter",
+    "no_keyring_available": "Auf diesem Gerät können keine Anmeldedaten gespeichert werden."
+  },
+  "windows": {
+    "edit": "Bearbeiten",
+    "help": "Hilfe",
+    "connect": "Installiere iTunes oder Apple-Geräte. Schließe dein Gerät per USB an, entsperre es und tippe bei Aufforderung auf „Vertrauen“. Sobald es in der Apple-App erscheint, klicke auf „Aktualisieren“.",
+    "itunes": "iTunes herunterladen",
+    "devices": "Apple-Geräte herunterladen",
+    "service": "Prüfe, ob iTunes oder Apple-Geräte dein Gerät erkennt. Falls iTunes es nicht erkennt, prüfe in den Windows-Diensten, ob der Dienst „Apple Mobile Device Service“ ausgeführt wird.",
+    "service_guide": "So startest du den Apple Mobile Device Service neu",
+    "open_failed": "Der Supportlink konnte nicht geöffnet werden"
   },
   "device": {
     "title": "iDevice",
-    "failed_select_prefix": "Gerät konnte nicht ausgewählt werden: ",
     "loading_devices": "Geräte werden geladen...",
     "no_devices_found": "Keine Geräte gefunden",
     "found_device": "Gerät gefunden",
     "found_devices": "Geräte gefunden",
     "unable_load_devices_prefix": "Geräte konnten nicht geladen werden: ",
     "no_devices_found_period": "Keine Geräte gefunden.",
-    "selected": "Ausgewählt"
+    "selected": "Ausgewählt",
+    "pairing_in_progress_header": "Kopplung mit {{device}}…",
+    "pairing_in_progress_hint": "Entsperre dein Gerät, tippe auf „Vertrauen“ und gib bei Aufforderung deinen Code ein.",
+    "pairing_cancel": "Abbrechen",
+    "failed_select": "Gerät konnte nicht ausgewählt werden",
+    "failed_select_prefix": "Gerät konnte nicht ausgewählt werden: "
   },
   "operation": {
     "failed": "Vorgang fehlgeschlagen.",
     "completed": "Vorgang abgeschlossen",
     "please_wait": "Bitte warten...",
     "copy_error_clipboard": "Fehler in die Zwischenablage kopieren"
+  },
+  "progress": {
+    "checking": "Zwischenspeicher wird nach einer Kopie durchsucht",
+    "connecting": "Verbindung wird hergestellt",
+    "downloading": "Download läuft",
+    "retrying": "Download wird erneut versucht",
+    "cached": "Zwischengespeicherte Kopie wird verwendet",
+    "verifying": "IPA wird überprüft",
+    "preparing": "App wird vorbereitet",
+    "signing": "App wird signiert",
+    "transferring": "Übertragung auf das Gerät",
+    "installing": "Installation auf dem Gerät",
+    "remaining": "Noch {{time}}",
+    "waiting": "Warten",
+    "skipped": "Übersprungen",
+    "cancel": "Download abbrechen",
+    "canceling": "Abbruch läuft…",
+    "canceled": "Download abgebrochen",
+    "cancel_unavailable": "Der Download kann nicht mehr abgebrochen werden.",
+    "cancel_failed": "Der Download konnte nicht abgebrochen werden. Versuche es erneut.",
+    "retry": "Download erneut versuchen",
+    "target_changed": "Das Gerät oder die Apple-ID hat sich geändert. Prüfe beides, bevor du eine neue Installation startest."
   },
   "operations": {
     "install_sidestore_title": "SideStore wird installiert",
@@ -163,9 +204,24 @@
     "pairing_file_exported_success": "Pairing-Datei erfolgreich exportiert!",
     "failed_export_pairing_file": "Pairing-Datei konnte nicht exportiert werden",
     "export_not_recommended": "Exportieren (Nicht empfohlen)",
-    "refresh_installed_apps": "Installierte Apps aktualisieren"
+    "refresh_installed_apps": "Installierte Apps aktualisieren",
+    "place_all": "In allen Apps ablegen"
   },
   "settings": {
+    "load_failed": "Einstellungen konnten nicht geladen werden",
+    "save_failed": "Einstellungen konnten nicht gespeichert werden",
+    "restore_failed": "Die vorherigen Einstellungen konnten nicht wiederhergestellt werden",
+    "previous_server": "Zuletzt verwendeter Server {{address}}",
+    "download_cache": "Download-Cache",
+    "download_cache_hint": "iloader verwendet geprüfte Downloads erneut und signiert für jede Installation eine neue Kopie.",
+    "loading_cache": "Downloads werden überprüft…",
+    "load_cache_failed": "Der Download-Cache konnte nicht gelesen werden",
+    "cache_empty": "Keine Downloads im Cache.",
+    "cache_total": "Insgesamt {{size}}",
+    "clear_cache": "Download-Cache leeren",
+    "clear_cache_message": "Alle zwischengespeicherten Downloads ({{size}}) löschen? iloader lädt sie bei Bedarf erneut herunter. Importierte IPA-Dateien und installierte Apps bleiben erhalten.",
+    "clearing_cache": "Download-Cache wird geleert…",
+    "clear_cache_failed": "Der Download-Cache konnte nicht geleert werden",
     "anisette_server": "Anisette-Server:",
     "custom_anisette_placeholder": "Benutzerdefinierter Anisette-Server",
     "custom_anisette": "Benutzerdefiniert",
@@ -175,6 +231,7 @@
     "reset_anisette_message": "Möchtest du den Anisette-Zustand wirklich zurücksetzen? Du musst deinen 2FA-Code erneut eingeben.",
     "resetting_anisette_state": "Anisette-Zustand wird zurückgesetzt...",
     "anisette_state_reset_success": "Anisette-Zustand erfolgreich zurückgesetzt",
+    "anisette_state_not_found": "Kein Anisette-Status zum Zurücksetzen vorhanden",
     "failed_reset_anisette_state": "Anisette-Zustand konnte nicht zurückgesetzt werden",
     "view_logs": "Logs anzeigen",
     "logs": "Logs",
@@ -184,7 +241,14 @@
     "info": "Info",
     "warn": "Warnung",
     "error": "Fehler",
-    "language_hint": "Du kannst <translation>hier</translation> bei der Übersetzung helfen."
+    "language_hint": "Du kannst <translation>hier</translation> bei der Übersetzung helfen.",
+    "delete_stored_rppairing": "Gespeicherte Kopplung löschen",
+    "delete_stored_rppairing_message": "Möchtest du die gespeicherte Kopplungsdatei für dieses Gerät löschen? Anschließend musst du das Gerät erneut koppeln.",
+    "deleting_stored_rppairing": "Gespeicherte Kopplung wird gelöscht…",
+    "stored_rppairing_deleted_success": "Gespeicherte Kopplung gelöscht.",
+    "failed_delete_stored_rppairing": "Gespeicherte Kopplung konnte nicht gelöscht werden",
+    "dont_use_keyring": "Schlüsselbund nicht verwenden",
+    "dont_use_keyring_message": "Diese Einstellung verringert die Sicherheit von iloader, da Kopplungsdateien, Anisette-Status und Zertifikate auf der Festplatte gespeichert werden. Aktiviere sie nur, wenn der Standardschlüsselbund nicht funktioniert und dir die Risiken bewusst sind."
   },
   "dialog": {
     "confirm": "Bestätigen",
@@ -193,9 +257,114 @@
   "error": {
     "title": "Ein Fehler ist aufgetreten: {{msg}}",
     "unknown": "Unbekannt",
+    "suggestions_heading": "Vorschläge",
+    "suggestions": {
+      "underage": [
+        "Das für deine Apple-ID hinterlegte Alter liegt möglicherweise unter dem Mindestalter für die Nutzung der Entwicklerdienste."
+      ],
+      "account_locked": [
+        "Keine Sorge. Das passiert meist nach mehreren fehlgeschlagenen Anmeldeversuchen und ist harmlos.",
+        "Öffne ((link:https://iforgot.apple.com/)), um dein Konto zu entsperren."
+      ],
+      "auth": [
+        "Prüfe deine Anmeldedaten und versuche es erneut, auch wenn sie korrekt waren.",
+        "Falls das Problem weiterhin besteht, versuche es mit einer anderen Apple-ID.",
+        "Die Zwei-Faktor-Authentifizierung mit Sicherheitsschlüsseln wird nicht unterstützt. Verwende nach Möglichkeit eine Apple-ID ohne Zwei-Faktor-Authentifizierung oder mit Bestätigung über ein vertrauenswürdiges Gerät."
+      ],
+      "download": [
+        "Lade SideStore manuell von ((link:https://github.com/SideStore/SideStore/releases)) herunter und installiere es über „IPA importieren“."
+      ],
+      "house_arrest": [
+        "[ios::26.3]Prüfe, ob auf deinem Gerät eine Entwickler-Beta von iOS 26.3 läuft. Diese Version enthält einen Fehler im Dienst „House Arrest“."
+      ],
+      "pairing": [
+        "Verbinde das Gerät erneut und wiederhole die Aktion.",
+        "Prüfe, ob auf deinem Gerät ein Code eingerichtet ist.",
+        "Verbinde dein Gerät per USB anstelle einer drahtlosen Verbindung."
+      ],
+      "canceled": [],
+      "operation_update": [],
+      "usbmuxd": [
+        "[platform::windows]Vergewissere dich, dass ((link:https://apple.co/ms:iTunes)) installiert ist und dein Gerät erkennt.",
+        "[platform::windows]Deinstalliere iTunes und Apple Mobile Device Support. Installiere danach „Apple-Geräte“ aus dem Microsoft Store.",
+        "[platform::linux]Stelle sicher, dass usbmuxd installiert ist und läuft."
+      ],
+      "trust": [
+        "Entsperre dein Gerät, öffne den Home-Bildschirm und bestätige alle Vertrauensanfragen."
+      ],
+      "device_coms": [
+        "Prüfe, ob das Gerät richtig mit dem Computer verbunden ist.",
+        "Trenne das Gerät und schließe es erneut an. Falls das Problem weiterhin besteht, versuche es mit einem anderen USB-Anschluss und Kabel."
+      ],
+      "not_logged_in": [
+        "Melde dich zuerst mit deiner Apple-ID an."
+      ],
+      "no_device_selected": [
+        "Wähle ein Gerät aus, um fortzufahren."
+      ],
+      "anisette": [
+        "Prüfe die Internetverbindung deines Computers.",
+        "Wechsle den Anisette-Server. Probiere mehrere Server aus.",
+        "Prüfe, ob du ((link:{{anisetteServerUrl}})) im Browser öffnen kannst."
+      ],
+      "keyring": [
+        "Aktiviere in den Einstellungen versuchsweise „Schlüsselbund nicht verwenden“. Beachte, dass dies die Sicherheit verringert."
+      ],
+      "misc": [
+        "Versuche es erneut. Es kann auch helfen, die App, den Computer oder das Telefon neu zu starten."
+      ],
+      "admin": [
+        "Versuche, die App mit erhöhten Rechten auszuführen (als Administrator oder root)."
+      ],
+      "filesystem": [
+        "Stelle sicher, dass iloader auf deinem System Dateien lesen und schreiben darf."
+      ],
+      "not_enough_app_ids": [
+        "Für die Installation dieser App sind nicht genügend App-IDs verfügbar.",
+        "Warte, bis die App-IDs nach 7 Tagen ablaufen, und versuche es erneut. Sie können nicht früher gelöscht werden.",
+        "Bei der Installation über SideStore werden manchmal weniger App-IDs benötigt. Versuche, die App von dort zu installieren."
+      ],
+      "max_apps": [
+        "Mit einer kostenlosen Apple-ID kannst du höchstens 3 Apps gleichzeitig per Sideloading installieren.",
+        "Lösche andere auf diese Weise installierte Apps, um Platz für diese App zu schaffen.",
+        "Auch abgelaufene Apps zählen zum Limit von 3 Apps."
+      ]
+    },
     "support_message": "Wenn das Problem weiterhin besteht, \"In die Zwischenablage kopieren\" drücken und den kopierten Fehler im <discord>Discord</discord> oder als <github>GitHub-Issue</github> melden."
   },
   "update": {
+    "title": "Softwareupdate",
+    "installed": "Installierte Version {{version}}",
+    "latest": "Neueste Version {{version}}",
+    "notes": "Versionshinweise",
+    "available": "Auf Version {{version}} aktualisieren",
+    "current": "Du bist auf dem neuesten Stand.",
+    "unavailable": "In dieser Version sind keine Updates verfügbar.",
+    "check": "Nach Updates suchen",
+    "checking": "Updates werden gesucht…",
+    "review": "Update anzeigen",
+    "browser": "Download im Browser öffnen",
+    "release_page": "Versionsseite öffnen",
+    "manual_dmg": "Lade die .dmg-Datei für deinen Mac von der Versionsseite herunter.",
+    "unsafe_folder": "Das automatische Update wurde gestoppt. Beim Update wird der gesamte Ordner ersetzt. Bewahre IPA-Dateien und andere persönliche Dateien außerhalb des App-Ordners auf.",
+    "manual_windows": "Beende iloader-native. Wenn du zur Installation eine EXE verwendet hast, führe das neue EXE-Installationsprogramm für Windows x64 aus. Für die portable Version entpacke die gesamte ZIP-Datei für Windows x64 in einen neuen, leeren Ordner. Belasse den Ordner nsh neben iloader-native.exe.",
+    "manual_msi": "Windows Installer verwaltet diese Installation. Lade die MSI-Datei für Windows x64 von der Versionsseite herunter, beende iloader-native und führe die MSI-Datei aus, um das Update zu installieren.",
+    "unknown_install": "Das automatische Update wurde gestoppt, weil sich die Installationsart nicht ermitteln ließ. Beende iloader-native und verwende denselben Pakettyp wie zuvor (EXE, MSI oder ZIP). Entpacke portable Versionen in einen neuen, leeren Ordner.",
+    "download": "Update herunterladen",
+    "downloading": "Update wird heruntergeladen",
+    "received": "{{amount}} heruntergeladen",
+    "ready": "Version {{version}} kann jetzt installiert werden.",
+    "restart": "Installieren und neu starten",
+    "on_quit": "Beim Beenden installieren",
+    "restarting": "Installation und Neustart laufen…",
+    "scheduling": "Installation beim Beenden wird vorbereitet…",
+    "scheduled": "Version {{version}} wird beim Beenden der App installiert.",
+    "busy": "Warte vor der Installation, bis alle laufenden Aufgaben abgeschlossen sind.",
+    "error_check": "Suche nach Updates fehlgeschlagen",
+    "error_download": "Update konnte nicht heruntergeladen werden",
+    "error_open": "Downloadlink konnte nicht geöffnet werden",
+    "error_restart": "Installation und Neustart fehlgeschlagen",
+    "error_schedule": "Installation beim Beenden konnte nicht vorbereitet werden",
     "new_version_available": "Eine neue Version ist verfügbar: {{version}}. Möchtest du aktualisieren?",
     "updating": "Wird aktualisiert...",
     "downloaded_restarting": "Update heruntergeladen! App wird neu gestartet...",

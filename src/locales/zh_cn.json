@@ -265,6 +265,69 @@
       ],
       "trust": [
         "请解锁设备并返回主屏幕，出现信任提示时轻点“信任”。"
+      ],
+      "underage": [
+        "你的 Apple ID 登记年龄可能未达到开发者服务的最低年龄要求。"
+      ],
+      "account_locked": [
+        "连续多次登录失败后，Apple 可能会暂时锁定账户。",
+        "请前往 ((link:https://iforgot.apple.com/)) 解锁账户。"
+      ],
+      "auth": [
+        "请核对账户和密码，即使信息正确也请再试一次。",
+        "如果问题仍然存在，请尝试其他 Apple ID。",
+        "暂不支持使用安全密钥进行双重认证。可以改用通过受信任设备验证或未启用双重认证的 Apple ID。"
+      ],
+      "download": [
+        "请从 ((link:https://github.com/SideStore/SideStore/releases)) 手动下载 SideStore，再点击“导入 IPA”进行安装。"
+      ],
+      "house_arrest": [
+        "[ios::26.3]请确认设备未运行 iOS 26.3 开发者测试版，该版本的 House Arrest 服务存在问题。"
+      ],
+      "pairing": [
+        "请重新连接设备，然后再试一次。",
+        "请确认设备已设置锁屏密码。",
+        "请使用 USB 数据线连接设备，避免使用无线连接。"
+      ],
+      "canceled": [],
+      "operation_update": [],
+      "usbmuxd": [
+        "[platform::windows]请确认已安装 ((link:https://apple.co/ms:iTunes))，并检查它能否识别设备。",
+        "[platform::windows]也可以从 Microsoft Store 安装“Apple 设备”，然后检查它能否识别设备。",
+        "[platform::linux]请确认已安装并运行 usbmuxd。"
+      ],
+      "not_logged_in": [
+        "请先登录 Apple ID。"
+      ],
+      "no_device_selected": [
+        "请先选择设备。"
+      ],
+      "anisette": [
+        "请确认电脑已连接到互联网。",
+        "请切换 Anisette 服务器，可尝试多个服务器。",
+        "请确认能在浏览器中打开 ((link:{{anisetteServerUrl}}))。"
+      ],
+      "keyring": [
+        "可尝试在设置中启用“不使用钥匙串”。此选项会降低安全性。"
+      ],
+      "misc": [
+        "请再试一次。也可尝试重启应用、电脑或手机。"
+      ],
+      "admin": [
+        "可尝试以管理员或 root 身份运行应用。"
+      ],
+      "filesystem": [
+        "请确认 iloader 有权在系统中读取和写入文件。"
+      ],
+      "not_enough_app_ids": [
+        "可用的 App ID 不足，无法安装此应用。",
+        "App ID 有效期为 7 天，无法提前删除。请等到有 App ID 到期后再试。",
+        "通过 SideStore 安装有时能减少所需的 App ID 数量，可以尝试从那里安装。"
+      ],
+      "max_apps": [
+        "使用免费 Apple ID 时，最多只能同时安装 3 个侧载应用。",
+        "请删除其他侧载应用，为此应用腾出名额。",
+        "已过期的应用仍会占用这 3 个名额。"
       ]
     },
     "support_message": "如果问题仍然存在，请按“复制到剪贴板”，并将复制的错误信息发送到<discord>Discord</discord>或提交<github>GitHub issue</github>以获取支持。"

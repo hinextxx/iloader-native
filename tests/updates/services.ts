@@ -17,6 +17,7 @@ export const folder = {
 
 installMock({
   initialize: () => ({ preferences: { lang: "en" }, keyringAvailable: true }),
+  set_preference: () => undefined,
   stored_ids: () => [account],
   logged_in_as: () => signedIn ? account : null,
   login_stored: async () => { await wait(1800); signedIn = true; },
@@ -37,7 +38,8 @@ installMock({
 }, {
   shellInfo: () => ({ version: "0.1.0", build: 1, nshVersion: "0.12.0", packages: false }),
   checkForUpdate: async options => {
-    if (!options?.locale?.startsWith("en")) throw new Error("Missing locale");
+    const french = options?.locale?.startsWith("fr");
+    if (!french && !options?.locale?.startsWith("en")) throw new Error("Missing locale");
     const n = ++checks;
     await wait(400);
     const windows = platform.os === "windows";
@@ -47,7 +49,7 @@ installMock({
       version: "0.2.0", shell: false, canInstall: n === 1,
       url: "https://github.com/hinextxx/iloader-native/releases/download/v0.2.0/" +
         (windows ? "iloader-native-0.2.0-windows-x86_64.zip" : "iloader-native.tar.gz"),
-      notes: "Improved device detection and installation progress.",
+      notes: french ? "Détection des appareils améliorée." : "Improved device detection and installation progress.",
     };
   },
   downloadUpdate: async (progress, options) => {

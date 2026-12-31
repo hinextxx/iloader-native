@@ -32,7 +32,9 @@ TMPDIR="$work/tmp/" python3 -I -B scripts/test-manifest.py
 
 `update-smoke` 在隔离的工作目录里为两个相邻版本构建真实的 Debug 包。它使用一次性密钥和本地文件，调用 [NSH](https://nsh.dev/docs/app-updates/) 生成并验证签名和差分包，检查截断的下载、缺失或被改动的签名清单、完整包暂存和降级保护，再把补丁安装到临时副本并与目标应用比较。这个过程不接触真实 Apple 账户或正在使用的应用，也无法验证线上 GitHub 的可用性。
 
-`test-manifest.py` 使用模拟的 Mach-O 和 PE 文件头，覆盖双 Mac 架构、初次加入 Windows 以及三个平台同时发布补丁的迁移过程。脚本检查架构、路径、归档元数据、清单签名、补丁以及被篡改或缺失的旧包。每台 Mac 只编译自己的架构。
+`test-manifest.py` 使用模拟的 Mach-O 和 PE 文件头，覆盖双 Mac 架构、初次加入 Windows 以及三个平台同时发布补丁的迁移过程。脚本检查架构、路径、归档元数据、清单签名、多语言更新说明、补丁以及被篡改或缺失的旧包。每台 Mac 只编译自己的架构。
+
+发布前同步英文 `RELEASE_NOTES.md` 以及西语、德语、法语、简中和日语的 `RELEASE_NOTES.<语言>.md`。英文内容用于 GitHub 草稿和 NSH 默认说明。生成清单时会校验每份译文的内容与摘要，手动上传时请把 `notes.*.md` 和 `latest.json` 放在同一个 Release。指定 `--notes 文件` 会仅使用该文件，适合单独测试。
 
 ## 签名材料
 

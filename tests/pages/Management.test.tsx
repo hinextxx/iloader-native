@@ -159,6 +159,28 @@ test("a preset stores its hostname and changing language updates the mounted for
   expect(app.shows("new.ani.sidestore.io")).toBe(true);
 });
 
+test("Windows settings switch between all six README languages without a restart", async () => {
+  const app = await open("./Fixture.tsx", { width: 850, height: 1350, platform: "windows", clock: {} });
+  await app.press("Preferences");
+  await app.waitFor("Software update");
+  let current = "English";
+  for (const [language, cache, update] of [
+    ["Español", "Caché de descargas", "Actualización de software"],
+    ["Deutsch", "Download-Cache", "Softwareupdate"],
+    ["Français", "Cache des téléchargements", "Mise à jour logicielle"],
+    ["简体中文", "下载缓存", "软件更新"],
+    ["日本語", "ダウンロードキャッシュ", "ソフトウェアアップデート"],
+    ["English", "Download Cache", "Software update"],
+  ]) {
+    await app.press(current);
+    await app.press(language);
+    await app.wait(350);
+    await app.waitFor(cache);
+    expect(app.shows(update)).toBe(true);
+    current = language;
+  }
+});
+
 test("reset and deleting a pairing each require confirmation and deleting clears selection", async () => {
   const app = await show("Preferences");
   await app.press("Reset Anisette State");

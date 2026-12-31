@@ -26,6 +26,7 @@ export const installing = () => ["scheduling", "restarting"].includes(update().p
 export const checking = () => update().phase === "checking";
 export const downloading = () => update().phase === "downloading";
 let transfer: AbortController | undefined;
+let checkedLocale: string | undefined;
 
 function fail(previous: State, task: Task, error: unknown) {
   update.set({ ...previous, failure: { task, message: normalizeError(error).message } });
@@ -41,7 +42,8 @@ export async function checkUpdates() {
       update.set({ phase: "unavailable" });
       return;
     }
-    const release = await api.checkForUpdate({ locale: locale() });
+    checkedLocale = locale();
+    const release = await api.checkForUpdate({ locale: checkedLocale });
     // Even a read-only installation needs the right manual installer.
     if (release && platform.os === "windows" && !await checkWindowsInstall(release)) return;
     update.set(release ? { phase: "available", release } : { phase: "current" });
@@ -53,7 +55,10 @@ export async function checkUpdates() {
 export function showUpdates() {
   if (nativeBusy() || hasOpenModal()) return;
   updateOpen.set(true);
-  if (!update().release && !checking()) void checkUpdates();
+  // NSH selects localized notes during a check. Refresh on demand after
+  // switching languages, without replacing an already staged update.
+  const stale = update().phase === "available" && checkedLocale !== locale();
+  if ((!update().release || stale) && !checking()) void checkUpdates();
 }
 
 export function cancelUpdate() {

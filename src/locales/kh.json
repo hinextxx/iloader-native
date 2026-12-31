@@ -1,5 +1,5 @@
 {
-  "subtitle": "កម្មវិធីជំនួយ ការតម្លើងApp",
+  "subtitle": "ជំនួយការដំឡើងកម្មវិធីពីខាងក្រៅ",
   "version": "កំណែ",
   "common": {
     "confirm": "បញ្ជាក់",
@@ -7,10 +7,11 @@
     "dismiss": "បិទ",
     "refresh": "ធ្វើឱ្យថ្មី",
     "delete": "លុប",
-    "copy_to_clipboard": "ចម្លងទៅ clipboard",
+    "copy_to_clipboard": "ចម្លងទៅក្ដារតម្បៀតខ្ទាស់",
     "more_details": "ព័ត៌មានបន្ថែម",
     "no_error": "គ្មានកំហុស",
-    "copied_success": "បានចម្លងទៅ clipboard"
+    "copied_success": "បានចម្លងទៅក្ដារតម្បៀតខ្ទាស់",
+    "retry": "ព្យាយាមម្ដងទៀត"
   },
   "dropdown": {
     "custom_value": "កំណត់តម្លៃខ្លួនឯង",
@@ -39,12 +40,13 @@
     "sidestore_nightly": "SideStore (កំណែសាកល្បង)",
     "livecontainer_sidestore_stable": "LiveContainer + SideStore (កំណែល្អ)",
     "livecontainer_sidestore_nightly": "LiveContainer + SideStore (កំណែសាកល្បង)",
-    "import_ipa": "តម្លើងAppខាងក្រៅ(IPA)",
+    "import_ipa": "នាំចូល IPA",
     "settings": "ការកំណត់",
     "must_be_logged_in": "សូមបញ្ចូលចូលគណនី!",
     "must_select_device": "សូមជ្រើសរើសឧបករណ៍!",
     "ipa_files": "ឯកសារ IPA",
-    "logo_alt": "រូបសញ្ញា iloader"
+    "logo_alt": "រូបសញ្ញា iloader",
+    "donate": "បរិច្ចាគ"
   },
   "apple_id": {
     "title": "Apple ID",
@@ -79,7 +81,19 @@
     "hide_certificate_list": "លាក់បញ្ជីវិញ្ញាបនបត្រ",
     "choose_what_to_revoke": "ជ្រើសរើសអ្វីត្រូវលុប",
     "continue": "បន្ត",
-    "no_keyring_available": "មិនអាចរក្សាទុកព័ត៌មានគណនីនៅលើឧបករណ៍នេះបាន"
+    "no_keyring_available": "មិនអាចរក្សាទុកព័ត៌មានគណនីនៅលើឧបករណ៍នេះបាន",
+    "credentials_not_saved": "បានចូលគណនី ប៉ុន្តែមិនអាចរក្សាទុកព័ត៌មានចូលគណនីបានទេ។",
+    "refresh_failed": "មិនអាចធ្វើបច្ចុប្បន្នភាពព័ត៌មានគណនីបានទេ"
+  },
+  "windows": {
+    "edit": "កែសម្រួល",
+    "help": "ជំនួយ",
+    "connect": "ដំឡើង iTunes ឬ Apple Devices។ ភ្ជាប់តាម USB ដោះសោឧបករណ៍ ហើយចុច «ទុកចិត្ត» នៅពេលមានសំណើ។ ពេលឃើញឧបករណ៍ក្នុងកម្មវិធីរបស់ Apple សូមចុច «ធ្វើឱ្យថ្មី»។",
+    "itunes": "ទាញយក iTunes",
+    "devices": "ទាញយក Apple Devices",
+    "service": "ពិនិត្យថាតើ iTunes ឬ Apple Devices រកឃើញឧបករណ៍ឬអត់។ បើ iTunes រកមិនឃើញ សូមពិនិត្យក្នុងសេវាកម្ម Windows ថា Apple Mobile Device Service កំពុងដំណើរការ។",
+    "service_guide": "របៀបចាប់ផ្ដើម Apple Mobile Device Service ឡើងវិញ",
+    "open_failed": "មិនអាចបើកតំណជំនួយបានទេ"
   },
   "device": {
     "title": "ឧបករណ៍ iDevice",
@@ -99,23 +113,45 @@
     "failed": "ប្រតិបត្តិការបរាជ័យ។",
     "completed": "ប្រតិបត្តិការបានបញ្ចប់",
     "please_wait": "សូមរង់ចាំ...",
-    "copy_error_clipboard": "ចម្លងកំហុសទៅ clipboard"
+    "copy_error_clipboard": "ចម្លងកំហុសទៅក្ដារតម្បៀតខ្ទាស់"
+  },
+  "progress": {
+    "checking": "កំពុងពិនិត្យច្បាប់ចម្លងក្នុងឃ្លាំងសម្ងាត់",
+    "connecting": "កំពុងភ្ជាប់",
+    "downloading": "កំពុងទាញយក",
+    "retrying": "កំពុងព្យាយាមទាញយកម្ដងទៀត",
+    "cached": "កំពុងប្រើច្បាប់ចម្លងក្នុងឃ្លាំងសម្ងាត់",
+    "verifying": "កំពុងផ្ទៀងផ្ទាត់ IPA",
+    "preparing": "កំពុងរៀបចំកម្មវិធី",
+    "signing": "កំពុងចុះហត្ថលេខាលើកម្មវិធី",
+    "transferring": "កំពុងផ្ទេរទៅឧបករណ៍",
+    "installing": "កំពុងដំឡើងលើឧបករណ៍",
+    "remaining": "នៅសល់ {{time}}",
+    "waiting": "កំពុងរង់ចាំ",
+    "skipped": "បានរំលង",
+    "cancel": "បោះបង់ការទាញយក",
+    "canceling": "កំពុងបោះបង់…",
+    "canceled": "បានបោះបង់ការទាញយក",
+    "cancel_unavailable": "មិនអាចបោះបង់ការទាញយកនៅដំណាក់កាលនេះបានទេ។",
+    "cancel_failed": "មិនអាចបោះបង់ការទាញយកបានទេ។ សូមព្យាយាមម្ដងទៀត។",
+    "retry": "ទាញយកម្ដងទៀត",
+    "target_changed": "ឧបករណ៍ ឬ Apple ID បានផ្លាស់ប្ដូរ។ សូមពិនិត្យទាំងពីរមុនពេលចាប់ផ្ដើមដំឡើងម្ដងទៀត។"
   },
   "operations": {
     "install_sidestore_title": "កំពុងដំឡើង SideStore",
     "install_sidestore_success_title": "បានដំឡើង SideStore!",
-    "install_sidestore_success_message": "បើក SideStore ហើយធ្វើការ refresh ដើម្បីបញ្ចប់ការដំឡើង!",
+    "install_sidestore_success_message": "សូមបើក SideStore ហើយធ្វើឱ្យកម្មវិធីទាំងអស់ថ្មី ដើម្បីបញ្ចប់ការដំឡើង។",
     "install_sidestore_step_download": "ទាញយក SideStore",
-    "install_sidestore_step_install": "បញ្ជាក់ និងដំឡើង SideStore",
+    "install_sidestore_step_install": "ចុះហត្ថលេខានិងដំឡើង SideStore",
     "install_sidestore_step_pairing": "ដាក់ឯកសារ Pairing",
     "install_livecontainer_title": "កំពុងដំឡើង LiveContainer+SideStore",
     "install_livecontainer_success_title": "បានដំឡើង LiveContainer+SideStore!",
-    "install_livecontainer_success_message": "ដើម្បីបញ្ចប់ សូមបើក LiveContainer ទៅកាន់ settings ហើយចុច \"Import Certificate From SideStore\" បន្ទាប់មកទៅ apps ចុចរូបសញ្ញា sidestore ហើយធ្វើការធ្វើឱ្យថ្មី LiveContainer។",
+    "install_livecontainer_success_message": "ដើម្បីបញ្ចប់ សូមបើក LiveContainer ចូលទៅការកំណត់ ហើយចុច «Import Certificate From SideStore»។ បន្ទាប់មកចូលទៅបញ្ជីកម្មវិធី ចុចរូបសញ្ញា SideStore ហើយធ្វើឱ្យ LiveContainer ថ្មី។",
     "install_livecontainer_step_download": "ទាញយក LiveContainer+SideStore",
-    "install_livecontainer_step_install": "បញ្ជាក់ និងដំឡើង LiveContainer+SideStore",
+    "install_livecontainer_step_install": "ចុះហត្ថលេខានិងដំឡើង LiveContainer + SideStore",
     "install_livecontainer_step_pairing": "ដាក់ឯកសារ Pairing",
     "sideload_title": "កំពុងដំឡើងកម្មវិធី",
-    "sideload_step_install": "បញ្ជាក់ និងដំឡើងកម្មវិធី"
+    "sideload_step_install": "ចុះហត្ថលេខានិងដំឡើងកម្មវិធី"
   },
   "certificates": {
     "manage": "គ្រប់គ្រងវិញ្ញាបនបត្រ",
@@ -182,22 +218,36 @@
     "anisette_state_reset_success": "បានកំណត់ Anisette ឡើងវិញដោយជោគជ័យ",
     "anisette_state_not_found": "មិនមាន Anisette សម្រាប់កំណត់ឡើងវិញ",
     "failed_reset_anisette_state": "កំណត់ Anisette ឡើងវិញបរាជ័យ",
-    "view_logs": "មើល Logs",
-    "logs": "Logs",
-    "log_level": "កម្រិត Log:",
-    "no_logs_yet": "មិនទាន់មាន Logs ទេ។",
-    "debug": "ខ្វះចន្លោះ",
-    "info": "ព័ត៌មានបន្ថែម",
-    "warn": "ការប្រមាន",
-    "error": "មានកំហុស",
+    "view_logs": "មើលកំណត់ហេតុ",
+    "logs": "កំណត់ហេតុ",
+    "log_level": "កម្រិតកំណត់ហេតុ",
+    "no_logs_yet": "មិនទាន់មានកំណត់ហេតុទេ។",
+    "debug": "បំបាត់កំហុស",
+    "info": "ព័ត៌មាន",
+    "warn": "ការព្រមាន",
+    "error": "កំហុស",
     "language_hint": "អ្នកអាចជួយបកប្រែ <translation>នៅទីនេះ</translation>។",
-    "delete_stored_rppairing": "ការលុប Pairing ដែលបានរក្សាទុក",
-    "delete_stored_rppairing_message": "តើអ្នកប្រាកដថាចង់លុប pairing សម្រាប់ឧបករណ៍នេះ? អ្នកនឹងត្រូវ pair ម្តងទៀត។",
+    "delete_stored_rppairing": "លុបការផ្គូផ្គងដែលបានរក្សាទុក",
+    "delete_stored_rppairing_message": "តើអ្នកប្រាកដថាចង់លុបឯកសារផ្គូផ្គងដែលបានរក្សាទុកសម្រាប់ឧបករណ៍នេះឬ? អ្នកនឹងត្រូវផ្គូផ្គងម្តងទៀត។",
     "deleting_stored_rppairing": "កំពុងលុប pairing...",
     "stored_rppairing_deleted_success": "ការលុប pairing បានជោគជ័យ!",
     "failed_delete_stored_rppairing": "ការលុប pairing បរាជ័យ",
     "dont_use_keyring": "កុំប្រើ keyring",
-    "dont_use_keyring_message": "វាធ្វើឱ្យ iloader មិនសុវត្ថិភាព ដោយរក្សាទុកទិន្នន័យលើ disk។ ប្រើតែបើចាំបាច់។"
+    "dont_use_keyring_message": "ការរក្សាទុកឯកសារផ្គូផ្គង ស្ថានភាព Anisette និងវិញ្ញាបនបត្រនៅលើថាសធ្វើឱ្យ iloader មានសុវត្ថិភាពតិចជាងមុន។ សូមបើកជម្រើសនេះតែពេលដែលកន្លែងរក្សាទុក keyring លំនាំដើមមិនដំណើរការ ហើយអ្នកយល់ពីហានិភ័យ។",
+    "load_failed": "មិនអាចផ្ទុកការកំណត់បានទេ",
+    "save_failed": "មិនអាចរក្សាទុកការកំណត់បានទេ",
+    "restore_failed": "មិនអាចស្ដារការកំណត់មុនបានទេ",
+    "previous_server": "អាសយដ្ឋានដែលបានប្រើចុងក្រោយ {{address}}",
+    "download_cache": "ឃ្លាំងសម្ងាត់នៃការទាញយក",
+    "download_cache_hint": "iloader ប្រើឯកសារដែលបានទាញយក និងផ្ទៀងផ្ទាត់រួចឡើងវិញ ហើយចុះហត្ថលេខាលើច្បាប់ចម្លងថ្មីរាល់ពេលដំឡើង។",
+    "loading_cache": "កំពុងពិនិត្យឯកសារដែលបានទាញយក…",
+    "load_cache_failed": "មិនអាចអានឃ្លាំងសម្ងាត់នៃការទាញយកបានទេ",
+    "cache_empty": "គ្មានឯកសារដែលបានទាញយកក្នុងឃ្លាំងសម្ងាត់ទេ។",
+    "cache_total": "សរុប {{size}}",
+    "clear_cache": "សម្អាតឃ្លាំងសម្ងាត់នៃការទាញយក",
+    "clear_cache_message": "លុបឯកសារទាញយកទាំងអស់ក្នុងឃ្លាំងសម្ងាត់ ({{size}}) ឬ? iloader នឹងទាញយកម្ដងទៀតនៅពេលចាំបាច់។ វាមិនប៉ះពាល់ដល់ IPA ដែលបាននាំចូល ឬកម្មវិធីដែលបានដំឡើងទេ។",
+    "clearing_cache": "កំពុងសម្អាតឃ្លាំងសម្ងាត់នៃការទាញយក…",
+    "clear_cache_failed": "មិនអាចសម្អាតឃ្លាំងសម្ងាត់នៃការទាញយកបានទេ"
   },
   "dialog": {
     "confirm": "បញ្ជាក់",
@@ -221,7 +271,7 @@
         "មិនគាំទ្រ Security Key 2FA ទេ។ ប្រសិនបើអាច សូមប្រើ Apple ID ដែលគ្មាន 2FA ឬប្រើ 2FA ជាមួយឧបករណ៍ដែលទុកចិត្ត។"
       ],
       "download": [
-        "ទាញយក SideStore ដោយដៃពី ((link:https://github.com/SideStore/SideStore/releases)) ហើយប្រើប៊ូតុង \"តម្លើងAppខាងក្រៅ(IPA)\" ដើម្បីដំឡើង។"
+        "ទាញយក SideStore ដោយដៃពី ((link:https://github.com/SideStore/SideStore/releases)) រួចចុច «នាំចូល IPA» ដើម្បីដំឡើង។"
       ],
       "house_arrest": [
         "[ios::26.3]សូមប្រាកដថាឧបករណ៍របស់អ្នកមិនប្រើ iOS 26.3 developer beta ព្រោះវាមានបញ្ហា house arrest"
@@ -245,15 +295,19 @@
         "សូមប្រាកដថាឧបករណ៍របស់អ្នកភ្ជាប់ត្រឹមត្រូវជាមួយកុំព្យូទ័រ។",
         "ដកចេញ ហើយភ្ជាប់វិញ។ បើបញ្ហានៅតែមាន សូមសាកល្បង USB port ឬខ្សែផ្សេង។"
       ],
-      "not_logged_in": ["សូមចូល Apple ID ជាមុនសិន"],
-      "no_device_selected": ["សូមជ្រើសរើសឧបករណ៍មុននឹងបន្ត."],
+      "not_logged_in": [
+        "សូមចូល Apple ID ជាមុនសិន"
+      ],
+      "no_device_selected": [
+        "សូមជ្រើសរើសឧបករណ៍មុននឹងបន្ត."
+      ],
       "anisette": [
         "សូមប្រាកដថាកុំព្យូទ័ររបស់អ្នកភ្ជាប់អ៊ីនធឺណិត។",
         "ប្ដូរ anisette server ហើយសាកល្បងជាច្រើន។",
         "សូមប្រាកដថាអ្នកអាចបើក ((link:{{anisetteServerUrl}})) នៅក្នុង browser បាន។"
       ],
       "keyring": [
-        "សូមសាកល្បងបើក \"កុំប្រើ keyring\" នៅក្នុង settings ដើម្បីជៀសវាងបញ្ហានេះ។ សូមចំណាំថាវាមិនសុវត្ថិភាពទេ។"
+        "សូមសាកល្បងបើក «កុំប្រើ keyring» ក្នុងការកំណត់។ សូមចំណាំថាវិធីនេះមានសុវត្ថិភាពតិចជាងមុន។"
       ],
       "misc": [
         "សូមព្យាយាមម្តងទៀត។ បិទបើកកម្មវិធីឡើងវិញ កុំព្យូទ័រ ឬទូរស័ព្ទអាចជួយបាន។"
@@ -275,12 +329,44 @@
         "កម្មវិធីដែលផុតកំណត់ក៏ត្រូវបានគណនាក្នុងកំណត់នេះផងដែរ។"
       ]
     },
-    "support_message": "បើបញ្ហានៅតែមាន សូមចុច \"ចម្លងទៅ clipboard\" ហើយផ្ញើកំហុសទៅ <discord>Discord</discord> ឬ <github>GitHub issue</github> សម្រាប់ជំនួយ។"
+    "support_message": "បើបញ្ហានៅតែមាន សូមចុច «ចម្លងទៅក្ដារតម្បៀតខ្ទាស់» រួចផ្ញើសារកំហុសទៅ <discord>Discord</discord> ឬរាយការណ៍បញ្ហានៅលើ <github>GitHub</github> ដើម្បីស្នើសុំជំនួយ។"
   },
   "update": {
     "new_version_available": "មានកំណែថ្មី: {{version}}។ តើអ្នកចង់អាប់ដេតទេ?",
     "updating": "កំពុងអាប់ដេត...",
     "downloaded_restarting": "បានទាញយកហើយ! កំពុងចាប់ផ្តើមកម្មវិធីឡើងវិញ...",
-    "failed_download": "ទាញយកអាប់ដេតបរាជ័យ: {{error}}"
+    "failed_download": "ទាញយកអាប់ដេតបរាជ័យ: {{error}}",
+    "title": "បច្ចុប្បន្នភាពកម្មវិធី",
+    "installed": "កំណែដែលបានដំឡើង {{version}}",
+    "latest": "កំណែចុងក្រោយ {{version}}",
+    "notes": "កំណត់ត្រាចេញផ្សាយ",
+    "available": "ធ្វើបច្ចុប្បន្នភាពទៅកំណែ {{version}}",
+    "current": "អ្នកកំពុងប្រើកំណែចុងក្រោយហើយ។",
+    "unavailable": "កំណែនេះមិនគាំទ្រការធ្វើបច្ចុប្បន្នភាពទេ។",
+    "check": "ពិនិត្យរកបច្ចុប្បន្នភាព",
+    "checking": "កំពុងពិនិត្យរកបច្ចុប្បន្នភាព…",
+    "review": "មើលបច្ចុប្បន្នភាព",
+    "browser": "បើកតំណទាញយកក្នុងកម្មវិធីរុករក",
+    "release_page": "បើកទំព័រចេញផ្សាយ",
+    "manual_dmg": "ទាញយកឯកសារ .dmg សម្រាប់ Mac របស់អ្នកពីទំព័រចេញផ្សាយ។",
+    "unsafe_folder": "បានបញ្ឈប់ការធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ។ កម្មវិធីធ្វើបច្ចុប្បន្នភាពនឹងជំនួសថតទាំងមូល។ សូមរក្សាទុក IPA និងឯកសារផ្ទាល់ខ្លួននៅក្រៅថតកម្មវិធី។",
+    "manual_windows": "បិទ iloader-native។ បើបានដំឡើងតាម EXE សូមដំណើរការកម្មវិធីដំឡើង EXE ថ្មីសម្រាប់ Windows x64។ សម្រាប់កំណែចល័ត សូមស្រង់ឯកសារទាំងអស់ពី ZIP សម្រាប់ Windows x64 ទៅក្នុងថតទទេថ្មី។ ទុកថត nsh នៅទីតាំងដូចគ្នានឹង iloader-native.exe។",
+    "manual_msi": "Windows Installer គ្រប់គ្រងការដំឡើងនេះ។ ទាញយក MSI សម្រាប់ Windows x64 ពីទំព័រចេញផ្សាយ បិទ iloader-native រួចដំណើរការ MSI ដើម្បីធ្វើបច្ចុប្បន្នភាព។",
+    "unknown_install": "បានបញ្ឈប់ការធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិ ព្រោះមិនអាចផ្ទៀងផ្ទាត់ប្រភេទនៃការដំឡើងបានទេ។ សូមបិទ iloader-native ហើយប្រើកញ្ចប់ប្រភេទដដែល (EXE, MSI ឬ ZIP)។ ស្រង់ឯកសារកំណែចល័តទៅក្នុងថតទទេថ្មី។",
+    "download": "ទាញយកបច្ចុប្បន្នភាព",
+    "downloading": "កំពុងទាញយកបច្ចុប្បន្នភាព",
+    "received": "បានទាញយក {{amount}}",
+    "ready": "កំណែ {{version}} រួចរាល់សម្រាប់ដំឡើង។",
+    "restart": "ដំឡើងរួចចាប់ផ្ដើមឡើងវិញ",
+    "on_quit": "ដំឡើងពេលបិទកម្មវិធី",
+    "restarting": "កំពុងដំឡើង និងចាប់ផ្ដើមឡើងវិញ…",
+    "scheduling": "កំពុងរៀបចំដំឡើងពេលបិទកម្មវិធី…",
+    "scheduled": "កំណែ {{version}} នឹងត្រូវដំឡើងពេលអ្នកបិទកម្មវិធី។",
+    "busy": "សូមរង់ចាំឱ្យកិច្ចការបច្ចុប្បន្នបញ្ចប់សិន មុនពេលដំឡើង។",
+    "error_check": "មិនអាចពិនិត្យរកបច្ចុប្បន្នភាពបានទេ",
+    "error_download": "មិនអាចទាញយកបច្ចុប្បន្នភាពបានទេ",
+    "error_open": "មិនអាចបើកតំណទាញយកបានទេ",
+    "error_restart": "មិនអាចដំឡើង និងចាប់ផ្ដើមឡើងវិញបានទេ",
+    "error_schedule": "មិនអាចរៀបចំដំឡើងបច្ចុប្បន្នភាពពេលបិទកម្មវិធីបានទេ"
   }
 }

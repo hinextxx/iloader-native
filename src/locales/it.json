@@ -4,6 +4,7 @@
   "common": {
     "confirm": "Conferma",
     "cancel": "Cancella",
+    "retry": "Riprova",
     "dismiss": "Annulla",
     "refresh": "Aggiorna",
     "delete": "Elimina",
@@ -22,6 +23,7 @@
   "app": {
     "language": "Lingua",
     "github": "GitHub",
+    "donate": "Fai una donazione",
     "open_github_failed": "Impossibile aprire il link GitHub",
     "section_account": "Account",
     "section_placeholder": "Segnalibro",
@@ -44,7 +46,7 @@
     "must_be_logged_in": "Devi eseguire l'accesso!",
     "must_select_device": "Devi selezionare un dispositivo!",
     "ipa_files": "File IPA",
-    "logo_alt": "iloader logo"
+    "logo_alt": "Logo di iloader"
   },
   "apple_id": {
     "title": "Apple ID",
@@ -52,6 +54,8 @@
     "sign_out": "Disconnetti",
     "signing_out": "Disconnessione in corso...",
     "sign_out_failed": "Disconnessione fallita",
+    "credentials_not_saved": "Accesso effettuato, ma non è stato possibile salvare le credenziali.",
+    "refresh_failed": "Impossibile aggiornare i dati dell’account",
     "signed_out_success": "Disconnessione completata!",
     "saved_logins": "Login salvati",
     "sign_in": "Accedi",
@@ -78,24 +82,61 @@
     "max_certs_desc": "iloader revocherà i certificati esistenti e ne genererà uno nuovo.",
     "hide_certificate_list": "Nascondi lista certificati",
     "choose_what_to_revoke": "Scegli quale revocare",
-    "continue": "Continua"
+    "continue": "Continua",
+    "no_keyring_available": "Impossibile salvare le credenziali su questo dispositivo."
+  },
+  "windows": {
+    "edit": "Modifica",
+    "help": "Aiuto",
+    "connect": "Installa iTunes o Dispositivi Apple. Collega il dispositivo tramite USB, sbloccalo e tocca «Autorizza» se richiesto. Quando compare nell’app di Apple, fai clic su «Aggiorna».",
+    "itunes": "Scarica iTunes",
+    "devices": "Scarica Dispositivi Apple",
+    "service": "Verifica che iTunes o Dispositivi Apple rilevi il dispositivo. Se iTunes non lo rileva, controlla che Apple Mobile Device Service sia in esecuzione nei servizi di Windows.",
+    "service_guide": "Come riavviare Apple Mobile Device Service",
+    "open_failed": "Impossibile aprire il link di assistenza"
   },
   "device": {
     "title": "iDevice",
-    "failed_select_prefix": "Impossibile scegliere dispositivo: ",
     "loading_devices": "Carico dispositivi...",
     "no_devices_found": "Nessun dispositivo trovato",
     "found_device": "Dispositivo trovato",
     "found_devices": "Dispositivi trovati",
     "unable_load_devices_prefix": "Impossibile caricare dispositivi: ",
     "no_devices_found_period": "Nessun dispositivo trovato",
-    "selected": "Selezionato"
+    "selected": "Selezionato",
+    "pairing_in_progress_header": "Abbinamento con {{device}}…",
+    "pairing_in_progress_hint": "Sblocca il dispositivo, tocca «Autorizza» e inserisci il codice se richiesto.",
+    "pairing_cancel": "Annulla",
+    "failed_select": "Impossibile selezionare il dispositivo",
+    "failed_select_prefix": "Impossibile scegliere dispositivo: "
   },
   "operation": {
     "failed": "Operazione fallita.",
     "completed": "Operazione completata",
     "please_wait": "Attendi...",
     "copy_error_clipboard": "Errore copiato negli appunti"
+  },
+  "progress": {
+    "checking": "Ricerca di una copia nella cache",
+    "connecting": "Connessione",
+    "downloading": "Download in corso",
+    "retrying": "Nuovo tentativo di download",
+    "cached": "Utilizzo della copia nella cache",
+    "verifying": "Verifica dell’IPA",
+    "preparing": "Preparazione dell’app",
+    "signing": "Firma dell’app",
+    "transferring": "Trasferimento sul dispositivo",
+    "installing": "Installazione sul dispositivo",
+    "remaining": "Tempo rimanente {{time}}",
+    "waiting": "In attesa",
+    "skipped": "Fase saltata",
+    "cancel": "Annulla download",
+    "canceling": "Annullamento…",
+    "canceled": "Download annullato",
+    "cancel_unavailable": "Non è più possibile annullare il download.",
+    "cancel_failed": "Impossibile annullare il download. Riprova.",
+    "retry": "Riprova il download",
+    "target_changed": "Il dispositivo o l’Apple ID è cambiato. Controlla entrambi prima di avviare una nuova installazione."
   },
   "operations": {
     "install_sidestore_title": "Installando SideStore",
@@ -163,9 +204,24 @@
     "pairing_file_exported_success": "Pairing file esportato correttamente!",
     "failed_export_pairing_file": "Impossibile esportare pairing file",
     "export_not_recommended": "Esporta (Sconsigliato)",
-    "refresh_installed_apps": "Aggiorna app installate"
+    "refresh_installed_apps": "Aggiorna app installate",
+    "place_all": "Inserisci in tutte le app"
   },
   "settings": {
+    "load_failed": "Impossibile caricare le impostazioni",
+    "save_failed": "Impossibile salvare le impostazioni",
+    "restore_failed": "Impossibile ripristinare le impostazioni precedenti",
+    "previous_server": "Ultimo server utilizzato {{address}}",
+    "download_cache": "Cache dei download",
+    "download_cache_hint": "iloader riutilizza i download verificati e firma una nuova copia per ogni installazione.",
+    "loading_cache": "Controllo dei download…",
+    "load_cache_failed": "Impossibile leggere la cache dei download",
+    "cache_empty": "Nessun download nella cache.",
+    "cache_total": "Totale {{size}}",
+    "clear_cache": "Svuota la cache dei download",
+    "clear_cache_message": "Eliminare tutti i download nella cache ({{size}})? iloader li scaricherà di nuovo quando necessario. I file IPA importati e le app installate verranno conservati.",
+    "clearing_cache": "Svuotamento della cache dei download…",
+    "clear_cache_failed": "Impossibile svuotare la cache dei download",
     "anisette_server": "Server Anisette:",
     "custom_anisette_placeholder": "Server Anisette personalizzato",
     "custom_anisette": "Personalizzato",
@@ -175,6 +231,7 @@
     "reset_anisette_message": "Sei sicuro di voler resettare lo stato anisette? Dovrai inserire il codice 2FA di nuovo.",
     "resetting_anisette_state": "Resettando stato anisette...",
     "anisette_state_reset_success": "Stato anisette resettato correttamente",
+    "anisette_state_not_found": "Nessuno stato di Anisette da reimpostare",
     "failed_reset_anisette_state": "Impossibile resettare stato anisette",
     "view_logs": "Vedi Log",
     "logs": "Log",
@@ -200,7 +257,6 @@
   "error": {
     "title": "Si è verificato un errore: {{msg}}",
     "unknown": "Sconosciuto",
-    "support_message": "Se il problema persiste, premi \"Copia negli appunti\" e invia l'errore copiato nel <discord>Discord</discord> o invia un'<github>issue GitHub</github> per supporto.",
     "suggestions_heading": "Suggerimenti",
     "suggestions": {
       "underage": [
@@ -240,8 +296,12 @@
         "Verifica che il dispositivo sia connesso correttamente al computer.",
         "Disconnetti e riconnetti il dispositivo. Se il problema persiste, prova un altra porta USB oppure un altro cavo."
       ],
-      "not_logged_in": ["Accedi al tuo Apple Account prima."],
-      "no_device_selected": ["Seleziona un dispositivo per continuare."],
+      "not_logged_in": [
+        "Accedi al tuo Apple Account prima."
+      ],
+      "no_device_selected": [
+        "Seleziona un dispositivo per continuare."
+      ],
       "anisette": [
         "Verifica che il computer è connesso ad Internet.",
         "Change your anisette server. Try several different servers.",
@@ -269,9 +329,42 @@
         "Elimina altre app sideloaded per liberare spazio per questa applicazione.",
         "Le app scadute vengono contate nel limite di 3 app."
       ]
-    }
+    },
+    "support_message": "Se il problema persiste, premi \"Copia negli appunti\" e invia l'errore copiato nel <discord>Discord</discord> o invia un'<github>issue GitHub</github> per supporto."
   },
   "update": {
+    "title": "Aggiornamento software",
+    "installed": "Versione installata {{version}}",
+    "latest": "Ultima versione {{version}}",
+    "notes": "Note di rilascio",
+    "available": "Aggiorna alla versione {{version}}",
+    "current": "L’app è aggiornata.",
+    "unavailable": "Gli aggiornamenti non sono disponibili in questa versione.",
+    "check": "Cerca aggiornamenti",
+    "checking": "Ricerca di aggiornamenti…",
+    "review": "Mostra aggiornamento",
+    "browser": "Apri il download nel browser",
+    "release_page": "Apri la pagina della versione",
+    "manual_dmg": "Scarica il file .dmg per il tuo Mac dalla pagina della versione.",
+    "unsafe_folder": "Aggiornamento automatico interrotto. Il programma di aggiornamento sostituisce l’intera cartella. Conserva i file IPA e gli altri file personali fuori dalla cartella dell’app.",
+    "manual_windows": "Esci da iloader-native. Se hai usato l’EXE, esegui il nuovo programma di installazione EXE per Windows x64. Per la versione portatile, estrai l’intero ZIP per Windows x64 in una nuova cartella vuota. Mantieni la cartella nsh accanto a iloader-native.exe.",
+    "manual_msi": "Windows Installer gestisce questa installazione. Scarica il file MSI per Windows x64 dalla pagina della versione, esci da iloader-native ed esegui il file MSI per aggiornare l’app.",
+    "unknown_install": "Aggiornamento automatico interrotto. Non è stato possibile verificare il tipo di installazione. Esci da iloader-native e usa lo stesso tipo di pacchetto di prima (EXE, MSI o ZIP). Estrai le versioni portatili in una nuova cartella vuota.",
+    "download": "Scarica aggiornamento",
+    "downloading": "Download dell’aggiornamento",
+    "received": "Scaricati {{amount}}",
+    "ready": "La versione {{version}} è pronta per l’installazione.",
+    "restart": "Installa e riavvia",
+    "on_quit": "Installa all’uscita",
+    "restarting": "Installazione e riavvio…",
+    "scheduling": "Preparazione dell’installazione all’uscita…",
+    "scheduled": "La versione {{version}} verrà installata all’uscita dall’app.",
+    "busy": "Attendi il completamento delle attività in corso prima di avviare l’installazione.",
+    "error_check": "Impossibile cercare aggiornamenti",
+    "error_download": "Impossibile scaricare l’aggiornamento",
+    "error_open": "Impossibile aprire il link per il download",
+    "error_restart": "Impossibile installare l’aggiornamento e riavviare",
+    "error_schedule": "Impossibile preparare l’installazione all’uscita",
     "new_version_available": "È disponibile una nuova versione: {{version}}. Vuoi aggiornare?",
     "updating": "Aggiorno...",
     "downloaded_restarting": "Aggiornamento scaricato! Riavvio l'app...",

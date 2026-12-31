@@ -35,6 +35,7 @@ ARCHITECTURES = {0x0100000C: "aarch64", 0x01000007: "x86_64"}
 WINDOWS = "windows-x86_64"
 WIN_ROOT = "iloader-native"
 WIN_EXE = f"{WIN_ROOT}/iloader-native.exe"
+NOTES_LANGUAGES = ("es", "de", "fr", "zh-CN", "ja")
 OPENSSL = next((path for path in (Path("/opt/homebrew/opt/openssl@3/bin/openssl"),
                                   Path("/usr/local/opt/openssl@3/bin/openssl"))
                 if path.is_file()), "openssl")
@@ -58,6 +59,46 @@ def archive_name(version, platform):
 
 def release_url(version):
     return f"https://github.com/{REPOSITORY}/releases/download/v{version}"
+
+
+def release_notes(entry, override, key):
+    # An explicit --notes is self-contained. Never combine a custom build's
+    # text with translations belonging to another release.
+    if override:
+        paths = {"": override}
+    else:
+        paths = {"": entry / "RELEASE_NOTES.md"}
+        paths.update({tag: entry / f"RELEASE_NOTES.{tag}.md" for tag in NOTES_LANGUAGES})
+        paths = {tag: p for tag, p in paths.items() if p.exists() or p.is_symlink()}
+        require(not paths or "" in paths, "Missing default release notes")
+    for path in paths.values():
+        require(path.is_file() and not path.is_symlink() and path.suffix != ".secret",
+                "Release notes must be a regular text file")
+        require(not key or not path.samefile(key), "Release notes must not be the signing key")
+        require(path.read_text(encoding="utf-8").strip(), "Empty release notes")
+    return paths
+
+
+def verify_notes(dist, paths, version):
+    manifest = json.loads((dist / "latest.json").read_bytes())
+    localized = manifest.get("localizedNotes", {})
+    require(localized.keys() == paths.keys() - {""}, "Unexpected languages in signed update")
+    files = set()
+    for tag, path in paths.items():
+        content = path.read_text(encoding="utf-8").strip()
+        if not tag:
+            require(manifest["notes"].strip() == content, "Wrong default release notes")
+            continue
+        name = f"notes.{tag}.md"
+        asset = localized[tag]
+        require(asset["url"] in (name, f"{release_url(version)}/{name}"), "Unexpected notes URL")
+        output = dist / name
+        require(output.is_file() and not output.is_symlink()
+                and output.read_text(encoding="utf-8").strip() == content
+                and hashlib.sha256(output.read_bytes()).hexdigest() == asset["sha256"],
+                f"Wrong content or digest for {name}")
+        files.add(name)
+    return files
 
 
 def verify_manifest(folder, config, work):
@@ -333,12 +374,9 @@ def main():
 
         command = ["nsh", "update-manifest", "--entry", entry, "--out", dist,
                    "--base-url", release_url(version)]
-        notes = args.notes or entry / "RELEASE_NOTES.md"
-        if args.notes or notes.exists():
-            require(notes.is_file() and not notes.is_symlink() and notes.suffix != ".secret",
-                    "Release notes must be a regular text file")
-            require(not args.key or not notes.samefile(args.key), "Release notes must not be the signing key")
-            command.extend(["--notes", notes.resolve()])
+        notes = release_notes(entry, args.notes, args.key)
+        for tag, path in notes.items():
+            command.extend(["--notes", f"{tag}={path.resolve()}" if tag else path.resolve()])
         previous = None
         patch_platforms = set()
         if args.previous:
@@ -376,7 +414,7 @@ def main():
         signed, assets = verify_manifest(dist, config, work)
         require(signed == version, "Unexpected signed version")
         require(assets.keys() == archives.keys(), "Unexpected signed platforms")
-        files = {"latest.json", "latest.json.sig"}
+        files = {"latest.json", "latest.json.sig"} | verify_notes(dist, notes, version)
         for platform, archive in archives.items():
             asset = assets[platform]
             verify_asset(archive, asset, version)

@@ -10,7 +10,7 @@ assert Path.cwd().resolve() == base / "app" and os.environ["ILOADER_ISOLATED"] =
 source = Path("tests/visual/showcaseServices.ts")
 original = source.read_text()
 try:
-    for folder, locale in [("zh", "zh_cn"), ("en", "en"), ("ja", "ja")]:
+    for folder, locale in [("en", "en"), ("es", "es"), ("de", "de"), ("fr", "fr"), ("zh", "zh_cn"), ("ja", "ja")]:
         out = Path(os.environ["ILOADER_LOG_DIR"]) / "gallery" / folder
         out.mkdir(parents=True, exist_ok=True)
         source.write_text(original.replace('const language = "zh_cn"', f'const language = "{locale}"'))

@@ -1,10 +1,11 @@
 {
-  "subtitle": "Sideloading Companion",
+  "subtitle": "Asistente de instalación de apps",
   "version": "Versión",
   "common": {
     "confirm": "Confirmar",
     "cancel": "Cancelar",
-    "dismiss": "Descartar",
+    "retry": "Reintentar",
+    "dismiss": "Cerrar",
     "refresh": "Actualizar",
     "delete": "Eliminar",
     "copy_to_clipboard": "Copiar al portapapeles",
@@ -22,11 +23,12 @@
   "app": {
     "language": "Idioma",
     "github": "GitHub",
+    "donate": "Donar",
     "open_github_failed": "No se pudo abrir el enlace de GitHub",
     "section_account": "Cuenta",
     "section_placeholder": "Marcador de posición",
     "section_management": "Administración",
-    "manage_pairing_file": "Administrar archivo de emparejamiento",
+    "manage_pairing_file": "Archivo de emparejamiento",
     "refresh_devices": "Actualizar dispositivos",
     "certificates": "Certificados",
     "app_ids": "App IDs",
@@ -52,6 +54,8 @@
     "sign_out": "Cerrar sesión",
     "signing_out": "Cerrando sesión...",
     "sign_out_failed": "Error al cerrar sesión",
+    "credentials_not_saved": "Has iniciado sesión, pero no se han podido guardar tus credenciales.",
+    "refresh_failed": "No se han podido actualizar los datos de la cuenta",
     "signed_out_success": "¡Sesión cerrada con éxito!",
     "saved_logins": "Inicios de sesión guardados",
     "sign_in": "Iniciar sesión",
@@ -78,24 +82,61 @@
     "max_certs_desc": "iloader revocará tus certificados existentes y generará uno nuevo.",
     "hide_certificate_list": "Ocultar lista de certificados",
     "choose_what_to_revoke": "Elige qué revocar",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "no_keyring_available": "No se pueden guardar las credenciales en este dispositivo."
+  },
+  "windows": {
+    "edit": "Editar",
+    "help": "Ayuda",
+    "connect": "Instala iTunes o Dispositivos Apple. Conecta el dispositivo por USB, desbloquéalo y toca «Confiar» si se te pide. Cuando aparezca en la aplicación de Apple, haz clic en «Actualizar».",
+    "itunes": "Descargar iTunes",
+    "devices": "Descargar Dispositivos Apple",
+    "service": "Comprueba si iTunes o Dispositivos Apple detectan tu dispositivo. Si iTunes no lo detecta, comprueba que Apple Mobile Device Service esté en ejecución en los servicios de Windows.",
+    "service_guide": "Cómo reiniciar Apple Mobile Device Service",
+    "open_failed": "No se ha podido abrir el enlace de soporte"
   },
   "device": {
     "title": "iDevice",
-    "failed_select_prefix": "Error al seleccionar el dispositivo: ",
     "loading_devices": "Cargando dispositivos...",
     "no_devices_found": "No se encontraron dispositivos",
     "found_device": "Dispositivo encontrado",
     "found_devices": "Dispositivos encontrados",
     "unable_load_devices_prefix": "No se pueden cargar los dispositivos: ",
     "no_devices_found_period": "No se encontraron dispositivos.",
-    "selected": "Seleccionado"
+    "selected": "Seleccionado",
+    "pairing_in_progress_header": "Emparejando con {{device}}…",
+    "pairing_in_progress_hint": "Desbloquea el dispositivo, toca «Confiar» e introduce el código si se te pide.",
+    "pairing_cancel": "Cancelar",
+    "failed_select": "No se ha podido seleccionar el dispositivo",
+    "failed_select_prefix": "Error al seleccionar el dispositivo: "
   },
   "operation": {
     "failed": "La operación falló.",
     "completed": "Operación completada",
     "please_wait": "Por favor espera...",
     "copy_error_clipboard": "Copiar error al portapapeles"
+  },
+  "progress": {
+    "checking": "Buscando una copia en la caché",
+    "connecting": "Conectando",
+    "downloading": "Descargando",
+    "retrying": "Reintentando la descarga",
+    "cached": "Usando la copia en caché",
+    "verifying": "Verificando el IPA",
+    "preparing": "Preparando la aplicación",
+    "signing": "Firmando la aplicación",
+    "transferring": "Transfiriendo al dispositivo",
+    "installing": "Instalando en el dispositivo",
+    "remaining": "Tiempo restante {{time}}",
+    "waiting": "En espera",
+    "skipped": "Omitido",
+    "cancel": "Cancelar descarga",
+    "canceling": "Cancelando…",
+    "canceled": "Descarga cancelada",
+    "cancel_unavailable": "Ya no se puede cancelar la descarga.",
+    "cancel_failed": "No se ha podido cancelar la descarga. Inténtalo de nuevo.",
+    "retry": "Reintentar descarga",
+    "target_changed": "Ha cambiado el dispositivo o el Apple ID. Comprueba ambos antes de iniciar otra instalación."
   },
   "operations": {
     "install_sidestore_title": "Instalando SideStore",
@@ -163,9 +204,24 @@
     "pairing_file_exported_success": "¡Archivo de emparejamiento exportado con éxito!",
     "failed_export_pairing_file": "Error al exportar archivo de emparejamiento",
     "export_not_recommended": "Exportar (No recomendado)",
-    "refresh_installed_apps": "Actualizar aplicaciones instaladas"
+    "refresh_installed_apps": "Actualizar aplicaciones instaladas",
+    "place_all": "Colocar en todas las aplicaciones"
   },
   "settings": {
+    "load_failed": "No se ha podido cargar la configuración",
+    "save_failed": "No se ha podido guardar la configuración",
+    "restore_failed": "No se ha podido restaurar la configuración anterior",
+    "previous_server": "Último servidor utilizado {{address}}",
+    "download_cache": "Caché de descargas",
+    "download_cache_hint": "iloader reutiliza las descargas verificadas y firma una copia nueva en cada instalación.",
+    "loading_cache": "Comprobando las descargas…",
+    "load_cache_failed": "No se ha podido leer la caché de descargas",
+    "cache_empty": "No hay descargas en la caché.",
+    "cache_total": "{{size}} en total",
+    "clear_cache": "Vaciar caché de descargas",
+    "clear_cache_message": "¿Eliminar todas las descargas en caché ({{size}})? iloader volverá a descargarlas cuando sea necesario. Los IPA importados y las aplicaciones instaladas se conservarán.",
+    "clearing_cache": "Vaciando la caché de descargas…",
+    "clear_cache_failed": "No se ha podido vaciar la caché de descargas",
     "anisette_server": "Servidor Anisette:",
     "custom_anisette_placeholder": "Servidor Anisette personalizado",
     "custom_anisette": "Personalizado",
@@ -175,6 +231,7 @@
     "reset_anisette_message": "¿Estás seguro de que deseas restablecer el estado de Anisette? Se te pedirá ingresar tu código 2FA nuevamente.",
     "resetting_anisette_state": "Restableciendo estado de Anisette...",
     "anisette_state_reset_success": "Estado de Anisette restablecido con éxito",
+    "anisette_state_not_found": "No hay ningún estado de Anisette que restablecer",
     "failed_reset_anisette_state": "Error al restablecer el estado de Anisette",
     "view_logs": "Ver registros",
     "logs": "Registros",
@@ -184,7 +241,14 @@
     "info": "Información",
     "warn": "Advertencia",
     "error": "Error",
-    "language_hint": "Puedes ayudar con las traducciones <translation>aquí</translation>."
+    "language_hint": "Puedes ayudar con las traducciones <translation>aquí</translation>.",
+    "delete_stored_rppairing": "Eliminar emparejamiento guardado",
+    "delete_stored_rppairing_message": "¿Quieres eliminar el archivo de emparejamiento guardado de este dispositivo? Tendrás que volver a emparejarlo.",
+    "deleting_stored_rppairing": "Eliminando el emparejamiento guardado…",
+    "stored_rppairing_deleted_success": "Se ha eliminado el emparejamiento guardado.",
+    "failed_delete_stored_rppairing": "No se ha podido eliminar el emparejamiento guardado",
+    "dont_use_keyring": "No usar el llavero",
+    "dont_use_keyring_message": "Guardar en disco los archivos de emparejamiento, el estado de Anisette y los certificados reduce la seguridad de iloader. Activa esta opción solo si el llavero predeterminado no funciona y entiendes los riesgos."
   },
   "dialog": {
     "confirm": "Confirmar",
@@ -193,9 +257,114 @@
   "error": {
     "title": "Ocurrió un error: {{msg}}",
     "unknown": "Desconocido",
+    "suggestions_heading": "Sugerencias",
+    "suggestions": {
+      "underage": [
+        "Es posible que la edad asociada a tu Apple ID sea inferior a la mínima para usar los servicios para desarrolladores."
+      ],
+      "account_locked": [
+        "No te preocupes. Esto suele ocurrir tras varios intentos fallidos de iniciar sesión y no causa ningún daño.",
+        "Visita ((link:https://iforgot.apple.com/)) para desbloquear tu cuenta."
+      ],
+      "auth": [
+        "Comprueba tus credenciales e inténtalo de nuevo, aunque sean correctas.",
+        "Si el problema persiste, prueba con otro Apple ID.",
+        "La autenticación de dos factores con llaves de seguridad no es compatible. Si puedes, usa un Apple ID sin autenticación de dos factores o con verificación mediante un dispositivo de confianza."
+      ],
+      "download": [
+        "Descarga SideStore manualmente desde ((link:https://github.com/SideStore/SideStore/releases)) e instálalo con el botón «Importar IPA»."
+      ],
+      "house_arrest": [
+        "[ios::26.3]Comprueba que el dispositivo no use una beta para desarrolladores de iOS 26.3, ya que tiene un error en el servicio House Arrest."
+      ],
+      "pairing": [
+        "Vuelve a conectar el dispositivo y repite la acción.",
+        "Comprueba que el dispositivo tenga un código de acceso configurado.",
+        "Comprueba que el dispositivo esté conectado por USB en lugar de usar una conexión inalámbrica."
+      ],
+      "canceled": [],
+      "operation_update": [],
+      "usbmuxd": [
+        "[platform::windows]Comprueba que tengas instalado ((link:https://apple.co/ms:iTunes)) y que detecte el dispositivo.",
+        "[platform::windows]Desinstala iTunes y Apple Mobile Device Support y, a continuación, instala Dispositivos Apple desde Microsoft Store.",
+        "[platform::linux]Comprueba que usbmuxd esté instalado y en ejecución."
+      ],
+      "trust": [
+        "Desbloquea el dispositivo, ve a la pantalla de inicio y acepta las solicitudes de confianza que aparezcan."
+      ],
+      "device_coms": [
+        "Comprueba que el dispositivo esté bien conectado al ordenador.",
+        "Desconecta el dispositivo y vuelve a conectarlo. Si el problema persiste, prueba con otro puerto USB y otro cable."
+      ],
+      "not_logged_in": [
+        "Primero inicia sesión con tu Apple ID."
+      ],
+      "no_device_selected": [
+        "Selecciona un dispositivo antes de continuar."
+      ],
+      "anisette": [
+        "Comprueba que el ordenador tenga conexión a Internet.",
+        "Cambia el servidor de Anisette. Prueba con varios servidores.",
+        "Comprueba que puedas abrir ((link:{{anisetteServerUrl}})) en el navegador."
+      ],
+      "keyring": [
+        "Prueba a activar «No usar el llavero» en la configuración. Ten en cuenta que esto reduce la seguridad."
+      ],
+      "misc": [
+        "Inténtalo de nuevo. Reiniciar la aplicación, el ordenador o el teléfono también puede ayudar."
+      ],
+      "admin": [
+        "Prueba a ejecutar la aplicación con permisos de administrador o de root."
+      ],
+      "filesystem": [
+        "Comprueba que iloader tenga permiso para leer y escribir archivos en tu sistema."
+      ],
+      "not_enough_app_ids": [
+        "No tienes suficientes App IDs disponibles para instalar esta aplicación.",
+        "Espera a que los App IDs caduquen al cabo de 7 días y vuelve a intentarlo. No se pueden eliminar antes.",
+        "A veces se necesitan menos App IDs al instalar aplicaciones desde SideStore. Prueba a instalarlas desde allí."
+      ],
+      "max_apps": [
+        "Con un Apple ID gratuito solo puedes tener 3 aplicaciones instaladas a la vez mediante este método.",
+        "Elimina otras aplicaciones instaladas así para dejar espacio a esta.",
+        "Las aplicaciones caducadas también cuentan para el límite de 3."
+      ]
+    },
     "support_message": "Si el problema persiste, presiona \"Copiar al portapapeles\" y envía el error copiado al <discord>Discord</discord> o a un <github>issue de GitHub</github> para recibir soporte."
   },
   "update": {
+    "title": "Actualización de software",
+    "installed": "Versión instalada {{version}}",
+    "latest": "Última versión {{version}}",
+    "notes": "Notas de la versión",
+    "available": "Actualizar a la versión {{version}}",
+    "current": "Ya tienes la última versión.",
+    "unavailable": "Esta compilación no admite actualizaciones.",
+    "check": "Buscar actualizaciones",
+    "checking": "Buscando actualizaciones…",
+    "review": "Ver actualización",
+    "browser": "Abrir descarga en el navegador",
+    "release_page": "Abrir página de la versión",
+    "manual_dmg": "Descarga el archivo .dmg para tu Mac desde la página de la versión.",
+    "unsafe_folder": "Se ha detenido la actualización automática. El actualizador reemplaza toda la carpeta. Guarda los IPA y otros archivos personales fuera de la carpeta de la aplicación.",
+    "manual_windows": "Cierra iloader-native. Si lo instalaste con el EXE, ejecuta el nuevo instalador EXE para Windows x64. Para la versión portátil, extrae todo el ZIP de Windows x64 en una carpeta nueva y vacía. Conserva la carpeta nsh junto a iloader-native.exe.",
+    "manual_msi": "Windows Installer gestiona esta instalación. Descarga el MSI para Windows x64 desde la página de la versión, cierra iloader-native y ejecuta el MSI para actualizar.",
+    "unknown_install": "Se ha detenido la actualización automática porque no se ha podido verificar el tipo de instalación. Cierra iloader-native y usa el mismo tipo de paquete que antes (EXE, MSI o ZIP). Extrae las versiones portátiles en una carpeta nueva y vacía.",
+    "download": "Descargar actualización",
+    "downloading": "Descargando actualización",
+    "received": "Se han descargado {{amount}}",
+    "ready": "La versión {{version}} está lista para instalarse.",
+    "restart": "Instalar y reiniciar",
+    "on_quit": "Instalar al salir",
+    "restarting": "Instalando y reiniciando…",
+    "scheduling": "Preparando la instalación al salir…",
+    "scheduled": "La versión {{version}} se instalará cuando salgas de la aplicación.",
+    "busy": "Espera a que terminen las tareas en curso antes de instalar la actualización.",
+    "error_check": "No se han podido buscar actualizaciones",
+    "error_download": "No se ha podido descargar la actualización",
+    "error_open": "No se ha podido abrir el enlace de descarga",
+    "error_restart": "No se ha podido instalar la actualización y reiniciar la aplicación",
+    "error_schedule": "No se ha podido preparar la instalación al salir",
     "new_version_available": "Hay una nueva versión disponible: {{version}}. ¿Deseas actualizar?",
     "updating": "Actualizando...",
     "downloaded_restarting": "¡Actualización descargada! Reiniciando la aplicación...",

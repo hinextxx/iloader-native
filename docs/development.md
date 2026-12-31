@@ -85,7 +85,7 @@ python -B scripts/windows.py ci
 ```
 
 - `app` 生成本地临时签名的 Debug 应用。脚本使用 NSH 生成的 macOS 入口，仅链接所需的 js、svg 和 updater 功能。只对打包的副本移除本地符号，保留 `target/debug` 原始产物。新应用经签名校验后在同一卷原子替换，正在运行的旧进程需要退出再打开才会使用新版。
-- `gallery` 在 AppKit 无头宿主内使用测试数据生成中、英、日文界面截图，输出到 `$work/logs/gallery`。仅在验收后将图片复制到 `docs/images`。
+- `gallery` 在 AppKit 无头宿主内使用测试数据生成英语、西班牙语、德语、法语、简体中文及日语界面截图，输出到 `$work/logs/gallery`。仅在验收后将图片复制到 `docs/images`。
 - `update-smoke` 在临时目录生成测试密钥和两个相邻版本的真实应用包，验证清单、差分应用、完整包暂存和版本回退保护。详见[更新与发布指南](releasing.md)。
 - `./scripts/dev.sh launch` 启动已打包的应用，使用真实账户目录与开发缓存。
 - `run` 用 NSH 开发宿主启动，连接真实服务。它运行的是工作卷上的源码镜像，修改本地源码后需再次运行脚本同步。

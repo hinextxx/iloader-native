@@ -10,7 +10,8 @@
     "copy_to_clipboard": "Salin ke clipboard",
     "more_details": "Detail Lainnya",
     "no_error": "Tidak ada kesalahan",
-    "copied_success": "Tersalin ke clipboard"
+    "copied_success": "Tersalin ke clipboard",
+    "retry": "Coba lagi"
   },
   "dropdown": {
     "custom_value": "Nilai khusus",
@@ -24,7 +25,7 @@
     "github": "GitHub",
     "open_github_failed": "Tidak dapat membuka tautan GitHub",
     "section_account": "Akun",
-    "section_placeholder": "Placeholder",
+    "section_placeholder": "Teks contoh",
     "section_management": "Manajemen",
     "manage_pairing_file": "Kelola Berkas Pairing",
     "refresh_devices": "Segarkan Perangkat",
@@ -36,15 +37,16 @@
     "installers": "Pemasang",
     "choose_build": "Pilih sebuah build",
     "sidestore_stable": "SideStore (Stabil)",
-    "sidestore_nightly": "SideStore (Nightly)",
+    "sidestore_nightly": "SideStore (versi harian)",
     "livecontainer_sidestore_stable": "LiveContainer + SideStore (Stabil)",
-    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Nightly)",
+    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (versi harian)",
     "import_ipa": "Impor IPA",
     "settings": "Pengaturan",
     "must_be_logged_in": "Anda harus masuk terlebih dahulu!",
     "must_select_device": "Anda harus memilih perangkat!",
     "ipa_files": "Berkas IPA",
-    "logo_alt": "logo iloader"
+    "logo_alt": "logo iloader",
+    "donate": "Donasi"
   },
   "apple_id": {
     "title": "Apple ID",
@@ -79,7 +81,19 @@
     "hide_certificate_list": "Sembunyikan daftar sertifikat",
     "choose_what_to_revoke": "Pilih apa yang akan dicabut",
     "continue": "Lanjutkan",
-    "no_keyring_available": "Tidak dapat menyimpan kredensial di perangkat ini."
+    "no_keyring_available": "Tidak dapat menyimpan kredensial di perangkat ini.",
+    "credentials_not_saved": "Berhasil masuk, tetapi kredensial tidak dapat disimpan.",
+    "refresh_failed": "Tidak dapat menyegarkan detail akun"
+  },
+  "windows": {
+    "edit": "Sunting",
+    "help": "Bantuan",
+    "connect": "Instal iTunes atau Perangkat Apple. Hubungkan melalui USB, buka kunci perangkat, lalu ketuk Percayai jika diminta. Setelah perangkat muncul di aplikasi Apple, klik Segarkan.",
+    "itunes": "Unduh iTunes",
+    "devices": "Unduh Perangkat Apple",
+    "service": "Periksa apakah iTunes atau Perangkat Apple mendeteksi perangkat Anda. Jika iTunes tidak mendeteksinya, pastikan Apple Mobile Device Service berjalan di Layanan Windows.",
+    "service_guide": "Cara memulai ulang Apple Mobile Device Service",
+    "open_failed": "Tidak dapat membuka tautan dukungan"
   },
   "device": {
     "title": "iDevice",
@@ -100,6 +114,28 @@
     "completed": "Operasi selesai",
     "please_wait": "Harap tunggu...",
     "copy_error_clipboard": "Salin kesalahan ke clipboard"
+  },
+  "progress": {
+    "checking": "Memeriksa salinan dalam cache",
+    "connecting": "Menghubungkan",
+    "downloading": "Mengunduh",
+    "retrying": "Mencoba mengunduh lagi",
+    "cached": "Menggunakan salinan dalam cache",
+    "verifying": "Memverifikasi IPA",
+    "preparing": "Menyiapkan aplikasi",
+    "signing": "Menandatangani aplikasi",
+    "transferring": "Mentransfer ke perangkat",
+    "installing": "Menginstal di perangkat",
+    "remaining": "Tersisa {{time}}",
+    "waiting": "Menunggu",
+    "skipped": "Dilewati",
+    "cancel": "Batalkan unduhan",
+    "canceling": "Membatalkan…",
+    "canceled": "Unduhan dibatalkan",
+    "cancel_unavailable": "Unduhan tidak dapat dibatalkan lagi.",
+    "cancel_failed": "Tidak dapat membatalkan unduhan. Coba lagi.",
+    "retry": "Coba unduh lagi",
+    "target_changed": "Perangkat atau Apple ID telah berubah. Periksa keduanya sebelum memulai instalasi baru."
   },
   "operations": {
     "install_sidestore_title": "Memasang SideStore",
@@ -186,8 +222,8 @@
     "logs": "Log",
     "log_level": "Tingkat Log:",
     "no_logs_yet": "Belum ada log.",
-    "debug": "Debug",
-    "info": "Info",
+    "debug": "Awakutu",
+    "info": "Informasi",
     "warn": "Peringatan",
     "error": "Kesalahan",
     "language_hint": "Anda dapat membantu terjemahan <translation>di sini</translation>.",
@@ -197,7 +233,21 @@
     "stored_rppairing_deleted_success": "Pairing tersimpan berhasil dihapus!",
     "failed_delete_stored_rppairing": "Gagal menghapus pairing tersimpan",
     "dont_use_keyring": "Jangan gunakan keyring",
-    "dont_use_keyring_message": "Ini membuat iloader kurang aman dengan menyimpan berkas pairing, state anisette, dan sertifikat di disk. Aktifkan ini hanya jika penyimpanan keyring default tidak berfungsi dan Anda memahami risikonya."
+    "dont_use_keyring_message": "Ini membuat iloader kurang aman dengan menyimpan berkas pairing, state anisette, dan sertifikat di disk. Aktifkan ini hanya jika penyimpanan keyring default tidak berfungsi dan Anda memahami risikonya.",
+    "load_failed": "Tidak dapat memuat pengaturan",
+    "save_failed": "Tidak dapat menyimpan pengaturan",
+    "restore_failed": "Tidak dapat memulihkan pengaturan sebelumnya",
+    "previous_server": "Alamat terakhir yang digunakan {{address}}",
+    "download_cache": "Cache unduhan",
+    "download_cache_hint": "iloader menggunakan kembali unduhan yang telah diverifikasi dan menandatangani salinan baru untuk setiap instalasi.",
+    "loading_cache": "Memeriksa unduhan…",
+    "load_cache_failed": "Tidak dapat membaca cache unduhan",
+    "cache_empty": "Tidak ada unduhan dalam cache.",
+    "cache_total": "Jumlah {{size}}",
+    "clear_cache": "Hapus cache unduhan",
+    "clear_cache_message": "Hapus semua unduhan dalam cache ({{size}})? iloader akan mengunduhnya lagi bila diperlukan. IPA yang diimpor dan aplikasi yang terinstal tidak akan terpengaruh.",
+    "clearing_cache": "Menghapus cache unduhan…",
+    "clear_cache_failed": "Tidak dapat menghapus cache unduhan"
   },
   "dialog": {
     "confirm": "Konfirmasi",
@@ -245,8 +295,12 @@
         "Pastikan perangkat Anda terhubung dengan benar ke komputer.",
         "Cabut dan sambungkan kembali perangkat. Jika masalah masih berlanjut, coba port USB dan kabel yang berbeda."
       ],
-      "not_logged_in": ["Masuk ke Apple ID Anda terlebih dahulu."],
-      "no_device_selected": ["Pilih perangkat sebelum melanjutkan."],
+      "not_logged_in": [
+        "Masuk ke Apple ID Anda terlebih dahulu."
+      ],
+      "no_device_selected": [
+        "Pilih perangkat sebelum melanjutkan."
+      ],
       "anisette": [
         "Pastikan komputer Anda terhubung ke internet.",
         "Ubah server anisette Anda. Coba beberapa server yang berbeda.",
@@ -281,6 +335,38 @@
     "new_version_available": "Versi baru tersedia: {{version}}. Apakah Anda ingin memperbarui?",
     "updating": "Memperbarui...",
     "downloaded_restarting": "Pembaruan diunduh! Memulai ulang aplikasi...",
-    "failed_download": "Gagal mengunduh pembaruan: {{error}}"
+    "failed_download": "Gagal mengunduh pembaruan: {{error}}",
+    "title": "Pembaruan perangkat lunak",
+    "installed": "Versi terinstal {{version}}",
+    "latest": "Versi terbaru {{version}}",
+    "notes": "Catatan rilis",
+    "available": "Perbarui ke {{version}}",
+    "current": "Anda sudah menggunakan versi terbaru.",
+    "unavailable": "Pembaruan tidak tersedia untuk versi ini.",
+    "check": "Periksa pembaruan",
+    "checking": "Memeriksa pembaruan…",
+    "review": "Lihat pembaruan",
+    "browser": "Buka tautan unduhan di peramban",
+    "release_page": "Buka halaman rilis",
+    "manual_dmg": "Unduh berkas .dmg untuk Mac Anda dari halaman rilis.",
+    "unsafe_folder": "Pembaruan otomatis dihentikan. Seluruh folder akan diganti saat pembaruan. Simpan IPA dan berkas pribadi lainnya di luar folder aplikasi.",
+    "manual_windows": "Tutup iloader-native. Jika sebelumnya menginstal dengan EXE, jalankan penginstal EXE terbaru untuk Windows x64. Untuk versi portabel, ekstrak seluruh ZIP Windows x64 ke folder kosong yang baru. Pastikan folder nsh tetap berada di lokasi yang sama dengan iloader-native.exe.",
+    "manual_msi": "Instalasi ini dikelola oleh Windows Installer. Unduh MSI Windows x64 dari halaman rilis, tutup iloader-native, lalu jalankan MSI untuk memperbarui aplikasi.",
+    "unknown_install": "Pembaruan otomatis dihentikan karena jenis instalasi tidak dapat diverifikasi. Tutup iloader-native dan gunakan jenis paket yang sama seperti sebelumnya (EXE, MSI, atau ZIP). Ekstrak versi portabel ke folder kosong yang baru.",
+    "download": "Unduh pembaruan",
+    "downloading": "Mengunduh pembaruan",
+    "received": "{{amount}} telah diunduh",
+    "ready": "Versi {{version}} siap diinstal.",
+    "restart": "Instal dan mulai ulang",
+    "on_quit": "Instal saat keluar",
+    "restarting": "Menginstal dan memulai ulang…",
+    "scheduling": "Menyiapkan instalasi saat keluar…",
+    "scheduled": "Versi {{version}} akan diinstal saat Anda keluar.",
+    "busy": "Tunggu hingga tugas saat ini selesai sebelum menginstal.",
+    "error_check": "Tidak dapat memeriksa pembaruan",
+    "error_download": "Tidak dapat mengunduh pembaruan",
+    "error_open": "Tidak dapat membuka tautan unduhan",
+    "error_restart": "Tidak dapat menginstal dan memulai ulang",
+    "error_schedule": "Tidak dapat menyiapkan instalasi pembaruan saat keluar"
   }
 }

@@ -1,9 +1,10 @@
 {
-  "subtitle": "Sideloading Companion",
+  "subtitle": "Assistent d’instal·lació d’apps",
   "version": "Versió",
   "common": {
     "confirm": "Confirma",
     "cancel": "Cancel·la",
+    "retry": "Torna-ho a provar",
     "dismiss": "Descarta",
     "refresh": "Actualitza",
     "delete": "Suprimeix",
@@ -22,6 +23,7 @@
   "app": {
     "language": "Idioma",
     "github": "GitHub",
+    "donate": "Fes una donació",
     "open_github_failed": "No s'ha pogut obrir l'enllaç de GitHub",
     "section_account": "Compte",
     "section_placeholder": "Marcador de posició",
@@ -52,6 +54,8 @@
     "sign_out": "Tanca la sessió",
     "signing_out": "S'està tancant la sessió...",
     "sign_out_failed": "Error en tancar la sessió",
+    "credentials_not_saved": "Has iniciat la sessió, però no s’han pogut desar les credencials.",
+    "refresh_failed": "No s’han pogut actualitzar les dades del compte",
     "signed_out_success": "S'ha tancat la sessió correctament!",
     "saved_logins": "Inicis de sessió desats",
     "sign_in": "Inicia la sessió",
@@ -78,24 +82,61 @@
     "max_certs_desc": "iloader revocarà els certificats existents i en generarà un de nou.",
     "hide_certificate_list": "Amaga la llista de certificats",
     "choose_what_to_revoke": "Tria què vols revocar",
-    "continue": "Continua"
+    "continue": "Continua",
+    "no_keyring_available": "No es poden desar les credencials en aquest dispositiu."
+  },
+  "windows": {
+    "edit": "Edita",
+    "help": "Ajuda",
+    "connect": "Instal·la l’iTunes o l’app Dispositius Apple. Connecta el dispositiu per USB, desbloqueja’l i toca «Confia» si se’t demana. Quan aparegui a l’app d’Apple, fes clic a «Actualitza».",
+    "itunes": "Baixa l’iTunes",
+    "devices": "Baixa Dispositius Apple",
+    "service": "Comprova si l’iTunes o Dispositius Apple detecten el dispositiu. Si l’iTunes no el detecta, comprova que Apple Mobile Device Service estigui en execució als serveis del Windows.",
+    "service_guide": "Com reiniciar Apple Mobile Device Service",
+    "open_failed": "No s’ha pogut obrir l’enllaç d’assistència"
   },
   "device": {
     "title": "iDevice",
-    "failed_select_prefix": "Error en seleccionar el dispositiu: ",
     "loading_devices": "S'estan carregant els dispositius...",
     "no_devices_found": "No s'ha trobat cap dispositiu",
     "found_device": "Dispositiu trobat",
     "found_devices": "Dispositius trobats",
     "unable_load_devices_prefix": "No es poden carregar els dispositius: ",
     "no_devices_found_period": "No s'ha trobat cap dispositiu.",
-    "selected": "Seleccionat"
+    "selected": "Seleccionat",
+    "pairing_in_progress_header": "S’està emparellant amb {{device}}…",
+    "pairing_in_progress_hint": "Desbloqueja el dispositiu, toca «Confia» i introdueix el codi si se’t demana.",
+    "pairing_cancel": "Cancel·la",
+    "failed_select": "No s’ha pogut seleccionar el dispositiu",
+    "failed_select_prefix": "Error en seleccionar el dispositiu: "
   },
   "operation": {
     "failed": "L'operació ha fallat.",
     "completed": "Operació completada",
     "please_wait": "Espera...",
     "copy_error_clipboard": "Copia l'error al porta-retalls"
+  },
+  "progress": {
+    "checking": "S’està cercant una còpia a la memòria cau",
+    "connecting": "S’està connectant",
+    "downloading": "S’està baixant",
+    "retrying": "S’està tornant a provar la baixada",
+    "cached": "S’està utilitzant la còpia de la memòria cau",
+    "verifying": "S’està verificant l’IPA",
+    "preparing": "S’està preparant l’app",
+    "signing": "S’està signant l’app",
+    "transferring": "S’està transferint al dispositiu",
+    "installing": "S’està instal·lant al dispositiu",
+    "remaining": "Temps restant {{time}}",
+    "waiting": "En espera",
+    "skipped": "Omesa",
+    "cancel": "Cancel·la la baixada",
+    "canceling": "S’està cancel·lant…",
+    "canceled": "Baixada cancel·lada",
+    "cancel_unavailable": "Ja no es pot cancel·lar la baixada.",
+    "cancel_failed": "No s’ha pogut cancel·lar la baixada. Torna-ho a provar.",
+    "retry": "Torna a baixar",
+    "target_changed": "Ha canviat el dispositiu o l’Apple ID. Comprova’ls tots dos abans d’iniciar una altra instal·lació."
   },
   "operations": {
     "install_sidestore_title": "S'està instal·lant SideStore",
@@ -163,9 +204,24 @@
     "pairing_file_exported_success": "El fitxer d'emparellament s'ha exportat correctament!",
     "failed_export_pairing_file": "Error en exportar el fitxer d'emparellament",
     "export_not_recommended": "Exporta (no recomanat)",
-    "refresh_installed_apps": "Actualitza les aplicacions instal·lades"
+    "refresh_installed_apps": "Actualitza les aplicacions instal·lades",
+    "place_all": "Col·loca’l a totes les apps"
   },
   "settings": {
+    "load_failed": "No s’ha pogut carregar la configuració",
+    "save_failed": "No s’ha pogut desar la configuració",
+    "restore_failed": "No s’ha pogut restaurar la configuració anterior",
+    "previous_server": "Últim servidor utilitzat {{address}}",
+    "download_cache": "Memòria cau de baixades",
+    "download_cache_hint": "L’iloader reutilitza les baixades verificades i signa una còpia nova per a cada instal·lació.",
+    "loading_cache": "S’estan comprovant les baixades…",
+    "load_cache_failed": "No s’ha pogut llegir la memòria cau de baixades",
+    "cache_empty": "No hi ha cap baixada a la memòria cau.",
+    "cache_total": "{{size}} en total",
+    "clear_cache": "Buida la memòria cau de baixades",
+    "clear_cache_message": "Vols suprimir totes les baixades de la memòria cau ({{size}})? L’iloader les tornarà a baixar quan calgui. Els IPA importats i les apps instal·lades no es veuran afectats.",
+    "clearing_cache": "S’està buidant la memòria cau de baixades…",
+    "clear_cache_failed": "No s’ha pogut buidar la memòria cau de baixades",
     "anisette_server": "Servidor Anisette:",
     "custom_anisette_placeholder": "Servidor Anisette personalitzat",
     "custom_anisette": "Personalitzat",
@@ -175,6 +231,7 @@
     "reset_anisette_message": "Segur que vols restablir l'estat d'Anisette? Se't demanarà que tornis a introduir el codi 2FA.",
     "resetting_anisette_state": "S'està restablint l'estat d'Anisette...",
     "anisette_state_reset_success": "L'estat d'Anisette s'ha restablert correctament",
+    "anisette_state_not_found": "No hi ha cap estat d’Anisette per restablir",
     "failed_reset_anisette_state": "Error en restablir l'estat d'Anisette",
     "view_logs": "Mostra els registres",
     "logs": "Registres",
@@ -184,7 +241,14 @@
     "info": "Informació",
     "warn": "Advertència",
     "error": "Error",
-    "language_hint": "Pots ajudar amb les traduccions <translation>aquí</translation>."
+    "language_hint": "Pots ajudar amb les traduccions <translation>aquí</translation>.",
+    "delete_stored_rppairing": "Suprimeix l’emparellament desat",
+    "delete_stored_rppairing_message": "Vols suprimir el fitxer d’emparellament desat d’aquest dispositiu? Hauràs de tornar-lo a emparellar.",
+    "deleting_stored_rppairing": "S’està suprimint l’emparellament desat…",
+    "stored_rppairing_deleted_success": "S’ha suprimit l’emparellament desat.",
+    "failed_delete_stored_rppairing": "No s’ha pogut suprimir l’emparellament desat",
+    "dont_use_keyring": "No utilitzis el clauer",
+    "dont_use_keyring_message": "Desar al disc els fitxers d’emparellament, l’estat d’Anisette i els certificats redueix la seguretat de l’iloader. Activa aquesta opció només si el clauer per defecte no funciona i entens els riscos."
   },
   "dialog": {
     "confirm": "Confirma",
@@ -193,9 +257,114 @@
   "error": {
     "title": "S'ha produït un error: {{msg}}",
     "unknown": "Desconegut",
+    "suggestions_heading": "Suggeriments",
+    "suggestions": {
+      "underage": [
+        "És possible que l’edat associada al teu Apple ID sigui inferior a la mínima per accedir als serveis per a desenvolupadors."
+      ],
+      "account_locked": [
+        "No et preocupis. Això sol passar després de diversos intents fallits d’iniciar la sessió i no causa cap dany.",
+        "Ves a ((link:https://iforgot.apple.com/)) per desbloquejar el compte."
+      ],
+      "auth": [
+        "Comprova les credencials i torna-ho a provar, encara que siguin correctes.",
+        "Si el problema persisteix, prova amb un altre Apple ID.",
+        "No s’admet l’autenticació de doble factor amb claus de seguretat. Si pots, utilitza un Apple ID sense autenticació de doble factor o amb verificació mitjançant un dispositiu de confiança."
+      ],
+      "download": [
+        "Baixa el SideStore manualment des de ((link:https://github.com/SideStore/SideStore/releases)) i instal·la’l amb el botó «Importa un IPA»."
+      ],
+      "house_arrest": [
+        "[ios::26.3]Comprova que el dispositiu no utilitzi una beta per a desenvolupadors de l’iOS 26.3, que té un error al servei House Arrest."
+      ],
+      "pairing": [
+        "Torna a connectar el dispositiu i repeteix l’acció.",
+        "Comprova que el dispositiu tingui un codi d’accés configurat.",
+        "Comprova que el dispositiu estigui connectat per USB en lloc de fer servir la connexió sense fil."
+      ],
+      "canceled": [],
+      "operation_update": [],
+      "usbmuxd": [
+        "[platform::windows]Comprova que tinguis instal·lat l’((link:https://apple.co/ms:iTunes)) i que detecti el dispositiu.",
+        "[platform::windows]Desinstal·la l’iTunes i Apple Mobile Device Support i instal·la Dispositius Apple des de la Microsoft Store.",
+        "[platform::linux]Comprova que l’usbmuxd estigui instal·lat i en execució."
+      ],
+      "trust": [
+        "Desbloqueja el dispositiu, ves a la pantalla d’inici i accepta les sol·licituds de confiança que apareguin."
+      ],
+      "device_coms": [
+        "Comprova que el dispositiu estigui ben connectat a l’ordinador.",
+        "Desconnecta el dispositiu i torna’l a connectar. Si el problema persisteix, prova amb un altre port USB i un altre cable."
+      ],
+      "not_logged_in": [
+        "Inicia la sessió amb el teu Apple ID primer."
+      ],
+      "no_device_selected": [
+        "Selecciona un dispositiu abans de continuar."
+      ],
+      "anisette": [
+        "Comprova que l’ordinador tingui connexió a internet.",
+        "Canvia el servidor d’Anisette. Prova’n diversos.",
+        "Comprova que puguis obrir ((link:{{anisetteServerUrl}})) al navegador."
+      ],
+      "keyring": [
+        "Prova d’activar «No utilitzis el clauer» a la configuració. Tingues en compte que això redueix la seguretat."
+      ],
+      "misc": [
+        "Torna-ho a provar. També pot ajudar reiniciar l’app, l’ordinador o el telèfon."
+      ],
+      "admin": [
+        "Prova d’executar l’app amb privilegis d’administrador o de root."
+      ],
+      "filesystem": [
+        "Comprova que l’iloader tingui permís per llegir i escriure fitxers al sistema."
+      ],
+      "not_enough_app_ids": [
+        "No tens prou identificadors d’app disponibles per instal·lar aquesta app.",
+        "Espera que els identificadors caduquin al cap de 7 dies i torna-ho a provar. No es poden suprimir abans.",
+        "Si instal·les apps des del SideStore, de vegades necessites menys identificadors. Prova d’instal·lar-les des d’allà."
+      ],
+      "max_apps": [
+        "Amb un Apple ID gratuït només pots tenir 3 apps instal·lades alhora per aquest mètode.",
+        "Suprimeix altres apps instal·lades així per fer lloc a aquesta.",
+        "Les apps caducades també compten per al límit de 3."
+      ]
+    },
     "support_message": "Si el problema persisteix, prem \"Copia al porta-retalls\" i envia l'error copiat al <discord>Discord</discord> o a una <github>incidència de GitHub</github> per rebre assistència."
   },
   "update": {
+    "title": "Actualització de programari",
+    "installed": "Versió instal·lada {{version}}",
+    "latest": "Versió més recent {{version}}",
+    "notes": "Notes de la versió",
+    "available": "Actualitza a la versió {{version}}",
+    "current": "Ja tens la versió més recent.",
+    "unavailable": "Aquesta compilació no admet actualitzacions.",
+    "check": "Cerca actualitzacions",
+    "checking": "S’estan cercant actualitzacions…",
+    "review": "Mostra l’actualització",
+    "browser": "Obre la baixada al navegador",
+    "release_page": "Obre la pàgina de la versió",
+    "manual_dmg": "Baixa el fitxer .dmg per al teu Mac des de la pàgina de la versió.",
+    "unsafe_folder": "S’ha aturat l’actualització automàtica. L’actualitzador substitueix tota la carpeta. Desa els IPA i altres fitxers personals fora de la carpeta de l’app.",
+    "manual_windows": "Tanca l’iloader-native. Si vas fer la instal·lació amb l’EXE, executa el nou instal·lador EXE per a Windows x64. Per a la versió portàtil, extreu tot el ZIP per a Windows x64 en una carpeta nova i buida. Mantén la carpeta nsh al costat d’iloader-native.exe.",
+    "manual_msi": "El Windows Installer gestiona aquesta instal·lació. Baixa l’MSI per a Windows x64 des de la pàgina de la versió, tanca l’iloader-native i executa l’MSI per actualitzar-lo.",
+    "unknown_install": "S’ha aturat l’actualització automàtica perquè no s’ha pogut verificar el tipus d’instal·lació. Tanca l’iloader-native i utilitza el mateix tipus de paquet que abans (EXE, MSI o ZIP). Extreu la versió portàtil en una carpeta nova i buida.",
+    "download": "Baixa l’actualització",
+    "downloading": "S’està baixant l’actualització",
+    "received": "S’han baixat {{amount}}",
+    "ready": "La versió {{version}} està a punt per instal·lar-se.",
+    "restart": "Instal·la i reinicia",
+    "on_quit": "Instal·la en sortir",
+    "restarting": "S’està instal·lant i reiniciant…",
+    "scheduling": "S’està preparant la instal·lació en sortir…",
+    "scheduled": "La versió {{version}} s’instal·larà quan surtis de l’app.",
+    "busy": "Espera que acabin les tasques en curs abans d’instal·lar l’actualització.",
+    "error_check": "No s’han pogut cercar actualitzacions",
+    "error_download": "No s’ha pogut baixar l’actualització",
+    "error_open": "No s’ha pogut obrir l’enllaç de baixada",
+    "error_restart": "No s’ha pogut instal·lar l’actualització i reiniciar l’app",
+    "error_schedule": "No s’ha pogut preparar la instal·lació en sortir",
     "new_version_available": "Hi ha una versió nova disponible: {{version}}. Vols actualitzar?",
     "updating": "S'està actualitzant...",
     "downloaded_restarting": "Actualització baixada! S'està reiniciant l'aplicació...",

@@ -1,5 +1,5 @@
 {
-  "subtitle": "Sideloading Companion",
+  "subtitle": "Pomocník pro instalaci aplikací mimo App Store",
   "version": "Verze",
   "common": {
     "confirm": "Potvrdit",
@@ -10,7 +10,8 @@
     "copy_to_clipboard": "Kopírovat do schránky",
     "more_details": "Více podrobností",
     "no_error": "Bez chyby",
-    "copied_success": "Úspěšně zkopírováno do schránky"
+    "copied_success": "Úspěšně zkopírováno do schránky",
+    "retry": "Zkusit znovu"
   },
   "dropdown": {
     "custom_value": "Vlastní hodnota",
@@ -36,15 +37,16 @@
     "installers": "Instalátory",
     "choose_build": "Vyberte sestavení",
     "sidestore_stable": "SideStore (Stabilní)",
-    "sidestore_nightly": "SideStore (Nightly)",
+    "sidestore_nightly": "SideStore (Noční sestavení)",
     "livecontainer_sidestore_stable": "LiveContainer + SideStore (Stabilní)",
-    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Nightly)",
+    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Noční sestavení)",
     "import_ipa": "Importovat IPA",
     "settings": "Nastavení",
     "must_be_logged_in": "Musíte být přihlášeni!",
     "must_select_device": "Musíte vybrat zařízení!",
     "ipa_files": "Soubory IPA",
-    "logo_alt": "logo iLoader"
+    "logo_alt": "logo iLoader",
+    "donate": "Přispět"
   },
   "apple_id": {
     "title": "Apple ID",
@@ -78,7 +80,10 @@
     "max_certs_desc": "iLoader odvolá vaše stávající certifikáty a vygeneruje nový.",
     "hide_certificate_list": "Skrýt seznam certifikátů",
     "choose_what_to_revoke": "Vyberte, co chcete odvolat",
-    "continue": "Pokračovat"
+    "continue": "Pokračovat",
+    "credentials_not_saved": "Přihlášení proběhlo úspěšně, ale přihlašovací údaje se nepodařilo uložit.",
+    "refresh_failed": "Nepodařilo se obnovit údaje o účtu",
+    "no_keyring_available": "Na tomto zařízení nelze uložit přihlašovací údaje."
   },
   "device": {
     "title": "iZařízení",
@@ -89,7 +94,11 @@
     "found_devices": "Zařízení nalezena",
     "unable_load_devices_prefix": "Nelze načíst zařízení: ",
     "no_devices_found_period": "Nenalezena žádná zařízení.",
-    "selected": "Vybráno"
+    "selected": "Vybráno",
+    "pairing_in_progress_header": "Párování se zařízením {{device}}…",
+    "pairing_in_progress_hint": "Odemkněte zařízení a klepněte na „Důvěřovat“. Pokud budete vyzváni, zadejte přístupový kód.",
+    "pairing_cancel": "Zrušit",
+    "failed_select": "Zařízení se nepodařilo vybrat"
   },
   "operation": {
     "failed": "Operace selhala.",
@@ -163,7 +172,8 @@
     "pairing_file_exported_success": "Párovací soubor úspěšně exportován!",
     "failed_export_pairing_file": "Chyba při exportu párovacího souboru",
     "export_not_recommended": "Exportovat (Nedoporučeno)",
-    "refresh_installed_apps": "Obnovit nainstalované aplikace"
+    "refresh_installed_apps": "Obnovit nainstalované aplikace",
+    "place_all": "Vložit do všech aplikací"
   },
   "settings": {
     "anisette_server": "Server Anisette:",
@@ -184,7 +194,29 @@
     "info": "Informace",
     "warn": "Varování",
     "error": "Chyba",
-    "language_hint": "S překlady můžete pomoci <translation>zde</translation>."
+    "language_hint": "S překlady můžete pomoci <translation>zde</translation>.",
+    "load_failed": "Nastavení se nepodařilo načíst",
+    "save_failed": "Nastavení se nepodařilo uložit",
+    "restore_failed": "Předchozí nastavení se nepodařilo obnovit",
+    "previous_server": "Naposledy použito: {{address}}",
+    "download_cache": "Mezipaměť stahování",
+    "download_cache_hint": "iloader opakovaně používá ověřené stažené soubory a pro každou instalaci podepíše novou kopii.",
+    "loading_cache": "Kontrola stažených souborů…",
+    "load_cache_failed": "Mezipaměť stahování se nepodařilo přečíst",
+    "cache_empty": "V mezipaměti nejsou žádné stažené soubory.",
+    "cache_total": "Celkem {{size}}",
+    "clear_cache": "Vymazat mezipaměť stahování",
+    "clear_cache_message": "Smazat všechny stažené soubory z mezipaměti ({{size}})? V případě potřeby je iloader stáhne znovu. Importované soubory IPA a nainstalované aplikace zůstanou beze změny.",
+    "clearing_cache": "Mazání mezipaměti stahování…",
+    "clear_cache_failed": "Mezipaměť stahování se nepodařilo vymazat",
+    "anisette_state_not_found": "Není uložen žádný stav Anisette, který by bylo možné resetovat",
+    "delete_stored_rppairing": "Smazat uložené párování",
+    "delete_stored_rppairing_message": "Opravdu chcete smazat uložený párovací soubor tohoto zařízení? Budete muset zařízení znovu spárovat.",
+    "deleting_stored_rppairing": "Mazání uloženého párování…",
+    "stored_rppairing_deleted_success": "Uložené párování bylo úspěšně smazáno.",
+    "failed_delete_stored_rppairing": "Uložené párování se nepodařilo smazat",
+    "dont_use_keyring": "Nepoužívat klíčenku",
+    "dont_use_keyring_message": "Tato volba snižuje zabezpečení aplikace iloader, protože párovací soubory, stav Anisette a certifikáty se ukládají na disk. Zapněte ji jen tehdy, pokud výchozí úložiště klíčenky nefunguje a rozumíte rizikům."
   },
   "dialog": {
     "confirm": "Potvrdit",
@@ -193,12 +225,149 @@
   "error": {
     "title": "Došlo k chybě: {{msg}}",
     "unknown": "Neznámá chyba",
-    "support_message": "Pokud problém přetrvává, stiskněte „Kopírovat do schránky“ a odešlete zkopírovanou chybu na <discord>Discord</discord> nebo založte <github>GitHub issue</github> pro získání podpory."
+    "support_message": "Pokud problém přetrvává, stiskněte „Kopírovat do schránky“ a odešlete zkopírovanou chybu na <discord>Discord</discord> nebo založte <github>GitHub issue</github> pro získání podpory.",
+    "suggestions_heading": "Doporučení",
+    "suggestions": {
+      "underage": [
+        "Věk uvedený u vašeho Apple ID možná nesplňuje požadavky na používání vývojářských služeb."
+      ],
+      "account_locked": [
+        "Zachovejte klid. Obvykle se to stává po několika nezdařených pokusech o přihlášení a je to zcela neškodné.",
+        "Účet odemknete na stránce ((link:https://iforgot.apple.com/))."
+      ],
+      "auth": [
+        "Zkontrolujte přihlašovací údaje a zkuste to znovu, i pokud byly správné.",
+        "Pokud problém přetrvává, zkuste použít jiné Apple ID.",
+        "Dvoufaktorové ověření bezpečnostním klíčem není podporováno. Pokud je to možné, použijte Apple ID bez dvoufaktorového ověření nebo s ověřením přes důvěryhodné zařízení."
+      ],
+      "download": [
+        "Stáhněte SideStore ručně z ((link:https://github.com/SideStore/SideStore/releases)) a nainstalujte ho tlačítkem „Importovat IPA“."
+      ],
+      "house_arrest": [
+        "[ios::26.3]Ujistěte se, že zařízení nepoužívá vývojářskou betaverzi iOS 26.3. Ta obsahuje chybu ve službě House Arrest."
+      ],
+      "pairing": [
+        "Zkuste zařízení znovu připojit a akci zopakovat.",
+        "Zkontrolujte, zda máte na zařízení nastavený přístupový kód.",
+        "Ujistěte se, že je zařízení připojeno přes USB, nikoli bezdrátově."
+      ],
+      "canceled": [],
+      "operation_update": [],
+      "usbmuxd": [
+        "[platform::windows]Ujistěte se, že máte nainstalované ((link:https://apple.co/ms:iTunes)) a že rozpozná vaše zařízení.",
+        "[platform::windows]Odinstalujte iTunes a Apple Mobile Device Support a pak nainstalujte aplikaci Apple Devices z Microsoft Storu.",
+        "[platform::linux]Zkontrolujte, že je usbmuxd nainstalovaný a spuštěný."
+      ],
+      "trust": [
+        "Odemkněte zařízení, přejděte na plochu a potvrďte všechny výzvy k vyjádření důvěry."
+      ],
+      "device_coms": [
+        "Zkontrolujte, zda je zařízení správně připojeno k počítači.",
+        "Odpojte zařízení a znovu ho připojte. Pokud problém přetrvává, vyzkoušejte jiný port USB a jiný kabel."
+      ],
+      "not_logged_in": [
+        "Nejdřív se přihlaste ke svému Apple ID."
+      ],
+      "no_device_selected": [
+        "Než budete pokračovat, vyberte zařízení."
+      ],
+      "anisette": [
+        "Zkontrolujte, zda je počítač připojený k internetu.",
+        "Změňte server Anisette. Vyzkoušejte několik různých serverů.",
+        "Zkontrolujte, zda v prohlížeči otevřete adresu ((link:{{anisetteServerUrl}}))."
+      ],
+      "keyring": [
+        "V nastavení zkuste zapnout volbu „Nepoužívat klíčenku“. Mějte na paměti, že tím snížíte zabezpečení."
+      ],
+      "misc": [
+        "Zkuste to znovu. Může také pomoci restartovat aplikaci, počítač nebo telefon."
+      ],
+      "admin": [
+        "Zkuste aplikaci spustit s vyššími oprávněními (jako správce nebo uživatel root)."
+      ],
+      "filesystem": [
+        "Zkontrolujte, zda má iloader v systému oprávnění číst a zapisovat soubory."
+      ],
+      "not_enough_app_ids": [
+        "K instalaci této aplikace nemáte dostatek volných identifikátorů aplikací.",
+        "Počkejte, až po 7 dnech vyprší platnost identifikátorů aplikací, a zkuste to znovu. Dříve je smazat nelze.",
+        "Zkuste aplikaci nainstalovat přes SideStore. Někdy tak využijete méně identifikátorů aplikací."
+      ],
+      "max_apps": [
+        "S bezplatným Apple ID můžete mít současně nainstalované nejvýše 3 aplikace mimo App Store.",
+        "Smažte jiné aplikace nainstalované mimo App Store a uvolněte tak místo pro tuto aplikaci.",
+        "Do limitu 3 aplikací se počítají i ty, kterým už vypršela platnost."
+      ]
+    }
   },
   "update": {
     "new_version_available": "Je k dispozici nová verze: {{version}}. Chcete aktualizovat?",
     "updating": "Aktualizace...",
     "downloaded_restarting": "Aktualizace stažena! Restartování aplikace...",
-    "failed_download": "Chyba při stahování aktualizace: {{error}}"
+    "failed_download": "Chyba při stahování aktualizace: {{error}}",
+    "title": "Aktualizace softwaru",
+    "installed": "Nainstalovaná verze {{version}}",
+    "latest": "Nejnovější verze {{version}}",
+    "notes": "Poznámky k vydání",
+    "available": "Aktualizovat na verzi {{version}}",
+    "current": "Máte nejnovější verzi.",
+    "unavailable": "V tomto sestavení nejsou aktualizace dostupné.",
+    "check": "Vyhledat aktualizace",
+    "checking": "Vyhledávání aktualizací…",
+    "review": "Zobrazit aktualizaci",
+    "browser": "Otevřít odkaz ke stažení v prohlížeči",
+    "release_page": "Otevřít stránku vydání",
+    "manual_dmg": "Na stránce vydání stáhněte soubor .dmg pro svůj Mac.",
+    "unsafe_folder": "Automatická aktualizace byla zastavena. Aktualizační nástroj nahradí celou složku. Soubory IPA a další osobní soubory uchovávejte mimo složku aplikace.",
+    "manual_windows": "Ukončete iloader-native. Pokud jste aplikaci nainstalovali pomocí souboru EXE, spusťte nový instalační soubor EXE pro Windows x64. U přenosné verze rozbalte celý archiv ZIP pro Windows x64 do nové prázdné složky. Složku nsh ponechte vedle souboru iloader-native.exe.",
+    "manual_msi": "Tuto instalaci spravuje Windows Installer. Na stránce vydání stáhněte soubor MSI pro Windows x64, ukončete iloader-native a spusťte soubor MSI pro aktualizaci.",
+    "unknown_install": "Automatická aktualizace byla zastavena. Typ instalace se nepodařilo ověřit. Ukončete iloader-native a použijte stejný typ balíčku jako dříve (EXE, MSI nebo ZIP). Přenosnou verzi rozbalte do nové prázdné složky.",
+    "download": "Stáhnout aktualizaci",
+    "downloading": "Stahování aktualizace",
+    "received": "Staženo {{amount}}",
+    "ready": "Verze {{version}} je připravena k instalaci.",
+    "restart": "Nainstalovat a restartovat",
+    "on_quit": "Nainstalovat při ukončení",
+    "restarting": "Instalace a restartování…",
+    "scheduling": "Příprava instalace při ukončení…",
+    "scheduled": "Verze {{version}} se nainstaluje při ukončení aplikace.",
+    "busy": "Před instalací počkejte na dokončení aktuálních úloh.",
+    "error_check": "Nepodařilo se vyhledat aktualizace",
+    "error_download": "Aktualizaci se nepodařilo stáhnout",
+    "error_open": "Odkaz ke stažení se nepodařilo otevřít",
+    "error_restart": "Instalace a restartování se nezdařily",
+    "error_schedule": "Aktualizaci se nepodařilo připravit k instalaci při ukončení"
+  },
+  "windows": {
+    "edit": "Úpravy",
+    "help": "Nápověda",
+    "connect": "Nainstalujte iTunes nebo aplikaci Apple Devices. Připojte zařízení přes USB, odemkněte ho a na případnou výzvu klepněte na „Důvěřovat“. Jakmile se zařízení objeví v aplikaci Apple, klikněte na „Obnovit“.",
+    "itunes": "Získat iTunes",
+    "devices": "Získat Apple Devices",
+    "service": "Zkontrolujte, zda iTunes nebo Apple Devices rozpoznává vaše zařízení. Pokud ho iTunes nerozpoznává, otevřete ve Windows Služby a ověřte, že běží služba Apple Mobile Device Service.",
+    "service_guide": "Jak restartovat službu Apple Mobile Device Service",
+    "open_failed": "Nepodařilo se otevřít odkaz na podporu"
+  },
+  "progress": {
+    "checking": "Hledání kopie v mezipaměti",
+    "connecting": "Připojování",
+    "downloading": "Stahování",
+    "retrying": "Opakování stahování",
+    "cached": "Používá se kopie z mezipaměti",
+    "verifying": "Ověřování souboru IPA",
+    "preparing": "Příprava aplikace",
+    "signing": "Podepisování aplikace",
+    "transferring": "Přenos do zařízení",
+    "installing": "Instalace do zařízení",
+    "remaining": "Zbývá {{time}}",
+    "waiting": "Čeká se",
+    "skipped": "Přeskočeno",
+    "cancel": "Zrušit stahování",
+    "canceling": "Rušení…",
+    "canceled": "Stahování zrušeno",
+    "cancel_unavailable": "Stahování už nelze zrušit.",
+    "cancel_failed": "Stahování se nepodařilo zrušit. Zkuste to znovu.",
+    "retry": "Stáhnout znovu",
+    "target_changed": "Zařízení nebo Apple ID se změnilo. Před novou instalací obojí zkontrolujte."
   }
 }

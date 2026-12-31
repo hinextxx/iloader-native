@@ -179,7 +179,11 @@ export function windowsHelpLinks(troubleshoot = false) {
   ];
   if (troubleshoot) {
     const lang = pref<string>("lang", "en");
-    const region = lang === "zh_cn" ? "zh-cn" : lang === "ja" ? "ja-jp" : "en-us";
+    const regions: Record<string, string> = {
+      zh_cn: "zh-cn", zh_tw: "zh-tw", zh_hk: "zh-hk", ja: "ja-jp",
+      es: "es-es", de: "de-de", de_ch: "de-ch", fr: "fr-fr",
+    };
+    const region = regions[lang] ?? "en-us";
     links.push({ label: t("windows.service_guide"), url: "https://support.apple.com/" + region + "/102347" });
   }
   return links;

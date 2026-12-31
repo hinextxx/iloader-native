@@ -1,5 +1,5 @@
 {
-  "subtitle": "Sideload apps một cách thân thiện!",
+  "subtitle": "Trợ lý cài đặt ứng dụng ngoài App Store",
   "version": "Phiên bản",
   "common": {
     "confirm": "Xác nhận",
@@ -10,7 +10,8 @@
     "copy_to_clipboard": "Sao chép vào bộ nhớ tạm",
     "more_details": "Nhiều thông tin hơn",
     "no_error": "Không có lỗi",
-    "copied_success": "Đã sao chép vào bộ nhớ tạm"
+    "copied_success": "Đã sao chép vào bộ nhớ tạm",
+    "retry": "Thử lại"
   },
   "dropdown": {
     "custom_value": "Giá trị thủ công",
@@ -22,10 +23,10 @@
   "app": {
     "language": "Ngôn ngữ",
     "github": "GitHub",
-    "donate": "Giúp iLoader",
+    "donate": "Ủng hộ",
     "open_github_failed": "Không thể mở liên kết GitHub",
     "section_account": "Tài khoản",
-    "section_placeholder": "Placeholder",
+    "section_placeholder": "Chỗ giữ chỗ",
     "section_management": "Quản lí",
     "manage_pairing_file": "Quản lí tệp ghép máy",
     "refresh_devices": "Làm mới các thiết bị",
@@ -36,10 +37,10 @@
     "select_device": "Chọn một thiết bị",
     "installers": "Công cụ tải",
     "choose_build": "Chọn một build",
-    "sidestore_stable": "SideStore (Stable)",
-    "sidestore_nightly": "SideStore (Nightly)",
-    "livecontainer_sidestore_stable": "LiveContainer + SideStore (Stable)",
-    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Nightly)",
+    "sidestore_stable": "SideStore (ổn định)",
+    "sidestore_nightly": "SideStore (bản hằng đêm)",
+    "livecontainer_sidestore_stable": "LiveContainer + SideStore (ổn định)",
+    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (bản hằng đêm)",
     "import_ipa": "Chọn IPA",
     "settings": "Cài đặt",
     "must_be_logged_in": "Bạn phãi đăng nhập đã!",
@@ -80,7 +81,19 @@
     "hide_certificate_list": "Ẩn danh sách chứng chỉ",
     "choose_what_to_revoke": "Nên thu hồi cái nào?",
     "continue": "Tiếp tục",
-    "no_keyring_available": "Không thể lưu thông tin đăng nhập trên thiết bị này."
+    "no_keyring_available": "Không thể lưu thông tin đăng nhập trên thiết bị này.",
+    "credentials_not_saved": "Đã đăng nhập nhưng không thể lưu thông tin đăng nhập.",
+    "refresh_failed": "Không thể làm mới thông tin tài khoản"
+  },
+  "windows": {
+    "edit": "Chỉnh sửa",
+    "help": "Trợ giúp",
+    "connect": "Cài đặt iTunes hoặc Thiết bị Apple. Kết nối qua USB, mở khóa thiết bị và chạm vào Tin cậy khi được hỏi. Khi thiết bị xuất hiện trong ứng dụng của Apple, hãy nhấn Làm mới.",
+    "itunes": "Tải iTunes",
+    "devices": "Tải Thiết bị Apple",
+    "service": "Kiểm tra xem iTunes hoặc Thiết bị Apple có nhận ra thiết bị không. Nếu iTunes không nhận ra, hãy mở Dịch vụ trên Windows và kiểm tra xem Apple Mobile Device Service có đang chạy không.",
+    "service_guide": "Cách khởi động lại Apple Mobile Device Service",
+    "open_failed": "Không thể mở liên kết hỗ trợ"
   },
   "device": {
     "title": "iDevice",
@@ -101,6 +114,28 @@
     "completed": "Thao tác thành công",
     "please_wait": "Chờ chút nhé...",
     "copy_error_clipboard": "Sao chép lỗi vào bộ nhớ tạm"
+  },
+  "progress": {
+    "checking": "Đang kiểm tra bộ nhớ đệm",
+    "connecting": "Đang kết nối",
+    "downloading": "Đang tải xuống",
+    "retrying": "Đang thử tải lại",
+    "cached": "Đang dùng bản lưu trong bộ nhớ đệm",
+    "verifying": "Đang xác minh IPA",
+    "preparing": "Đang chuẩn bị ứng dụng",
+    "signing": "Đang ký ứng dụng",
+    "transferring": "Đang chuyển sang thiết bị",
+    "installing": "Đang cài đặt trên thiết bị",
+    "remaining": "Còn {{time}}",
+    "waiting": "Đang chờ",
+    "skipped": "Đã bỏ qua",
+    "cancel": "Hủy tải xuống",
+    "canceling": "Đang hủy…",
+    "canceled": "Đã hủy tải xuống",
+    "cancel_unavailable": "Không thể hủy ở giai đoạn này.",
+    "cancel_failed": "Không thể hủy tải xuống. Hãy thử lại.",
+    "retry": "Thử tải lại",
+    "target_changed": "Thiết bị hoặc Apple ID đã thay đổi. Hãy kiểm tra cả hai trước khi bắt đầu cài đặt lại."
   },
   "operations": {
     "install_sidestore_title": "Đang tải SideStore...",
@@ -134,7 +169,7 @@
     "revoke": "Thu hồi"
   },
   "app_ids": {
-    "manage": "Quán lí ID Apps",
+    "manage": "Quản lý App ID",
     "loading": "Đang tải ID Apps",
     "loaded_success": "Thành công",
     "failed_load": "Thất bại",
@@ -145,7 +180,7 @@
     "name": "Tên",
     "expiration": "Ngày hết hạn",
     "id": "ID",
-    "identifier": "Identifier",
+    "identifier": "Mã định danh",
     "never": "Không bao giờ"
   },
   "pairing": {
@@ -170,7 +205,7 @@
     "export_not_recommended": "Xuất (Không cần thiết)",
     "refresh_installed_apps": "Tải lại app đã cài",
     "place_all": "Đặt vào hết tất cả app"
-},
+  },
   "settings": {
     "anisette_server": "Máy chủ Anisette:",
     "custom_anisette_placeholder": "Máy chủ Anisette tùy chỉnh",
@@ -198,7 +233,21 @@
     "stored_rppairing_deleted_success": "Đã xóa tệp ghép nối đã lưu thành công!",
     "failed_delete_stored_rppairing": "Xóa tệp ghép nối đã lưu thất bại",
     "dont_use_keyring": "Không sử dụng chuỗi khóa (keyring)",
-    "dont_use_keyring_message": "Tùy chọn này làm giảm tính bảo mật của iloader do lưu trữ tệp ghép nối, trạng thái Anisette và chứng chỉ trực tiếp trên ổ đĩa. Chỉ bật tùy chọn này nếu bộ nhớ chuỗi khóa mặc định gặp lỗi và bạn hiểu rõ rủi ro."
+    "dont_use_keyring_message": "Tùy chọn này làm giảm tính bảo mật của iloader do lưu trữ tệp ghép nối, trạng thái Anisette và chứng chỉ trực tiếp trên ổ đĩa. Chỉ bật tùy chọn này nếu bộ nhớ chuỗi khóa mặc định gặp lỗi và bạn hiểu rõ rủi ro.",
+    "load_failed": "Không thể tải cài đặt",
+    "save_failed": "Không thể lưu cài đặt",
+    "restore_failed": "Không thể khôi phục cài đặt trước đó",
+    "previous_server": "Địa chỉ dùng gần nhất là {{address}}",
+    "download_cache": "Bộ nhớ đệm tải xuống",
+    "download_cache_hint": "iloader dùng lại tệp tải xuống đã xác minh và ký một bản sao mới cho mỗi lần cài đặt.",
+    "loading_cache": "Đang kiểm tra tệp tải xuống…",
+    "load_cache_failed": "Không thể đọc bộ nhớ đệm tải xuống",
+    "cache_empty": "Không có tệp tải xuống trong bộ nhớ đệm.",
+    "cache_total": "Tổng cộng {{size}}",
+    "clear_cache": "Xóa bộ nhớ đệm tải xuống",
+    "clear_cache_message": "Xóa tất cả tệp tải xuống đã lưu trong bộ nhớ đệm ({{size}})? iloader sẽ tải lại khi cần. Các tệp IPA đã nhập và ứng dụng đã cài đặt sẽ không bị ảnh hưởng.",
+    "clearing_cache": "Đang xóa bộ nhớ đệm tải xuống…",
+    "clear_cache_failed": "Không thể xóa bộ nhớ đệm tải xuống"
   },
   "dialog": {
     "confirm": "Xác nhận",
@@ -222,7 +271,7 @@
         "Không hỗ trợ xác thực 2 yếu tố bằng Khóa bảo mật. Nếu có thể, hãy dùng ID Apple không bật 2FA hoặc dùng 2FA qua thiết bị tin cậy."
       ],
       "download": [
-        "Tự tải xuống SideStore từ ((link:https://github.com/SideStore/SideStore/releases)) và sử dụng nút \"Import IPA\" để cài đặt."
+        "Tải SideStore theo cách thủ công từ ((link:https://github.com/SideStore/SideStore/releases)) rồi nhấn “Chọn IPA” để cài đặt."
       ],
       "house_arrest": [
         "[ios::26.3]Đảm bảo thiết bị của bạn không chạy bản beta dành cho nhà phát triển của iOS 26.3, vì phiên bản này có lỗi với dịch vụ house arrest."
@@ -246,15 +295,19 @@
         "Đảm bảo thiết bị của bạn được kết nối đúng cách với máy tính.",
         "Rút cáp và kết nối lại thiết bị. Nếu sự cố vẫn tiếp diễn, hãy thử cổng USB và cáp khác."
       ],
-      "not_logged_in": ["Vui lòng đăng nhập vào ID Apple của bạn trước."],
-      "no_device_selected": ["Vui lòng chọn một thiết bị trước khi tiếp tục."],
+      "not_logged_in": [
+        "Vui lòng đăng nhập vào ID Apple của bạn trước."
+      ],
+      "no_device_selected": [
+        "Vui lòng chọn một thiết bị trước khi tiếp tục."
+      ],
       "anisette": [
         "Đảm bảo máy tính của bạn đã kết nối internet.",
         "Đổi sang máy chủ Anisette khác. Hãy thử một vài máy chủ khác nhau.",
         "Đảm bảo bạn có thể truy cập ((link:{{anisetteServerUrl}})) trên trình duyệt."
       ],
       "keyring": [
-        "Thử bật \"Không sử dụng chuỗi khóa (keyring)\" trong phần cài đặt để bỏ qua lỗi này. Bảo mật sẽ kém hơn, cẩn thận nhen!"
+        "Thử bật “Không sử dụng chuỗi khóa (keyring)” trong phần cài đặt. Lưu ý rằng cách này kém an toàn hơn."
       ],
       "misc": [
         "Vui lòng thử lại. Khởi động lại ứng dụng, máy tính và/hoặc điện thoại của bạn cũng có thể khắc phục được sự cố."
@@ -282,6 +335,38 @@
     "new_version_available": "Đã có phiên bản mới: {{version}}. Bạn có muốn cập nhật không?",
     "updating": "Đang cập nhật...",
     "downloaded_restarting": "Đã tải xong bản cập nhật! Đang khởi động lại ứng dụng...",
-    "failed_download": "Tải xuống bản cập nhật thất bại: {{error}}"
+    "failed_download": "Tải xuống bản cập nhật thất bại: {{error}}",
+    "title": "Cập nhật phần mềm",
+    "installed": "Phiên bản đã cài {{version}}",
+    "latest": "Phiên bản mới nhất {{version}}",
+    "notes": "Ghi chú phát hành",
+    "available": "Cập nhật lên {{version}}",
+    "current": "Bạn đang dùng phiên bản mới nhất.",
+    "unavailable": "Bản dựng này không hỗ trợ cập nhật.",
+    "check": "Kiểm tra bản cập nhật",
+    "checking": "Đang kiểm tra bản cập nhật…",
+    "review": "Xem bản cập nhật",
+    "browser": "Mở liên kết tải xuống trong trình duyệt",
+    "release_page": "Mở trang phát hành",
+    "manual_dmg": "Hãy tải tệp .dmg dành cho máy Mac của bạn từ trang phát hành.",
+    "unsafe_folder": "Đã dừng cập nhật tự động. Trình cập nhật sẽ thay thế toàn bộ thư mục. Hãy lưu các tệp IPA và tệp cá nhân khác bên ngoài thư mục ứng dụng.",
+    "manual_windows": "Thoát iloader-native. Nếu đã cài bằng EXE, hãy chạy trình cài đặt EXE mới cho Windows x64. Với bản chạy trực tiếp, hãy giải nén toàn bộ tệp ZIP cho Windows x64 vào một thư mục trống mới. Giữ thư mục nsh cùng cấp với iloader-native.exe.",
+    "manual_msi": "Windows Installer quản lý bản cài đặt này. Hãy tải tệp MSI cho Windows x64 từ trang phát hành, thoát iloader-native rồi chạy tệp MSI để cập nhật.",
+    "unknown_install": "Đã dừng cập nhật tự động vì không xác định được kiểu cài đặt. Hãy thoát iloader-native và dùng đúng loại gói trước đây (EXE, MSI hoặc ZIP). Giải nén bản chạy trực tiếp vào một thư mục trống mới.",
+    "download": "Tải bản cập nhật",
+    "downloading": "Đang tải bản cập nhật",
+    "received": "Đã tải {{amount}}",
+    "ready": "Phiên bản {{version}} đã sẵn sàng để cài đặt.",
+    "restart": "Cài đặt và khởi động lại",
+    "on_quit": "Cài đặt khi thoát",
+    "restarting": "Đang cài đặt và khởi động lại…",
+    "scheduling": "Đang chuẩn bị cài đặt khi thoát…",
+    "scheduled": "Phiên bản {{version}} sẽ được cài đặt khi bạn thoát.",
+    "busy": "Hãy đợi tác vụ hiện tại hoàn tất trước khi cài đặt.",
+    "error_check": "Không thể kiểm tra bản cập nhật",
+    "error_download": "Không thể tải bản cập nhật",
+    "error_open": "Không thể mở liên kết tải xuống",
+    "error_restart": "Không thể cài đặt và khởi động lại",
+    "error_schedule": "Không thể chuẩn bị cài đặt bản cập nhật khi thoát"
   }
 }

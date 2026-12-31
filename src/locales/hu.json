@@ -1,5 +1,5 @@
 {
-  "subtitle": "Sideloading Companion",
+  "subtitle": "Segéd az App Store-on kívüli telepítéshez",
   "version": "Verzió",
   "common": {
     "confirm": "Megerősítés",
@@ -10,7 +10,8 @@
     "copy_to_clipboard": "Kimásolás a vágólapra",
     "more_details": "Több információ",
     "no_error": "Nincs hiba",
-    "copied_success": "Kimásolva a vágólapra"
+    "copied_success": "Kimásolva a vágólapra",
+    "retry": "Újrapróbálkozás"
   },
   "dropdown": {
     "custom_value": "Egyedi érték",
@@ -36,15 +37,16 @@
     "installers": "Telepítők",
     "choose_build": "Válassz ki egy változatot",
     "sidestore_stable": "SideStore (Stabil)",
-    "sidestore_nightly": "SideStore (Nightly)",
+    "sidestore_nightly": "SideStore (Éjszakai kiadás)",
     "livecontainer_sidestore_stable": "LiveContainer + SideStore (Stabil)",
-    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Nightly)",
+    "livecontainer_sidestore_nightly": "LiveContainer + SideStore (Éjszakai kiadás)",
     "import_ipa": "IPA importálása",
     "settings": "Beállítások",
     "must_be_logged_in": "Be kell jelentkezned!",
     "must_select_device": "Ki kell választanod egy eszközt!",
     "ipa_files": "IPA Fájlok",
-    "logo_alt": "iloader logó"
+    "logo_alt": "iloader logó",
+    "donate": "Adományozás"
   },
   "apple_id": {
     "title": "Apple ID",
@@ -63,7 +65,7 @@
     "deleted_success": "Törlés sikeres!",
     "add_account": "Fiók hozzáadása +",
     "new_login": "Új bejelentkezés",
-    "email_placeholder": "Apple ID Email...",
+    "email_placeholder": "Az Apple ID e-mail-címe…",
     "password_placeholder": "Apple ID Jelszó...",
     "save_credentials": "Hitelesítő adatok mentése",
     "enter_email_password": "Írj be email címet és jelszót.",
@@ -79,7 +81,9 @@
     "hide_certificate_list": "Tanusítványlista elrejtése",
     "choose_what_to_revoke": "Jelöld ki mit vonjunk vissza",
     "continue": "Folytatás",
-    "no_keyring_available": "A hitelesítő adatok nem menthetők el ezen az eszközön."
+    "no_keyring_available": "A hitelesítő adatok nem menthetők el ezen az eszközön.",
+    "credentials_not_saved": "Sikerült bejelentkezni, de a bejelentkezési adatokat nem sikerült menteni.",
+    "refresh_failed": "Nem sikerült frissíteni a fiók adatait"
   },
   "device": {
     "title": "iDevice",
@@ -93,7 +97,8 @@
     "selected": "Kiválasztva",
     "pairing_in_progress_header": "Párosítás a {{device}} készülékkel...",
     "pairing_in_progress_hint": "Kérjük, oldja fel a készülék zárolását és kattintson a \"Trust,\" gombra, majd ha a rendszer kéri, írja be a jelszavát.",
-    "pairing_cancel": "Megszakítás"
+    "pairing_cancel": "Megszakítás",
+    "failed_select": "Nem sikerült kiválasztani az eszközt"
   },
   "operation": {
     "failed": "Sikertelen művelet.",
@@ -197,7 +202,21 @@
     "stored_rppairing_deleted_success": "Tárolt párosítófáljok törölve!",
     "failed_delete_stored_rppairing": "Nem sikerült törölni a tárolt párosítófájlokat",
     "dont_use_keyring": "Ne használjon keyringet",
-    "dont_use_keyring_message": "Ezáltal az iloader kevésbé biztonságos lesz, mivel a párosítási fájlokat, az Anisette állapotát és a tanúsítványokat a merevlemezen tárolja. Ezt a beállítást csak akkor kapcsolja be, ha az alapértelmezett kulcstartó-tárolás nem működik, és tisztában van a kockázatokkal."
+    "dont_use_keyring_message": "Ezáltal az iloader kevésbé biztonságos lesz, mivel a párosítási fájlokat, az Anisette állapotát és a tanúsítványokat a merevlemezen tárolja. Ezt a beállítást csak akkor kapcsolja be, ha az alapértelmezett kulcstartó-tárolás nem működik, és tisztában van a kockázatokkal.",
+    "load_failed": "Nem sikerült betölteni a beállításokat",
+    "save_failed": "Nem sikerült menteni a beállításokat",
+    "restore_failed": "Nem sikerült visszaállítani a korábbi beállításokat",
+    "previous_server": "Legutóbb használt cím: {{address}}",
+    "download_cache": "Letöltési gyorsítótár",
+    "download_cache_hint": "Az iloader újra felhasználja az ellenőrzött letöltéseket, és minden telepítéshez új másolatot ír alá.",
+    "loading_cache": "Letöltések ellenőrzése…",
+    "load_cache_failed": "Nem sikerült olvasni a letöltési gyorsítótárat",
+    "cache_empty": "Nincs letöltés a gyorsítótárban.",
+    "cache_total": "Összesen: {{size}}",
+    "clear_cache": "Letöltési gyorsítótár ürítése",
+    "clear_cache_message": "Törlöd az összes letöltést a gyorsítótárból ({{size}})? Az iloader szükség esetén újra letölti őket. Az importált IPA-fájlokat és a telepített alkalmazásokat ez nem érinti.",
+    "clearing_cache": "A letöltési gyorsítótár ürítése…",
+    "clear_cache_failed": "Nem sikerült kiüríteni a letöltési gyorsítótárat"
   },
   "dialog": {
     "confirm": "Megerősítés",
@@ -281,6 +300,70 @@
     "new_version_available": "Egy új verzió elérhető: {{version}}. Akarsz frissíteni?",
     "updating": "Frissítés...",
     "downloaded_restarting": "Frissítés letöltve! Alkalmazás újraindítása folyamatban...",
-    "failed_download": "Nem sikerült letölteni a frissítést: {{error}}"
+    "failed_download": "Nem sikerült letölteni a frissítést: {{error}}",
+    "title": "Szoftverfrissítés",
+    "installed": "Telepített verzió: {{version}}",
+    "latest": "Legújabb verzió: {{version}}",
+    "notes": "Kiadási megjegyzések",
+    "available": "Frissítés erre a verzióra: {{version}}",
+    "current": "A legújabb verziót használod.",
+    "unavailable": "Ebben a kiadásban nem érhetők el frissítések.",
+    "check": "Frissítések keresése",
+    "checking": "Frissítések keresése…",
+    "review": "Frissítés megtekintése",
+    "browser": "Letöltési hivatkozás megnyitása a böngészőben",
+    "release_page": "A kiadás oldalának megnyitása",
+    "manual_dmg": "Töltsd le a Macedhez való .dmg fájlt a kiadás oldaláról.",
+    "unsafe_folder": "Az automatikus frissítés leállt. A frissítő a teljes mappát lecseréli. Az IPA-fájlokat és más személyes fájlokat az alkalmazás mappáján kívül tárold.",
+    "manual_windows": "Lépj ki az iloader-native alkalmazásból. Ha EXE-fájllal telepítetted, futtasd az új, Windows x64 rendszerhez készült EXE-telepítőt. A hordozható változathoz csomagold ki a teljes Windows x64 ZIP-archívumot egy új, üres mappába. Az nsh mappa maradjon az iloader-native.exe mellett.",
+    "manual_msi": "Ezt a telepítést a Windows Installer kezeli. Töltsd le a kiadás oldaláról a Windows x64 rendszerhez készült MSI-fájlt, lépj ki az iloader-native alkalmazásból, majd a frissítéshez futtasd az MSI-fájlt.",
+    "unknown_install": "Az automatikus frissítés leállt. Nem sikerült azonosítani a telepítés típusát. Lépj ki az iloader-native alkalmazásból, és a korábbival azonos típusú csomagot használj (EXE, MSI vagy ZIP). A hordozható változatot új, üres mappába csomagold ki.",
+    "download": "Frissítés letöltése",
+    "downloading": "Frissítés letöltése folyamatban",
+    "received": "Letöltve: {{amount}}",
+    "ready": "A(z) {{version}} verzió készen áll a telepítésre.",
+    "restart": "Telepítés és újraindítás",
+    "on_quit": "Telepítés kilépéskor",
+    "restarting": "Telepítés és újraindítás…",
+    "scheduling": "Telepítés előkészítése a kilépéshez…",
+    "scheduled": "A(z) {{version}} verzió kilépéskor települ.",
+    "busy": "A telepítés előtt várd meg, amíg befejeződnek a folyamatban lévő feladatok.",
+    "error_check": "Nem sikerült frissítéseket keresni",
+    "error_download": "Nem sikerült letölteni a frissítést",
+    "error_open": "Nem sikerült megnyitni a letöltési hivatkozást",
+    "error_restart": "Nem sikerült telepíteni a frissítést és újraindítani az alkalmazást",
+    "error_schedule": "Nem sikerült előkészíteni a frissítést a kilépéskori telepítéshez"
+  },
+  "windows": {
+    "edit": "Szerkesztés",
+    "help": "Súgó",
+    "connect": "Telepítsd az iTunes vagy az Apple Devices alkalmazást. Csatlakoztasd az eszközt USB-n, oldd fel a zárolását, és ha megjelenik a kérdés, koppints a „Megbízható” gombra. Amint az eszköz megjelenik az Apple alkalmazásában, kattints a „Frissítés” gombra.",
+    "itunes": "Az iTunes letöltése",
+    "devices": "Az Apple Devices letöltése",
+    "service": "Ellenőrizd, hogy az iTunes vagy az Apple Devices felismeri-e az eszközt. Ha az iTunes nem ismeri fel, nyisd meg a Windows Szolgáltatások alkalmazását, és ellenőrizd, hogy fut-e az Apple Mobile Device Service szolgáltatás.",
+    "service_guide": "Az Apple Mobile Device Service újraindítása",
+    "open_failed": "Nem sikerült megnyitni a támogatási hivatkozást"
+  },
+  "progress": {
+    "checking": "Másolat keresése a gyorsítótárban",
+    "connecting": "Csatlakozás",
+    "downloading": "Letöltés",
+    "retrying": "A letöltés újrapróbálása",
+    "cached": "Gyorsítótárazott másolat használata",
+    "verifying": "IPA-fájl ellenőrzése",
+    "preparing": "Alkalmazás előkészítése",
+    "signing": "Alkalmazás aláírása",
+    "transferring": "Átvitel az eszközre",
+    "installing": "Telepítés az eszközre",
+    "remaining": "Hátralévő idő: {{time}}",
+    "waiting": "Várakozás",
+    "skipped": "Kihagyva",
+    "cancel": "Letöltés megszakítása",
+    "canceling": "Megszakítás…",
+    "canceled": "Letöltés megszakítva",
+    "cancel_unavailable": "A letöltés már nem szakítható meg.",
+    "cancel_failed": "Nem sikerült megszakítani a letöltést. Próbáld újra.",
+    "retry": "Letöltés újrapróbálása",
+    "target_changed": "Megváltozott az eszköz vagy az Apple ID. Új telepítés előtt ellenőrizd mindkettőt."
   }
 }

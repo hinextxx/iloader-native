@@ -15,6 +15,19 @@ async function review(platform: "macos" | "windows" = "macos") {
   return app;
 }
 
+test("switching languages refreshes notes from the startup check when opened", async () => {
+  const app = await start("windows");
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350);
+  await app.press("English");
+  await app.press("Français");
+  await app.waitFor("Passer à la version 0.2.0");
+  await app.wait(350);
+  await app.press("Passer à la version 0.2.0");
+  await app.waitFor("Détection des appareils améliorée.");
+  expect(app.shows("Improved device detection and installation progress.")).toBe(false);
+});
+
 test("failed download can retry, stage on quit and still restart explicitly", async () => {
   const app = await review();
   await app.press("Download update");

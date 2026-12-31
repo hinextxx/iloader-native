@@ -1,9 +1,10 @@
 {
-  "subtitle": "Sideloading Companion",
+  "subtitle": "Hjälp för sidoinstallation",
   "version": "Version",
   "common": {
     "confirm": "Bekräfta",
     "cancel": "Avbryt",
+    "retry": "Försök igen",
     "dismiss": "Avvisa",
     "refresh": "Uppdatera",
     "delete": "Radera",
@@ -17,14 +18,15 @@
     "custom": "Egen (custom)",
     "use_custom_value": "Använd egen värde",
     "back_preset_options": "Tillbaka till förbestämda alternativ",
-    "select": "Select"
+    "select": "Välj"
   },
   "app": {
     "language": "Språk",
     "github": "GitHub",
+    "donate": "Donera",
     "open_github_failed": "Kunde inte öppna GitHub länk",
     "section_account": "konto",
-    "section_placeholder": "Placeholder",
+    "section_placeholder": "Platshållare",
     "section_management": "Hantering",
     "manage_pairing_file": "Hantera Pairing fil",
     "refresh_devices": "Uppdatera Enheter",
@@ -44,7 +46,7 @@
     "must_be_logged_in": "Du måste logga in!",
     "must_select_device": "Du måste välja en enhet!",
     "ipa_files": "IPA Filer",
-    "logo_alt": "iloader logo"
+    "logo_alt": "Logotyp för iloader"
   },
   "apple_id": {
     "title": "Apple ID",
@@ -52,6 +54,8 @@
     "sign_out": "Logga ut",
     "signing_out": "Loggar ut...",
     "sign_out_failed": "Logga ut misslyckades",
+    "credentials_not_saved": "Du har loggat in, men inloggningsuppgifterna kunde inte sparas.",
+    "refresh_failed": "Det gick inte att uppdatera kontouppgifterna",
     "signed_out_success": "Logga ut lyckades!",
     "saved_logins": "Sparade inloggningar",
     "sign_in": "Logga in",
@@ -63,7 +67,7 @@
     "deleted_success": "Raderade utan problem!",
     "add_account": "Lägg till konton +",
     "new_login": "Ny Inloggning",
-    "email_placeholder": "Apple ID Email...",
+    "email_placeholder": "E-postadress för Apple-ID…",
     "password_placeholder": "Apple ID Lösenord...",
     "save_credentials": "Spara inloggningsuppgifter",
     "enter_email_password": "Skriv båda email och lösenord.",
@@ -81,22 +85,58 @@
     "continue": "Fortsätt",
     "no_keyring_available": "Kunde inte spara inloggningsuppgifterna på denna enhet."
   },
+  "windows": {
+    "edit": "Redigera",
+    "help": "Hjälp",
+    "connect": "Installera iTunes eller Apple-enheter. Anslut enheten via USB, lås upp den och tryck på ”Lita på” om du uppmanas till det. Klicka på ”Uppdatera” när enheten visas i Apple-appen.",
+    "itunes": "Hämta iTunes",
+    "devices": "Hämta Apple-enheter",
+    "service": "Kontrollera om iTunes eller Apple-enheter hittar din enhet. Om iTunes inte hittar den kontrollerar du att Apple Mobile Device Service körs under Tjänster i Windows.",
+    "service_guide": "Så startar du om Apple Mobile Device Service",
+    "open_failed": "Det gick inte att öppna supportlänken"
+  },
   "device": {
     "title": "iDevice",
-    "failed_select_prefix": "Misslyckades att välja enhet: ",
     "loading_devices": "Laddar enheter...",
     "no_devices_found": "Inga enheter hittades",
     "found_device": "Hittade enhet",
     "found_devices": "Hittade enheter",
     "unable_load_devices_prefix": "Kunde inte ladda enheter: ",
     "no_devices_found_period": "Inga enheter hittades.",
-    "selected": "Vald"
+    "selected": "Vald",
+    "pairing_in_progress_header": "Parkopplar med {{device}}…",
+    "pairing_in_progress_hint": "Lås upp enheten, tryck på ”Lita på” och ange lösenkoden om du uppmanas till det.",
+    "pairing_cancel": "Avbryt",
+    "failed_select": "Det gick inte att välja enhet",
+    "failed_select_prefix": "Misslyckades att välja enhet: "
   },
   "operation": {
     "failed": "Operation misslyckades.",
     "completed": "Operation lyckades",
     "please_wait": "Snälla vänta...",
     "copy_error_clipboard": "Kopiera felet till urklipp"
+  },
+  "progress": {
+    "checking": "Söker efter en cachad kopia",
+    "connecting": "Ansluter",
+    "downloading": "Laddar ner",
+    "retrying": "Försöker ladda ner igen",
+    "cached": "Använder cachad kopia",
+    "verifying": "Verifierar IPA-filen",
+    "preparing": "Förbereder appen",
+    "signing": "Signerar appen",
+    "transferring": "Överför till enheten",
+    "installing": "Installerar på enheten",
+    "remaining": "{{time}} återstår",
+    "waiting": "Väntar",
+    "skipped": "Överhoppat",
+    "cancel": "Avbryt nedladdning",
+    "canceling": "Avbryter…",
+    "canceled": "Nedladdningen avbröts",
+    "cancel_unavailable": "Det går inte längre att avbryta nedladdningen.",
+    "cancel_failed": "Det gick inte att avbryta nedladdningen. Försök igen.",
+    "retry": "Försök ladda ner igen",
+    "target_changed": "Enheten eller ditt Apple-ID har ändrats. Kontrollera båda innan du startar en ny installation."
   },
   "operations": {
     "install_sidestore_title": "Installerar SideStore",
@@ -127,7 +167,7 @@
     "serial_number": "Serial Nummer",
     "machine_name": "Maskin Namn",
     "machine_id": "Maskin ID",
-    "revoke": "Revoke"
+    "revoke": "Återkalla"
   },
   "app_ids": {
     "manage": "Hantera App IDs",
@@ -168,7 +208,21 @@
     "place_all": "Placera i Alla Appar"
   },
   "settings": {
-    "anisette_server": "Anisette Server:",
+    "load_failed": "Det gick inte att läsa in inställningarna",
+    "save_failed": "Det gick inte att spara inställningarna",
+    "restore_failed": "Det gick inte att återställa de tidigare inställningarna",
+    "previous_server": "Senast använda server {{address}}",
+    "download_cache": "Nedladdningscache",
+    "download_cache_hint": "iloader återanvänder verifierade nedladdningar och signerar en ny kopia vid varje installation.",
+    "loading_cache": "Kontrollerar nedladdningar…",
+    "load_cache_failed": "Det gick inte att läsa nedladdningscachen",
+    "cache_empty": "Inga cachade nedladdningar.",
+    "cache_total": "Totalt {{size}}",
+    "clear_cache": "Rensa nedladdningscachen",
+    "clear_cache_message": "Vill du ta bort alla cachade nedladdningar ({{size}})? iloader laddar ner dem igen vid behov. Importerade IPA-filer och installerade appar påverkas inte.",
+    "clearing_cache": "Rensar nedladdningscachen…",
+    "clear_cache_failed": "Det gick inte att rensa nedladdningscachen",
+    "anisette_server": "Anisette-server:",
     "custom_anisette_placeholder": "Egen Anisette Server",
     "custom_anisette": "Egen",
     "use_custom_anisette": "Använd egen Anisette server",
@@ -187,7 +241,14 @@
     "info": "Info",
     "warn": "Warning",
     "error": "Fel",
-    "language_hint": "Du kan hjälpa med översättningar <translation>här</translation>."
+    "language_hint": "Du kan hjälpa med översättningar <translation>här</translation>.",
+    "delete_stored_rppairing": "Ta bort sparad parkoppling",
+    "delete_stored_rppairing_message": "Vill du ta bort den sparade parkopplingsfilen för den här enheten? Då måste du parkoppla enheten igen.",
+    "deleting_stored_rppairing": "Tar bort sparad parkoppling…",
+    "stored_rppairing_deleted_success": "Den sparade parkopplingen har tagits bort.",
+    "failed_delete_stored_rppairing": "Det gick inte att ta bort den sparade parkopplingen",
+    "dont_use_keyring": "Använd inte nyckelringen",
+    "dont_use_keyring_message": "Det här gör iloader mindre säkert eftersom parkopplingsfiler, Anisette-status och certifikat sparas på disken. Aktivera bara alternativet om standardnyckelringen inte fungerar och du förstår riskerna."
   },
   "dialog": {
     "confirm": "Bekräfta",
@@ -196,9 +257,114 @@
   "error": {
     "title": "Ett fel har hänt: {{msg}}",
     "unknown": "Okänd",
+    "suggestions_heading": "Förslag",
+    "suggestions": {
+      "underage": [
+        "Åldern som är kopplad till ditt Apple-ID kan vara lägre än åldersgränsen för utvecklartjänster."
+      ],
+      "account_locked": [
+        "Ingen fara! Det här händer ofta efter flera misslyckade inloggningsförsök och är helt ofarligt.",
+        "Gå till ((link:https://iforgot.apple.com/)) för att låsa upp kontot."
+      ],
+      "auth": [
+        "Kontrollera inloggningsuppgifterna och försök igen, även om de var korrekta.",
+        "Om problemet kvarstår kan du prova ett annat Apple-ID.",
+        "Tvåfaktorsautentisering med säkerhetsnyckel stöds inte. Använd om möjligt ett Apple-ID utan tvåfaktorsautentisering eller med verifiering via en betrodd enhet."
+      ],
+      "download": [
+        "Ladda ner SideStore manuellt från ((link:https://github.com/SideStore/SideStore/releases)) och installera det med knappen ”Importera IPA”."
+      ],
+      "house_arrest": [
+        "[ios::26.3]Kontrollera att enheten inte kör en betaversion av iOS 26.3 för utvecklare. Den har ett fel i tjänsten House Arrest."
+      ],
+      "pairing": [
+        "Anslut enheten på nytt och försök igen.",
+        "Kontrollera att du har ställt in en lösenkod på enheten.",
+        "Kontrollera att enheten är ansluten via USB i stället för trådlöst."
+      ],
+      "canceled": [],
+      "operation_update": [],
+      "usbmuxd": [
+        "[platform::windows]Kontrollera att ((link:https://apple.co/ms:iTunes)) är installerat och kan hitta din enhet.",
+        "[platform::windows]Avinstallera iTunes och Apple Mobile Device Support och installera sedan Apple-enheter från Microsoft Store.",
+        "[platform::linux]Kontrollera att usbmuxd är installerat och körs."
+      ],
+      "trust": [
+        "Lås upp enheten, gå till hemskärmen och godkänn eventuella frågor om att lita på datorn."
+      ],
+      "device_coms": [
+        "Kontrollera att enheten är ordentligt ansluten till datorn.",
+        "Koppla från enheten och anslut den igen. Prova en annan USB-port och kabel om problemet kvarstår."
+      ],
+      "not_logged_in": [
+        "Logga först in med ditt Apple-ID."
+      ],
+      "no_device_selected": [
+        "Välj en enhet innan du fortsätter."
+      ],
+      "anisette": [
+        "Kontrollera att datorn är ansluten till internet.",
+        "Byt Anisette-server. Prova flera olika servrar.",
+        "Kontrollera att du kan öppna ((link:{{anisetteServerUrl}})) i en webbläsare."
+      ],
+      "keyring": [
+        "Prova att aktivera ”Använd inte nyckelringen” i inställningarna. Observera att det försämrar säkerheten."
+      ],
+      "misc": [
+        "Försök igen. Det kan också hjälpa att starta om appen, datorn eller telefonen."
+      ],
+      "admin": [
+        "Prova att köra appen med utökade behörigheter som administratör eller root."
+      ],
+      "filesystem": [
+        "Kontrollera att iloader har behörighet att läsa och skriva filer på datorn."
+      ],
+      "not_enough_app_ids": [
+        "Du har inte tillräckligt många lediga app-ID:n för att installera den här appen.",
+        "Vänta tills dina app-ID:n går ut efter 7 dagar och försök sedan igen. De kan inte tas bort tidigare.",
+        "Ibland går det åt färre app-ID:n om du installerar appar från SideStore. Prova att installera därifrån."
+      ],
+      "max_apps": [
+        "Med ett kostnadsfritt Apple-ID kan du bara ha 3 sidoinstallerade appar åt gången.",
+        "Ta bort andra sidoinstallerade appar för att göra plats för den här.",
+        "Även appar som har gått ut räknas in i gränsen på 3 appar."
+      ]
+    },
     "support_message": "Om problemet fortsätter, tryck på \"Kopiera till urklipp\" och skicka den kopierade felet till <discord>Discord</discord> eller till <github>GitHub issue</github> för hjälp."
   },
   "update": {
+    "title": "Programuppdatering",
+    "installed": "Installerad version {{version}}",
+    "latest": "Senaste version {{version}}",
+    "notes": "Versionsinformation",
+    "available": "Uppdatera till {{version}}",
+    "current": "Du har den senaste versionen.",
+    "unavailable": "Den här versionen har inte stöd för uppdateringar.",
+    "check": "Sök efter uppdateringar",
+    "checking": "Söker efter uppdateringar…",
+    "review": "Visa uppdatering",
+    "browser": "Öppna nedladdningen i webbläsaren",
+    "release_page": "Öppna versionssidan",
+    "manual_dmg": "Ladda ner .dmg-filen för din Mac från versionssidan.",
+    "unsafe_folder": "Den automatiska uppdateringen stoppades. Hela mappen ersätts vid uppdatering. Förvara IPA-filer och andra personliga filer utanför appmappen.",
+    "manual_windows": "Avsluta iloader-native. Om du använde en EXE-fil vid installationen kör du det nya EXE-installationsprogrammet för Windows x64. För den portabla versionen packar du upp hela ZIP-filen för Windows x64 i en ny, tom mapp. Behåll mappen nsh bredvid iloader-native.exe.",
+    "manual_msi": "Windows Installer hanterar den här installationen. Ladda ner MSI-filen för Windows x64 från versionssidan, avsluta iloader-native och kör MSI-filen för att uppdatera.",
+    "unknown_install": "Den automatiska uppdateringen stoppades eftersom installationstypen inte kunde verifieras. Avsluta iloader-native och använd samma pakettyp som tidigare (EXE, MSI eller ZIP). Packa upp portabla versioner i en ny, tom mapp.",
+    "download": "Ladda ner uppdateringen",
+    "downloading": "Laddar ner uppdateringen",
+    "received": "{{amount}} har laddats ner",
+    "ready": "Version {{version}} är klar att installeras.",
+    "restart": "Installera och starta om",
+    "on_quit": "Installera vid avslut",
+    "restarting": "Installerar och startar om…",
+    "scheduling": "Förbereder installation vid avslut…",
+    "scheduled": "Version {{version}} installeras när du avslutar appen.",
+    "busy": "Vänta tills pågående uppgifter är klara innan du installerar.",
+    "error_check": "Det gick inte att söka efter uppdateringar",
+    "error_download": "Det gick inte att ladda ner uppdateringen",
+    "error_open": "Det gick inte att öppna nedladdningslänken",
+    "error_restart": "Det gick inte att installera och starta om",
+    "error_schedule": "Det gick inte att förbereda installation vid avslut",
     "new_version_available": "En ny verision är tillgängligt: {{version}}. Vill du uppdatera?",
     "updating": "Uppdaterar...",
     "downloaded_restarting": "Uppdateringen har laddad ner! Startar om appen...",

@@ -23,10 +23,10 @@ const languages = [
   ["ro", "Română"],
   ["ar", "العربية"],
   ["tr", "Türkçe"],
-  ["zh_tw", "Traditional Chinese （繁體中文)"],
-  ["zh_cn", "Simplified Chinese （简体中文)"],
+  ["zh_tw", "繁體中文"],
+  ["zh_cn", "简体中文"],
   ["ko", "한국어"],
-  ["zh_hk", "Cantonese （粵語)"],
+  ["zh_hk", "粵語（香港）"],
   ["ja", "日本語"],
   ["cs_cz", "Čeština"],
   ["sv", "Svenska"],
@@ -38,8 +38,15 @@ const languages = [
   ["th", "ภาษาไทย"],
 ] as const;
 
+// Mirror the README language switcher, then keep the remaining upstream
+// codes in their existing order. Saved codes never depend on row positions.
+const featured = ["en", "es", "de", "fr", "zh_cn", "ja"];
+const rank = (code: string) => {
+  const index = featured.indexOf(code);
+  return index < 0 ? featured.length : index;
+};
 export const sortedLanguages = [...languages].sort((a, b) =>
-  a[0].localeCompare(b[0]),
+  rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]),
 );
 
 // Keep the English fallback and just the active translation in QuickJS.
@@ -63,7 +70,10 @@ function lookup(language: string, key: string) {
 }
 
 export function translate(key: string, vars: Record<string, unknown> = {}) {
-  const value = lookup(pref("lang", "en"), key) ?? lookup("en", key);
+  const selected = lookup(pref("lang", "en"), key);
+  const translated = typeof selected === "string" ? selected.trim().length > 0
+    : Array.isArray(selected) && selected.length > 0;
+  const value = translated ? selected : lookup("en", key);
   const format = (s: string) => s.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => String(vars[name] ?? match));
   if (Array.isArray(value)) return value.filter(s => typeof s === "string").map(format);
   return typeof value === "string" ? format(value) : key;
