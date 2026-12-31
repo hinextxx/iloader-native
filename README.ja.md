@@ -1,4 +1,4 @@
-<p align="center"><a href="README.md">简体中文</a> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.es.md">Español</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="README.fr.md">Français</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 <p align="center"><a href="https://github.com/nab138/iloader"><img src="docs/images/mark.svg" width="80" alt="iloader"></a></p>
 <h1 align="center">iloader-native</h1>
 <p align="center"><strong>Mac または Windows PC でアプリに署名し、iPhone や iPad にインストール</strong><br>Rust と NSH を使った <a href="https://github.com/nab138/iloader">iloader</a> の非公式ネイティブ移植版です。保存したアカウント、ペアリング情報、従来の操作手順を引き継げます。</p>
@@ -103,6 +103,8 @@ Apple メニューの「この Mac について」でチップまたはプロセ
 `VCRUNTIME140.dll` または `VCRUNTIME140_1.dll` が見つからない場合は [Microsoft Visual C++ v14 x64 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)をインストールまたは修復してください。プレビュー版の実行ファイルとインストーラーには Authenticode 署名がありません。
 
 ## 使い方
+
+初期表示は英語です。**Settings → Language（設定 → 言語）** で変更できます。すでに iloader をお使いの場合は、保存済みの言語を引き継ぎます。
 
 1. iPhone または iPad のロックを解除します。初回は USB で接続し、画面の指示に従ってコンピュータを信頼してから、選択中のデバイスを確認します。
 2. 保存済みの Apple ID を選ぶか、アカウントを追加して認証を完了します。
