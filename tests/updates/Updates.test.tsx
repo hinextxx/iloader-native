@@ -65,7 +65,7 @@ test("manual checks handle network errors, current builds and manual installatio
   await app.waitFor("Browser unavailable");
 });
 
-test("Windows offers a portable x64 ZIP when the runtime cannot self-install", async () => {
+test("Windows describes EXE and portable ZIP updates when the runtime cannot self-install", async () => {
   const app = await review("windows");
   expect(app.shows("Download update")).toBe(true);
   expect(app.texts().some(text => text.includes("Windows x64 ZIP"))).toBe(false);
@@ -73,11 +73,40 @@ test("Windows offers a portable x64 ZIP when the runtime cannot self-install", a
   await app.waitFor("Open release page");
   expect(app.shows("Download update")).toBe(false);
   const instructions = app.texts().find(text => text.includes("Windows x64 ZIP")) ?? "";
+  expect(instructions).toContain("Windows x64 EXE installer");
   expect(instructions).toContain("iloader-native.exe");
   expect(instructions).toContain("nsh folder");
   expect(app.texts().some(text => text.includes(".dmg"))).toBe(false);
   await app.press("Open release page");
   await app.waitFor("Browser unavailable");
+});
+
+test("Windows Installer always points to the matching MSI, even with a writable install", async () => {
+  const app = await open("./Msi.tsx", { platform: "windows", width: 900, height: 1250, clock: {} });
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350);
+  await app.press("Update to 0.2.0");
+  for (const canInstall of [true, false]) {
+    if (!canInstall) await app.press("Check for updates");
+    await app.waitFor("Open release page");
+    expect(app.shows("Download update")).toBe(false);
+    const instructions = app.texts().find(text => text.includes("Windows Installer")) ?? "";
+    expect(instructions).toContain("Windows x64 MSI");
+    expect(app.texts().some(text => text.includes("Windows x64 ZIP") || text.includes("EXE installer"))).toBe(false);
+    await app.press("Open release page");
+    await app.waitFor("Browser unavailable");
+  }
+});
+
+test("Windows fails closed when the installation cannot be inspected", async () => {
+  const app = await open("./Unverified.tsx", { platform: "windows", width: 900, height: 1250, clock: {} });
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350);
+  await app.press("Update to 0.2.0");
+  await app.waitFor("Open release page");
+  expect(app.texts().some(t => t.includes("could not be verified"))).toBe(true);
+  expect(app.shows("Download update")).toBe(false);
+  expect(app.shows("Install and restart")).toBe(false);
 });
 
 test("Windows checks for personal files before downloading and opens the manual release", async () => {
@@ -88,11 +117,15 @@ test("Windows checks for personal files before downloading and opens the manual 
   await app.press("Download update");
   await app.waitFor("Open release page");
   expect(app.texts().some(t => t.includes("Automatic update stopped"))).toBe(true);
+  expect(app.texts().some(t => t.includes("personal files"))).toBe(true);
   expect(app.texts().some(t => t.includes("new, empty folder"))).toBe(true);
   expect(app.shows("Download update")).toBe(false);
   expect(app.shows("Install and restart")).toBe(false);
   await app.press("Open release page");
   await app.waitFor("Browser unavailable");
+  expect(app.texts().some(t => t.includes("Automatic update stopped"))).toBe(true);
+  await app.press("Check for updates");
+  await app.waitFor("Open release page");
   expect(app.texts().some(t => t.includes("Automatic update stopped"))).toBe(true);
 });
 

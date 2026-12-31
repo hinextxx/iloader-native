@@ -4,7 +4,7 @@
 
 ## 运行
 
-下文用 `$work` 表示独立的工作目录。macOS 应用位于 `$work/build/iloader-native.app`，Windows ZIP 位于 `$work/artifacts`。先退出原版，再打开此应用。按原版流程连接设备、登录 Apple ID，选择设备后安装 SideStore、LiveContainer + SideStore 或导入 IPA。管理区提供配对文件、开发证书及 App ID 操作，设置区提供语言、Anisette、钥匙串和日志选项。
+下文用 `$work` 表示独立的工作目录。macOS 应用位于 `$work/build/iloader-native.app`，Windows 的 EXE、MSI 和 ZIP 位于 `$work/artifacts`。先退出原版，再打开此应用。按原版流程连接设备、登录 Apple ID，选择设备后安装 SideStore、LiveContainer + SideStore 或导入 IPA。管理区提供配对文件、开发证书及 App ID 操作，设置区提供语言、Anisette、钥匙串和日志选项。
 
 | 操作 | macOS | Windows |
 | --- | --- | --- |
@@ -13,6 +13,8 @@
 | 证书 | ⇧⌘C | Ctrl+Shift+C |
 | App ID | ⇧⌘A | Ctrl+Shift+A |
 | 查看日志 | ⌘L | Ctrl+L |
+
+Windows 的实现对照[原版 2.4.8 的 Windows 安装包](https://github.com/nab138/iloader/releases/tag/v2.4.8)和 [Rust 后端](https://github.com/nab138/iloader/tree/78dc66b5fdc5dcc18b67712b0802e718c61c610f/src-tauri/src)。沿用 `idevice` 的 USB 和网络设备发现、`isideload` 签名及配对存储，默认连接本机 27015 端口。配置 `USBMUXD_SOCKET_ADDRESS` 后，枚举、配对与设备通信共用该地址。保持 `me.nabdev.iloader` 下的 `data.json`、`preferences.json` 和 `logs`，凭据服务名为 `iloader`。
 
 Windows 下按 Alt 或 F10 可打开菜单。设备连接依赖 Apple 移动设备服务，建议先在 Apple 设备或 iTunes 中确认 USB 连接和信任状态。
 
@@ -64,7 +66,9 @@ python -B scripts/windows.py ci
 
 可单独运行 `check`、`test` 或 `package`。缓存齐全后可加 `--offline`。使用源码树外的专用目录，脚本会同步覆盖其中的 `build/app`。同一台电脑上的本地构建复用 `build/target` 下的 Debug 产物。Windows 宿主启用 js、svg、updater 和 net，网络后端为更新器提供下载能力。
 
-启动测试从 ZIP 解压到含中文和空格的临时目录，使用虚构的原版账户与偏好，验证主窗口响应、正常退出和文件校验和。真机验收需检查已保存账户、USB 信任和配对、本地只读 IPA、下载缓存复用及签名安装。测试用 IPA 请放在应用目录外。
+运行 `./scripts/windows/package.ps1` 可从生成的 ZIP 再制作两种安装包。需要 Inno Setup 6.7.4 和 WiX Toolset 3.14.1，非默认路径可用 `ISCC` 指定 ISCC.exe、`WIX` 指定 WiX 安装目录。
+
+启动测试解压到含中文和空格的临时目录，在临时 `APPDATA` 中写入虚构的原版账户与偏好，验证原版日志路径、主窗口响应、正常退出和文件校验和。Windows CI 在一次性虚拟机中安装两种安装包，核对安装内容并在卸载后检查用户文件。真机验收需检查已保存账户、USB 信任和配对、本地只读 IPA、下载缓存复用及签名安装。测试用 IPA 请放在应用目录外。
 
 ### macOS
 

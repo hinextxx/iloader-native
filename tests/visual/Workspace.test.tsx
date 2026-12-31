@@ -114,6 +114,9 @@ test("Windows uses Ctrl shortcuts, protects dialogs and offers Apple setup links
   await app.waitFor("open https://apps.microsoft.com/detail/9np83lwlpz9k");
   await app.keyboard.press("ctrl+r");
   await app.waitFor("Failed to connect to usbmuxd");
+  expect(app.shows("Ensure your device is properly connected to your computer.")).toBe(true);
+  expect(app.shows("Unplug and reconnect the device. If the issue persists, try a different USB port and cable.")).toBe(true);
+  expect(app.shows("Unlock your device, go to the home screen, and accept any trust prompts that appear.")).toBe(true);
   expect(app.texts().some(text => text.includes("Uninstall iTunes"))).toBe(false);
   await app.press("How to restart Apple Mobile Device Service");
   await app.press("Dismiss");

@@ -81,6 +81,26 @@ jobs:
         if: "!cancelled() && steps.package.outcome == 'success'"
         shell: pwsh
         run: ./scripts/test-windows.ps1
+      - name: Install the pinned Inno Setup compiler and locate WiX 3
+        if: "!cancelled() && steps.package.outcome == 'success'"
+        id: installers
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $inno = Join-Path $env:RUNNER_TEMP 'inno'
+          $setup = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
+          curl.exe --proto '=https' -fsSL --retry 3 --max-time 240 https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe -o $setup
+          if ((Get-FileHash $setup).Hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') { throw 'Inno Setup digest mismatch' }
+          $proc = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=`"$inno`"" -Wait -PassThru
+          if ($proc.ExitCode -ne 0 -or !(Test-Path "$inno/ISCC.exe")) { throw 'Failed to install ISCC' }
+          "ISCC=$inno\ISCC.exe" >> $env:GITHUB_ENV
+          $wix = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset v3.14*\bin\candle.exe" | Select-Object -First 1
+          if (!$wix -or $wix.VersionInfo.FileVersionRaw -lt [version]'3.14.1') { throw 'Missing WiX 3.14.1' }
+          "WIX=$($wix.Directory.Parent.FullName)" >> $env:GITHUB_ENV
+      - name: Build EXE and MSI and verify installation, launch, repair and removal
+        if: "!cancelled() && steps.installers.outcome == 'success'"
+        shell: pwsh
+        run: ./scripts/windows/package.ps1 -TestInstall
       - name: Keep preview builds incremental across test runs
         if: "!cancelled() && github.ref == 'refs/heads/windows-preview' && steps.dependencies.outputs.cache-hit != 'true' && steps.check.outcome == 'success'"
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -88,15 +108,21 @@ jobs:
         with:
           path: *build-cache
           key: ${{ steps.dependencies.outputs.cache-primary-key }}
-      - name: Record the portable ZIP checksum
+      - name: Record Windows checksums
         shell: pwsh
         run: |
-          $file = Get-Item "$env:ILOADER_WORK_DIR/artifacts/iloader-native-*-windows-x86_64.zip"
-          "$($file.Name) SHA-256 $((Get-FileHash $file.FullName).Hash.ToLowerInvariant())" >> $env:GITHUB_STEP_SUMMARY
+          $files = @(Get-Item "$env:ILOADER_WORK_DIR/artifacts/iloader-native-*-windows-*")
+          if ($files.Count -ne 3) { throw 'Expected the EXE, MSI and NSH ZIP.' }
+          foreach ($file in $files) {
+            "- $($file.Name) SHA-256 $((Get-FileHash $file.FullName).Hash.ToLowerInvariant())" >> $env:GITHUB_STEP_SUMMARY
+          }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: windows-x86_64
-          path: ${{ runner.temp }}/il/artifacts/iloader-native-*-windows-x86_64.zip
+          path: |
+            ${{ runner.temp }}/il/artifacts/iloader-native-*-windows-x86_64.zip
+            ${{ runner.temp }}/il/artifacts/iloader-native-*-windows-x64.exe
+            ${{ runner.temp }}/il/artifacts/iloader-native-*-windows-x64.msi
           if-no-files-found: error
           compression-level: 0
           retention-days: 7

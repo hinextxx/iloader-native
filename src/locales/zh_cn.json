@@ -91,7 +91,7 @@
     "connect": "请安装 iTunes 或“Apple 设备”。用 USB 连接并解锁设备，按提示轻点“信任”。在 Apple 应用中看到设备后，点击“刷新”。",
     "itunes": "获取 iTunes",
     "devices": "获取“Apple 设备”",
-    "service": "如果 iTunes 仍无法识别设备，请在 Windows 的“服务”中检查 Apple Mobile Device Service 是否正在运行。",
+    "service": "请确认 iTunes 或“Apple 设备”能否识别设备。如果 iTunes 无法识别，请在 Windows 的“服务”中检查 Apple Mobile Device Service 是否正在运行。",
     "service_guide": "如何重新启动 Apple Mobile Device Service",
     "open_failed": "无法打开支持链接"
   },
@@ -257,6 +257,16 @@
   "error": {
     "title": "发生错误：{{msg}}",
     "unknown": "未知",
+    "suggestions_heading": "排查建议",
+    "suggestions": {
+      "device_coms": [
+        "请确认设备已正确连接到电脑。",
+        "拔下数据线并重新连接设备。如果仍有问题，请尝试更换 USB 接口或数据线。"
+      ],
+      "trust": [
+        "请解锁设备并返回主屏幕，出现信任提示时轻点“信任”。"
+      ]
+    },
     "support_message": "如果问题仍然存在，请按“复制到剪贴板”，并将复制的错误信息发送到<discord>Discord</discord>或提交<github>GitHub issue</github>以获取支持。"
   },
   "update": {
@@ -273,8 +283,10 @@
     "browser": "在浏览器中打开下载链接",
     "release_page": "打开发布页面",
     "manual_dmg": "请在发布页面下载适用于这台 Mac 的 .dmg 安装包。",
-    "unsafe_folder": "已停止自动更新。安装目录中可能有其他文件或链接，更新时可能会将它们删除。",
-    "manual_zip": "下载 Windows x64 便携版 ZIP。退出 iloader-native，将整个压缩包解压到新的空文件夹，再运行 iloader-native.exe。请保留同目录下的 nsh 文件夹。",
+    "unsafe_folder": "已停止自动更新。更新时会替换整个安装目录，请将 IPA 等个人文件保存在应用目录之外。",
+    "manual_windows": "请先退出 iloader-native。若使用 EXE 安装版，请运行新版 Windows x64 EXE 安装程序。若使用便携版，请将 Windows x64 ZIP 完整解压到单独的新空文件夹，保留 iloader-native.exe 旁的 nsh 文件夹。",
+    "manual_msi": "此版本由 Windows Installer 管理。请从发布页面下载 Windows x64 MSI 安装包，退出 iloader-native 后运行该 MSI 完成更新。",
+    "unknown_install": "无法确认安装方式，已停止自动更新。请退出 iloader-native，选择与原版本相同的安装包（EXE、MSI 或 ZIP）。便携版请解压到单独的新空文件夹。",
     "download": "下载更新",
     "downloading": "正在下载更新",
     "received": "已下载 {{amount}}",

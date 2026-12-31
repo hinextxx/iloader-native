@@ -102,10 +102,11 @@ export function UpdateSettings() {
             <Hint text={t("update.manual_dmg")} />
           </If>
           <If when={platform.os === "windows" && !release()?.canInstall}>
-            <If when={update().unsafeFolder}>
+            <If when={update().windowsManual === "unsafe"}>
               <Text class="text-sm font-medium text-destructive">{t("update.unsafe_folder")}</Text>
             </If>
-            <Hint text={t("update.manual_zip")} />
+            <Hint text={t(update().windowsManual === "msi" ? "update.manual_msi"
+              : update().windowsManual === "unknown" ? "update.unknown_install" : "update.manual_windows")} />
           </If>
           <If when={!update().failure}>
             <Action label={t(release()?.canInstall ? "update.download" : manualRelease() ? "update.release_page" : "update.browser")}

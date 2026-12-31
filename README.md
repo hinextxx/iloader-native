@@ -86,16 +86,21 @@
 
 ### Windows x64 预览版
 
-**Windows 尚无正式版。** 测试分支 [`windows-preview`](https://github.com/hinextxx/iloader-native/tree/windows-preview) 提供便携版，每次成功构建的产物保留 **7 天**。
+**Windows x64 正在预览。** 登录 GitHub，打开 [Windows 测试分支的构建记录](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)，选择最近一次成功运行，下载并解压 **Artifacts** 下的 `windows-x86_64`。构建产物保留 7 天。
 
-> **请为应用单独建一个空文件夹。** NSH 更新时可能替换安装目录中的全部内容。请把 IPA、配对文件及其他资料放在目录之外。
+参照[原版 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8)，提供 EXE 和 MSI 两种安装包。以下三种方式**任选一种**，升级时沿用同一种方式。
 
-1. 登录 GitHub，打开 [Windows x64 预览构建](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)，选择最近一次成功运行，在 **Artifacts** 下下载 `windows-x86_64`。
-2. 先解压 GitHub 的外层 ZIP，再将其中的 `iloader-native-版本号-windows-x86_64.zip` **完整解压**到一个新的可写目录。保留 `iloader-native.exe` 旁边的 `nsh/` 子目录。
-3. 安装 [iTunes](https://apple.co/ms) 或 [Apple 设备](https://apps.microsoft.com/detail/9np83lwlpz9k)。用 USB 数据线连接并解锁设备，按提示轻点“信任”。如果 iTunes 无法识别设备，请检查 Windows 的 Apple Mobile Device Service 是否正在运行，参阅 [Apple 的重启指南](https://support.apple.com/zh-cn/102347)。
-4. 退出原版 iloader，在解压后的 `iloader-native` 文件夹中运行 `iloader-native.exe`。确认设备已在 iTunes 或“Apple 设备”中显示后，按 `Ctrl+R` 刷新。
+| 文件名结尾 | 适用场景 | 安装方法 |
+| --- | --- | --- |
+| `-windows-x64.exe` | **推荐，个人使用** | 安装到当前用户的应用目录，从开始菜单启动。 |
+| `-windows-x64.msi` | 多用户、集中部署 | 由管理员通过 Windows Installer 安装到 Program Files。 |
+| `-windows-x86_64.zip` | 便携版、NSH 更新 | 将内层 ZIP 完整解压到可写位置，保留独立的 `iloader-native` 文件夹及其 `nsh/` 子目录，运行 `iloader-native.exe`。 |
 
-如果启动时提示缺少 `VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请安装或修复微软官方的 [Visual C++ v14 x64 运行库](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)，然后重新打开应用。预览版 EXE 未使用 Authenticode 签名。
+> 更新会替换应用目录内的文件。请把 IPA、配对文件及其他个人资料放在目录之外。
+
+退出原版 iloader。按[原版说明](https://github.com/nab138/iloader#how-to-use)先用 [iTunes](https://apple.co/ms) 确认 USB 连接。已使用 [Apple 设备](https://apps.microsoft.com/detail/9np83lwlpz9k) 的用户可在其中确认。解锁 iPhone 或 iPad，按提示信任电脑，再按 `Ctrl+R` 刷新。若设备仍未出现，检查线缆、接口和 [Apple 移动设备服务](https://support.apple.com/zh-cn/102347)。
+
+如果启动时提示缺少 `VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请安装或修复 [Microsoft Visual C++ v14 x64 运行库](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)。预览程序和安装包均未使用 Authenticode 签名。
 
 ## 快速上手
 
@@ -115,9 +120,9 @@
 
 ### 自动更新
 
-启动时应用在后台检查 iloader-native 正式版更新，也可打开“设置 → 软件更新 → 检查更新”。若有匹配的更新且安装目录可写，可查看说明、下载并选择立即重启安装或退出时安装。若没有匹配的补丁，NSH 会使用完整归档。无法自动安装时，应用会提供手动下载入口。
+应用在启动时检查正式版，也可从“设置 → 软件更新”手动检查。macOS、Windows EXE 安装版和便携版优先使用 NSH 签名增量更新，无匹配补丁时下载完整包。Windows 会在下载前和重启安装前检查目录，遇到混放文件时提示手动更新。仅 macOS 可选择退出时安装。MSI 版请使用新版 MSI 升级。
 
-应用内更新不会拉取 Actions 构建。要更新 [Windows 预览版](#windows-preview)，请退出应用，重新下载并解压到新的可写目录。
+应用内更新不拉取 Actions 构建。更新[预览版](#windows-preview)时，先退出应用，再按原方式安装，便携版请解压到新目录。
 
 ## 常见问题
 

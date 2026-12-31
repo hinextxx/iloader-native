@@ -16,6 +16,7 @@ EMAIL = "208592861+hinextxx@users.noreply.github.com"
 LOCAL = ".iloader-work-dir"
 SKIP = {".git", ".nsh", "node_modules", "target", "__pycache__"}
 ARCHIVES = (".zip", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tar.xz", ".txz")
+INSTALLER = re.compile(r"iloader-native-\d+\.\d+\.\d+-windows-x64\.(exe|msi)")
 LIMIT = 512 * 1024 * 1024
 CHUNK = 1024 * 1024
 OVERLAP = 2048
@@ -230,12 +231,17 @@ class Audit:
         inside = resolved == root or root in resolved.parents
         bundle = path.suffix == ".app" and path.is_dir()
         archive = path.name.lower().endswith(ARCHIVES) and path.is_file()
-        if not inside and not (archive or bundle):
+        # Only scan our specifically named installer wrappers outside the tree.
+        # The embedded payload is verified separately before and after installation.
+        installer = INSTALLER.fullmatch(path.name) and path.is_file()
+        if not inside and not (archive or bundle or installer):
             self.issue("<input>", 1, "outside repository", True)
         elif path.is_symlink() or path.name.lower().endswith((".dmg", ".pkg", ".7z", ".rar")):
             self.issue("<input>", 1, "unsupported input", True)
         else:
             label = str(resolved.relative_to(root)) if inside else ("<app>" if bundle else "<archive>")
+            if installer:
+                label = path.name
             self.path(resolved, label, not bundle and resolved.is_dir())
 
     def metadata(self, data, where, kind):

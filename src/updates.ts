@@ -7,11 +7,12 @@ import { hasOpenModal, normalizeError } from "./ui";
 type Phase = "idle" | "unavailable" | "checking" | "current" | "available" | "downloading"
   | "ready" | "scheduling" | "scheduled" | "restarting";
 type Task = "check" | "download" | "restart" | "schedule" | "open";
+type WindowsStatus = "ready" | "msi" | "unsafe";
 type State = {
   phase: Phase;
   release?: AppUpdate;
   progress?: UpdateProgress;
-  unsafeFolder?: boolean;
+  windowsManual?: "msi" | "unsafe" | "unknown";
   failure?: { task: Task; message: string };
 };
 
@@ -41,6 +42,8 @@ export async function checkUpdates() {
       return;
     }
     const release = await api.checkForUpdate({ locale: locale() });
+    // Even a read-only installation needs the right manual installer.
+    if (release && platform.os === "windows" && !await checkWindowsInstall(release)) return;
     update.set(release ? { phase: "available", release } : { phase: "current" });
   } catch (error) {
     fail({ phase: "idle" }, "check", error);
@@ -65,12 +68,13 @@ export function releasePage(url: string) {
   return /^(https:\/\/github\.com\/[^/?#]+\/[^/?#]+\/releases\/latest)\/download\//i.exec(url)?.[1];
 }
 
-// Windows replaces the whole portable folder. A failed inspection must
-// leave only the manual release action, including after a download.
-async function checkFolder(release: AppUpdate) {
-  const safe = await invoke<boolean>("windows_update_safe").catch(() => false);
-  if (safe === true) return true;
-  update.set({ phase: "available", release: { ...release, canInstall: false }, unsafeFolder: true });
+// NSH replaces the installation directory, so defer to Windows Installer
+// for MSI builds and recheck the directory before both transfer and restart.
+async function checkWindowsInstall(release: AppUpdate) {
+  const status = await invoke<WindowsStatus>("windows_update_status").catch(() => null);
+  if (status === "ready") return true;
+  const windowsManual = status === "msi" || status === "unsafe" ? status : "unknown";
+  update.set({ phase: "available", release: { ...release, canInstall: false }, windowsManual });
   return false;
 }
 
@@ -89,7 +93,7 @@ export async function download() {
   transfer = controller;
   update.set({ phase: "downloading", release });
   try {
-    if (platform.os === "windows" && !await checkFolder(release)) return;
+    if (platform.os === "windows" && !await checkWindowsInstall(release)) return;
     if (controller.signal.aborted) {
       update.set({ phase, release });
       return;
@@ -119,7 +123,7 @@ export async function install(task: "restart" | "schedule") {
       !(state.phase === "ready" || (state.phase === "scheduled" && task === "restart"))) return;
   update.set({ ...state, failure: undefined, phase: task === "restart" ? "restarting" : "scheduling" });
   try {
-    if (platform.os === "windows" && !await checkFolder(state.release)) return;
+    if (platform.os === "windows" && !await checkWindowsInstall(state.release)) return;
     if (task === "restart") {
       // Successful desktop restarts end this process without resolving.
       await api.installAndRestart();

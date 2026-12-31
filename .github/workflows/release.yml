@@ -223,7 +223,7 @@ jobs:
             --app "$prefix-aarch64.tar.gz" --app "$prefix-x86_64.tar.gz" \
             --app "$RUNNER_TEMP/app/iloader-native-${GITHUB_REF_NAME#v}-windows-x86_64.zip" \
             --out "$RUNNER_TEMP/verified" "$@"
-      - name: Include both Finder installers with the NSH assets
+      - name: Include macOS and Windows installers with the NSH assets
         shell: bash
         run: |
           set -euo pipefail
@@ -232,6 +232,12 @@ jobs:
             [[ -s "$dmg" && -f "$dmg" && ! -L "$dmg" ]]
             hdiutil verify "$dmg" -quiet
             cp "$dmg" "$RUNNER_TEMP/verified/"
+          done
+          for format in exe msi; do
+            setup="$RUNNER_TEMP/app/iloader-native-${GITHUB_REF_NAME#v}-windows-x64.$format"
+            [[ -s "$setup" && -f "$setup" && ! -L "$setup" ]]
+            python3 -I -B scripts/check-privacy.py "$setup"
+            cp "$setup" "$RUNNER_TEMP/verified/"
           done
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:

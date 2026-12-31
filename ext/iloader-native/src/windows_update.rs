@@ -1,6 +1,6 @@
 //! NSH 0.12 replaces the contents of the executable's directory on Windows.
-//! Only allow the portable layout from scripts/windows.py. No file contents
-//! or names from the user's installation are sent to the UI.
+//! Only update the portable and per-user layouts in place. Windows Installer
+//! owns MSI installations. Never expose local paths or filenames to the UI.
 use std::{collections::HashSet, fs, path::Path};
 
 const REQUIRED: &[&str] = &[
@@ -17,7 +17,17 @@ const OPTIONAL: &[&str] = &[
     "nsh/assets/src/iloader.svg",
 ];
 
-pub(super) fn safe(exe: &Path) -> bool {
+pub(super) fn status(exe: &Path) -> &'static str {
+    if exe
+        .parent()
+        .is_some_and(|dir| dir.join(".msi-owner").symlink_metadata().is_ok())
+    {
+        return "msi";
+    }
+    if safe(exe) { "ready" } else { "unsafe" }
+}
+
+fn safe(exe: &Path) -> bool {
     let Some(root) = exe.parent() else {
         return false;
     };
@@ -107,6 +117,21 @@ mod tests {
             fs::write(path, b"placeholder").unwrap();
         }
         root.join("iloader-native.exe")
+    }
+
+    #[test]
+    fn windows_installer_keeps_ownership_of_its_installation() {
+        let temp = tempfile::tempdir().unwrap();
+        let exe = package(temp.path());
+        let root = exe.parent().unwrap();
+        fs::write(root.join("unins000.exe"), b"").unwrap();
+        assert_eq!(status(&exe), "ready");
+        fs::write(root.join("notes.txt"), b"personal").unwrap();
+        assert_eq!(status(&exe), "unsafe");
+        fs::write(root.join(".msi-owner"), b"app.iloader.native.community").unwrap();
+        assert_eq!(status(&exe), "msi");
+        fs::remove_file(root.join("notes.txt")).unwrap();
+        assert_eq!(status(&exe), "msi");
     }
 
     #[test]

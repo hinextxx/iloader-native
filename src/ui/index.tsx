@@ -160,7 +160,10 @@ export function report(message: string, error: unknown) {
 
 function suggestions(error: AppError) {
   const os = platform.os === "macos" ? "mac" : platform.os === "windows" ? "windows" : "linux";
-  return getErrorSuggestions(translate, isErrorVariant(error.type) ? error.type : "misc", os,
+  // The dedicated Apple links replace only the Windows driver advice.
+  // Keep the translated connection and trust steps without the old uninstall instruction.
+  const type = os === "windows" && error.type === "usbmuxd" ? "device_coms" : error.type;
+  return getErrorSuggestions(translate, isErrorVariant(type) ? type : "misc", os,
     pref("anisetteServer3-1", "mac-ani.jkcoxson.com"));
 }
 
@@ -185,8 +188,7 @@ export function windowsHelpLinks(troubleshoot = false) {
 export function WindowsDeviceHelp(props: { troubleshoot?: boolean }) {
   return (
     <View class="gap-1">
-      <Hint text={t("windows.connect")} />
-      <If when={props.troubleshoot}><Hint text={t("windows.service")} /></If>
+      <Hint text={t(props.troubleshoot ? "windows.service" : "windows.connect")} />
       <View class="flex-row flex-wrap gap-x-3 gap-y-1">
         <Each of={windowsHelpLinks(props.troubleshoot)} key={item => item.url}>
           {link => <ExternalLink label={link().label} onPress={() => visit(link().url, "windows.open_failed")} />}
@@ -215,10 +217,8 @@ export function ErrorDetails(props: {error: AppError; operation?: boolean}) {
   const expanded = signal(false);
   const full = () => props.error.message.trim();
   const short = () => full().split("\n").filter(line => line.includes("●")).pop()?.replace(/●\s*/, "").trim();
-  // Some older translation packs recommend uninstalling Apple software.
-  // Offer the service and driver checks first, in every Windows locale.
   const windowsUsb = () => platform.os === "windows" && props.error.type === "usbmuxd";
-  const tips = () => windowsUsb() ? [] : suggestions(props.error);
+  const tips = () => suggestions(props.error);
   const support = () => t("error.support_message")
     .replace(/<discord>(.*?)<\/discord>/g, "((link:https://discord.gg/EA6yVgydBz:$1))")
     .replace(/<github>(.*?)<\/github>/g, "((link:https://github.com/nab138/iloader/issues:$1))");

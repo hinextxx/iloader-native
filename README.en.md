@@ -86,16 +86,21 @@ The updater uses the `.tar.gz` archives, manifest, signature and `.patch` files.
 
 ### Windows x64 preview
 
-**There is no stable Windows release yet.** Portable builds from the [`windows-preview` test branch](https://github.com/hinextxx/iloader-native/tree/windows-preview) are available for **7 days** after each successful run.
+**Windows x64 is in preview.** Sign in to GitHub, open the [Windows preview workflow](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview) and choose the latest successful run. Download and extract `windows-x86_64` under **Artifacts**. Each build is available for 7 days.
 
-> **Use a dedicated, empty folder for the app.** NSH may replace the entire installation directory during an update. Keep IPAs, pairing files and other personal files outside that folder.
+As in [upstream 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8), both EXE and MSI installers are available. **Choose one** of the following options and use the same format for upgrades.
 
-1. Sign in to GitHub and open the [Windows x64 preview workflow](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview). Choose the latest successful run and download `windows-x86_64` under **Artifacts**.
-2. Extract the outer ZIP from GitHub. Inside it, extract **all** of `iloader-native-<version>-windows-x86_64.zip` to a new folder you can write to. Keep the `nsh/` subfolder beside `iloader-native.exe`.
-3. Install [iTunes](https://apple.co/ms) or [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k). Connect with a USB data cable, unlock the device and tap **Trust** if prompted. If iTunes cannot detect it, check that Apple Mobile Device Service is running in Windows Services. See [Apple’s restart guide](https://support.apple.com/en-us/102347).
-4. Quit the original iloader and run `iloader-native.exe` from the extracted `iloader-native` folder. Once your device appears in iTunes or Apple Devices, press `Ctrl+R` to refresh.
+| File suffix | Intended use | Installation |
+| --- | --- | --- |
+| `-windows-x64.exe` | **Recommended for personal use** | Install for your user account and launch from the Start menu. |
+| `-windows-x64.msi` | Shared computers or managed deployment | An administrator installs the app in Program Files using Windows Installer. |
+| `-windows-x86_64.zip` | Portable use and NSH updates | Extract the entire inner ZIP to a writable location. Keep the dedicated `iloader-native` folder and the `nsh/` folder inside it. Run `iloader-native.exe`. |
 
-If Windows reports that `VCRUNTIME140.dll` or `VCRUNTIME140_1.dll` is missing, install or repair the [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) and reopen the app. The preview executable has no Authenticode signature.
+> Updates can replace the contents of the installation folder. Store IPAs, pairing files and personal data elsewhere.
+
+Quit the original iloader. Following the [upstream instructions](https://github.com/nab138/iloader#how-to-use), verify that [iTunes](https://apple.co/ms) detects your device over USB. If you already use [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k), check there. Unlock your device, tap **Trust** when prompted and press `Ctrl+R` to refresh. If needed, check the cable, USB port and [Apple Mobile Device Service](https://support.apple.com/en-us/102347).
+
+If Windows reports a missing `VCRUNTIME140.dll` or `VCRUNTIME140_1.dll`, install or repair the [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170). The preview executable and installers have no Authenticode signature.
 
 ## Quick start
 
@@ -115,9 +120,9 @@ On Windows, press `Alt` or `F10` to open the menu bar. The **Help** menu has dev
 
 ### Automatic updates
 
-The app checks for new iloader-native releases at startup. You can also use **Settings → Software update → Check for updates**. If a compatible release is available and the installation directory is writable, review the notes, download the update and choose whether to restart now or install on quit. NSH downloads the complete archive when a matching patch is unavailable. If the app cannot install the update itself, it offers a manual download link.
+The app checks for stable releases at startup and in **Settings → Software update**. macOS, per-user Windows installations and portable builds use signed NSH updates, with full downloads when no matching patch is available. Windows checks the folder before downloading and before restarting. Unexpected files trigger a manual update prompt. Only macOS offers installation on quit. Upgrade MSI installations with a newer MSI.
 
-The updater does not fetch builds from Actions. To update a [Windows preview](#windows-preview), quit the app and extract the latest preview into a new writable folder.
+The app does not fetch Actions builds. To update a [Windows preview](#windows-preview), quit the app and use the same installer format or extract a new portable copy into a fresh directory.
 
 ## FAQ
 

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <!-- Build with WiX 3 candle -arch x64. Keep the UpgradeCode across releases. -->
+  <Product Id="*" UpgradeCode="B78D47B2-6442-4966-9FE1-01CEEEB883F9"
+           Name="iloader-native (x64 MSI)" Manufacturer="iloader-native"
+           Version="$(var.AppVersion)" Language="1033">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" />
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="LauncherIcon.exe" SourceFile="$(var.SourceDir)\nsh\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="LauncherIcon.exe" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[AppFolder]" After="CostFinalize" Sequence="execute" />
+    <Property Id="EXISTINGAPPFOLDER">
+      <DirectorySearch Id="CheckAppFolder" Path="[ProgramFiles64Folder]iloader-native" Depth="0" />
+    </Property>
+    <Condition Message="The iloader-native folder in Program Files already exists. Move the existing folder before installing this MSI.">
+      Installed OR WIX_UPGRADE_DETECTED OR NOT EXISTINGAPPFOLDER
+    </Condition>
+
+    <!-- Each component owns exactly one file. MSI removes only these paths
+         and its advertised shortcut, leaving unrelated files in place. -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="AppFolder" Name="iloader-native">
+          <Component Id="Launcher" Guid="*" Win64="yes">
+            <File Id="LauncherExe" Source="$(var.SourceDir)\iloader-native.exe" KeyPath="yes">
+              <Shortcut Id="StartShortcut" Directory="ProgramMenuFolder"
+                        Name="iloader-native (x64 MSI)" WorkingDirectory="AppFolder"
+                        Advertise="yes" Icon="LauncherIcon.exe" IconIndex="0" />
+            </File>
+          </Component>
+          <Component Id="MsiOwner" Guid="*" Win64="yes">
+            <File Id="OwnerMarker" Name=".msi-owner" ShortName="MSIOWNER.DAT"
+                  Source="$(var.SourceDir)\.msi-owner" KeyPath="yes" />
+          </Component>
+          <Component Id="License" Guid="*" Win64="yes">
+            <File Id="LicenseFile" Source="$(var.SourceDir)\LICENSE" KeyPath="yes" />
+          </Component>
+          <Component Id="BrandLicense" Guid="*" Win64="yes">
+            <File Id="BrandLicenseFile" Source="$(var.SourceDir)\LICENSE-BRANDING" KeyPath="yes" />
+          </Component>
+          <Component Id="UiLicense" Guid="*" Win64="yes">
+            <File Id="UiLicenseFile" Source="$(var.SourceDir)\LICENSE-SHADCN" KeyPath="yes" />
+          </Component>
+          <Directory Id="NshFolder" Name="nsh">
+            <Component Id="AppConfig" Guid="*" Win64="yes">
+              <File Id="AppJson" Source="$(var.SourceDir)\nsh\app.json" KeyPath="yes" />
+            </Component>
+            <Component Id="Bundle" Guid="*" Win64="yes">
+              <File Id="Bytecode" Source="$(var.SourceDir)\nsh\bundle.nshc" KeyPath="yes" />
+            </Component>
+            <Component Id="AppIcon" Guid="*" Win64="yes">
+              <File Id="IconFile" Source="$(var.SourceDir)\nsh\icon.ico" KeyPath="yes" />
+            </Component>
+            <Directory Id="AssetFolder" Name="assets">
+              <Component Id="UpdaterConfig" Guid="*" Win64="yes">
+                <File Id="UpdaterJson" Source="$(var.SourceDir)\nsh\assets\nsh-updater.json" KeyPath="yes" />
+              </Component>
+              <Directory Id="SrcFolder" Name="src">
+                <Component Id="Logo" Guid="*" Win64="yes">
+                  <File Id="LogoSvg" Source="$(var.SourceDir)\nsh\assets\src\iloader.svg" KeyPath="yes" />
+                </Component>
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="iloader-native" Level="1" Absent="disallow">
+      <ComponentRef Id="Launcher" />
+      <ComponentRef Id="MsiOwner" />
+      <ComponentRef Id="License" />
+      <ComponentRef Id="BrandLicense" />
+      <ComponentRef Id="UiLicense" />
+      <ComponentRef Id="AppConfig" />
+      <ComponentRef Id="Bundle" />
+      <ComponentRef Id="AppIcon" />
+      <ComponentRef Id="UpdaterConfig" />
+      <ComponentRef Id="Logo" />
+    </Feature>
+  </Product>
+</Wix>

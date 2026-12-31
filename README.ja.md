@@ -86,16 +86,21 @@ Apple メニューの「この Mac について」でチップまたはプロセ
 
 ### Windows x64 プレビュー版
 
-**Windows 正式版はまだ公開されていません。** テスト用の [`windows-preview` ブランチ](https://github.com/hinextxx/iloader-native/tree/windows-preview)でビルドが成功すると、ポータブル版を **7 日間** ダウンロードできます。
+**Windows x64 はプレビュー版です。** GitHub にサインインし、[Windows のビルド履歴](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)から直近の成功した実行を開きます。**Artifacts** の `windows-x86_64` をダウンロードして展開してください。保存期間は 7 日間です。
 
-> **アプリ専用の空のフォルダを用意してください。** NSH は更新時にインストール先のフォルダ全体を置き換えることがあります。IPA、ペアリングファイル、個人のデータは別の場所に保存してください。
+[オリジナル版 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8) と同様に EXE と MSI を用意しています。以下のうち **1 つ**を選び、更新時にも同じ形式を使用してください。
 
-1. GitHub にサインインし、[Windows x64 プレビュー版のワークフロー](https://github.com/hinextxx/iloader-native/actions/workflows/windows.yml?query=branch%3Awindows-preview)を開きます。直近の成功した実行を選び、**Artifacts** から `windows-x86_64` をダウンロードします。
-2. GitHub から取得した外側の ZIP を展開します。中にある `iloader-native-<バージョン>-windows-x86_64.zip` の**すべてのファイル**を書き込み可能な新しいフォルダに展開し、`nsh/` サブフォルダは `iloader-native.exe` と同じ場所に残してください。
-3. [iTunes](https://apple.co/ms) または [Apple デバイス](https://apps.microsoft.com/detail/9np83lwlpz9k)をインストールします。データ通信対応の USB ケーブルで接続し、ロックを解除して、確認画面で「信頼」をタップします。iTunes がデバイスを認識しない場合は、Windows の「サービス」で Apple Mobile Device Service が実行中か確認してください。[Apple の再起動手順](https://support.apple.com/ja-jp/102347)も参照できます。
-4. 元の iloader を終了し、展開した `iloader-native` フォルダ内の `iloader-native.exe` を起動します。iTunes または Apple デバイスに端末が表示されたら、`Ctrl+R` で一覧を更新します。
+| ファイル名の末尾 | 用途 | インストール方法 |
+| --- | --- | --- |
+| `-windows-x64.exe` | **個人利用に推奨** | 現在のユーザー用にインストールし、スタートメニューから起動します。 |
+| `-windows-x64.msi` | 共有 PC、一括導入 | 管理者が Windows Installer で Program Files にインストールします。 |
+| `-windows-x86_64.zip` | ポータブル版、NSH 更新用 | 内側の ZIP 全体を書き込み可能な場所に展開し、専用の `iloader-native` フォルダとその中の `nsh/` を残して `iloader-native.exe` を起動します。 |
 
-起動時に `VCRUNTIME140.dll` または `VCRUNTIME140_1.dll` が見つからない場合は、[Microsoft Visual C++ v14 x64 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)をインストールまたは修復してから、アプリを開き直してください。プレビュー版の実行ファイルには Authenticode 署名がありません。
+> 更新時にアプリのフォルダ内のファイルが置き換わります。IPA、ペアリングファイル、個人データは別の場所に保存してください。
+
+元の iloader を終了します。[オリジナル版の手順](https://github.com/nab138/iloader#how-to-use)に従い、[iTunes](https://apple.co/ms) で USB 接続を確認してください。すでに [Apple デバイス](https://apps.microsoft.com/detail/9np83lwlpz9k) をお使いの場合はそちらで確認できます。端末のロックを解除して「信頼」を選び、`Ctrl+R` で一覧を更新します。検出されない場合はケーブル、USB ポート、[Apple Mobile Device Service](https://support.apple.com/ja-jp/102347) を確認してください。
+
+`VCRUNTIME140.dll` または `VCRUNTIME140_1.dll` が見つからない場合は [Microsoft Visual C++ v14 x64 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)をインストールまたは修復してください。プレビュー版の実行ファイルとインストーラーには Authenticode 署名がありません。
 
 ## 使い方
 
@@ -115,9 +120,9 @@ Windows では `Alt` または `F10` でメニューバーを開けます。「�
 
 ### 自動アップデート
 
-起動時にバックグラウンドで iloader-native 正式版の更新を確認します。「設定 → ソフトウェアアップデート → アップデートを確認」からも確認できます。対応する更新があり、インストール先に書き込める場合は、変更点を読んでダウンロードした後、すぐに再起動してインストールするか、終了時にインストールするかを選べます。適切な差分がない場合は完全版を取得します。自動インストールができない場合は手動ダウンロード用のリンクが表示されます。
+起動時または「設定 → ソフトウェアアップデート」で正式版の更新を確認できます。macOS、Windows の EXE 版とポータブル版は、NSH の署名付き差分更新を優先し、対応する差分がなければ完全版を取得します。Windows ではダウンロード前と再起動前にフォルダを確認し、他のファイルがある場合は手動更新を案内します。終了時の更新は macOS のみです。MSI 版の更新には新しい MSI を使用してください。
 
-アプリ内の更新機能は Actions のビルドを取得しません。[Windows プレビュー版](#windows-preview)を更新するには、アプリを終了し、最新のプレビュー版をダウンロードして書き込み可能な新しいフォルダに展開してください。
+アプリ内から Actions のビルドは取得できません。[プレビュー版](#windows-preview)を更新するときはアプリを終了し、同じ形式でインストールしてください。ポータブル版は新しいフォルダに展開します。
 
 ## よくある質問
 

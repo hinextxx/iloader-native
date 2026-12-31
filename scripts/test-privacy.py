@@ -87,6 +87,17 @@ class Privacy(unittest.TestCase):
             "email", "private key or token", "machine path", "archive owner metadata",
         })
 
+    def test_windows_installers(self):
+        for suffix in ("exe", "msi"):
+            path = Path.cwd().parent / ("iloader-native-0.1.1-windows-x64." + suffix)
+            with patch.object(Path, "is_file", return_value=True), \
+                    patch.object(Path, "open", return_value=io.BytesIO(b"MZ\0" + ADDRESS)):
+                self.audit.artifact(path)
+        self.assertEqual(self.labels(), {"email"})
+        self.assertEqual(len(self.audit.errors), 2)
+        self.audit.artifact(Path.cwd().parent / "other-setup.exe")
+        self.assertTrue(self.audit.incomplete)
+
     def test_local_files(self):
         with patch.object(Path, "is_dir", return_value=True), \
                 patch.object(Path, "is_symlink", return_value=False), \

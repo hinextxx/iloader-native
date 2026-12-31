@@ -1,6 +1,6 @@
 # 更新与发布指南
 
-本仓库的更新源是 [hinextxx/iloader-native](https://github.com/hinextxx/iloader-native)。客户端只使用 `nsh.json` 里指定的公钥。macOS 首次安装使用对应架构的 DMG，Windows x64 使用便携 ZIP。所有平台共用一份签名清单，各自维护完整包及从上一稳定版升级的补丁。首次加入 Windows 时只为两个 macOS 平台生成补丁，Windows 从下一次升级开始生成补丁。跨版本升级或差分校验失败时可以使用完整包。
+本仓库的更新源是 [hinextxx/iloader-native](https://github.com/hinextxx/iloader-native)。客户端只使用 `nsh.json` 里指定的公钥。macOS 首次安装使用对应架构的 DMG，Windows x64 使用每用户 EXE、全机 MSI 或便携 ZIP。所有平台共用一份签名清单，各自维护完整包及从上一稳定版升级的补丁。首次加入 Windows 时只为两个 macOS 平台生成补丁，Windows 从下一次升级开始生成补丁。跨版本升级或差分校验失败时可以使用完整包。
 
 推送到 `windows-preview` 只触发[Windows 测试工作流](../.github/workflows/windows.yml)。构建产物保留 7 天，供登录 GitHub 的测试者下载。分支构建不使用发布密钥，不会写入正式版更新源。同版本的预览包和正式包可能不同，请手动将正式包解压到新目录。
 
@@ -66,13 +66,15 @@ bash scripts/package-dmg.sh "$work/build/iloader-native.app" "$work/build/iloade
 | Intel | `-macos-amd64.dmg` | `macos-x86_64` |
 | Windows x64 | `-windows-x86_64.zip` | `windows-x86_64` |
 
-## Windows 便携包
+## Windows 安装包和便携包
 
-在 Windows 上按[开发指南](development.md)构建。打包脚本把程序、NSH 资源和许可文件放入唯一的 `iloader-native/` 目录，写入图标、版本和更新公钥，校验 x64 PE 文件头并扫描 ZIP。Windows 可执行文件未使用 Authenticode 签名。
+在 Windows 上按[开发指南](development.md)构建。打包脚本把程序、NSH 资源和许可文件放入唯一的 `iloader-native/` 目录，写入图标、版本和更新公钥，校验 x64 PE 文件头并扫描 ZIP。Windows 可执行文件与安装包未使用 Authenticode 签名。
+
+[原版 2.4.8](https://github.com/nab138/iloader/releases/tag/v2.4.8) 提供 x64 EXE 和 MSI。运行 `./scripts/windows/package.ps1` 从已验证的同一个 ZIP 生成两种安装包。每用户 EXE 用 Inno Setup 安装到 `%LOCALAPPDATA%\Programs\iloader-native`，NSH 更新保留其卸载器。MSI 使用 WiX 安装到 `%ProgramFiles%\iloader-native`，由 Windows Installer 管理升级、修复和卸载。仅 MSI 携带 `.msi-owner`，应用检测到此文件即转为手动 MSI 更新。请勿混用两种安装方式。
 
 运行 `python -B scripts/test-windows-update.py` 可用同一份 ZIP 的两个临时副本演练升级。脚本使用临时签名密钥和相邻版本号，验证签名、差分还原结果、完整包和补丁包的暂存。它保留原始 EXE，不会执行最终替换或重启。正式发布前请在测试电脑上另行检查实际重启和真机连接。
 
-Windows 更新时 NSH 会替换程序目录的内容。请保留独立可写的 `iloader-native` 文件夹，避免放入个人文件。下载前和立即安装前应用会检查目录，遇到额外文件或链接则提示手动解压到空目录。请勿在升级期间向应用目录写入文件。Windows 只提供立即安装并重启，macOS 还可以选择退出时安装。
+Windows EXE 安装版和便携版更新时，NSH 会替换程序目录的内容。请保留独立可写的 `iloader-native` 文件夹，避免放入个人文件。下载前和立即安装前应用会检查目录，遇到额外文件或链接则提示手动解压到空目录。请勿在升级期间向应用目录写入文件。Windows 只提供立即安装并重启，macOS 还可以选择退出时安装。
 
 ## 生成本地候选包
 
@@ -94,6 +96,6 @@ python3 -B scripts/check-privacy.py "$app" "$out"/*.tar.gz
 
 1. 在准备发布时确认仓库名称、访问权限和 Actions 设置。默认在本地签名，私钥保存在本机。要启用托管签名及自动创建草稿，可配置仓库 Actions Secret `NSH_UPDATE_SECRET`。限制发布标签的创建权限，核对将要运行的工作流和脚本。
 2. 更新 `nsh.json` 中的 `version` 与递增的 `build`，同步 [RELEASE_NOTES.md](../RELEASE_NOTES.md)。完成测试和隐私检查后，再为已审核的提交创建并推送同版本的 `vX.Y.Z` 标签。普通分支推送不会触发[发布工作流](../.github/workflows/release.yml)。
-3. 工作流在 Apple Silicon、Intel 和 Windows x64 上分别测试并构建。本地签名时，在一天内下载同一次运行的三份构建产物并解开 GitHub 外层压缩包。给清单脚本传入三次 `--app`，分别指向两份原始 `.tar.gz` 和 Windows 的原始 `.zip`，按需添加 `--previous`。把两份 DMG 和签名输出目录内的文件一起添加到对应标签的发布草稿。启用托管签名时，独立作业会完成这些步骤并创建草稿。
-4. 在草稿中检查版本、说明、两份 DMG、两份 macOS 归档、Windows ZIP、清单、签名和适用的补丁。确认后由维护者手动发布为最新正式版。草稿不会成为公开更新源。
+3. 工作流在 Apple Silicon、Intel 和 Windows x64 上分别测试并构建。本地签名时，在一天内下载同一次运行的三份构建产物并解开 GitHub 外层压缩包。给清单脚本传入三次 `--app`，分别指向两份原始 `.tar.gz` 和 Windows 的原始 `.zip`，按需添加 `--previous`。把两份 DMG、Windows EXE 和 MSI 以及签名输出目录内的文件一起添加到对应标签的发布草稿。启用托管签名时，独立作业会完成这些步骤并创建草稿。
+4. 在草稿中检查版本、说明、两份 DMG、两份 macOS 归档、Windows EXE、MSI、ZIP、清单、签名和适用的补丁。确认后由维护者手动发布为最新正式版。草稿不会成为公开更新源。
 5. 在各平台的测试安装上打开“设置 → 软件更新”，确认版本、下载、安装重启和旧版数据读取。更新清单和附件需可匿名访问。

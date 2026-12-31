@@ -164,8 +164,8 @@ fn store_set(key: &str, value: Value) -> Result<(), AppError> {
 async fn request(command: &str, args: Value) -> Result<Value, AppError> {
     match command {
         #[cfg(windows)]
-        "windows_update_safe" => Ok(json!(
-            std::env::current_exe().is_ok_and(|exe| windows_update::safe(&exe))
+        "windows_update_status" => Ok(json!(
+            std::env::current_exe().map_or("unsafe", |exe| windows_update::status(&exe))
         )),
         // Never let an isolated startup auto-select or pair a real device.
         "list_devices" if isolated() => Ok(json!([])),
