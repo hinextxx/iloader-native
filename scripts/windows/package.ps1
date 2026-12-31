@@ -41,10 +41,14 @@ try {
     Set-Content -LiteralPath "$app/.msi-owner" -Value $config.id -Encoding ascii -NoNewline
     & $candle -nologo -arch x64 "-dAppVersion=$version" "-dSourceDir=$app" -out "$temp/app.wixobj" "$PSScriptRoot/installer.wxs"
     & $light -nologo -spdb -out $msi "$temp/app.wixobj"
-    python -I -B scripts/check-privacy.py $exe $msi
+    $failed = @()
+    try {
+        python -I -B scripts/check-privacy.py $exe $msi
+    } catch {
+        $failed += 'Installer privacy check failed.'
+    }
     if ($TestInstall) {
         # Exercise both independent installers even when one fails.
-        $failed = @()
         try {
             & "$PSScriptRoot/test-msi.ps1" -Installer $msi -SourceDir $app -AppVersion $version
         } catch {
@@ -56,8 +60,8 @@ try {
         } catch {
             $failed += "EXE line $($_.InvocationInfo.ScriptLineNumber) $($_.Exception.Message)"
         }
-        if ($failed.Count) { throw ($failed -join [Environment]::NewLine) }
     }
+    if ($failed.Count) { throw ($failed -join [Environment]::NewLine) }
     Move-Item -LiteralPath $exe, $msi -Destination $out -Force
 } finally {
     Pop-Location

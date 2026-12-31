@@ -109,6 +109,20 @@ def binary_findings(data, email):
             yield start + 2 * offset, label
 
 
+def describe_installer_hit(data, offset):
+    # Describe the kind of bytes that matched without printing the string,
+    # nearby bytes or a reusable fingerprint of any personal information.
+    hit = MAIL.match(data, offset)
+    if not hit:
+        return "UTF-16"
+    sample = data[max(0, offset - 4096):offset + 4096]
+    surrounding = (data[offset - 1:offset], data[hit.end():hit.end() + 1])
+    def kind(byte):
+        return "boundary" if byte in (b"", b"\0") else "text" if b" " <= byte <= b"~" else "binary"
+    return (f"length {len(hit[0])}, edges {kind(surrounding[0])}/{kind(surrounding[1])}, "
+            f"distinct byte values {len(set(sample))}/256")
+
+
 class Audit:
     def __init__(self, name=AUTHOR, email=EMAIL, output=print):
         self.email = email.encode()
@@ -135,6 +149,8 @@ class Audit:
         check = binary_findings if binary else findings
         for offset, label in check(data, self.email):
             if stop is None or offset < stop:
+                if binary and label == "email" and INSTALLER.fullmatch(where):
+                    self.output("Installer email match (" + describe_installer_hit(data, offset) + ")")
                 self.issue(where, 1 if binary else first_line + data.count(b"\n", 0, offset), label)
 
     def name(self, where, path):

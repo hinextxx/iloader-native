@@ -19,13 +19,18 @@ pub fn init() {
     let log_dir = std::env::var_os("ILOADER_LOG_DIR")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| crate::data_dir().join("logs"));
-    let writer = RollingFileAppender::builder()
-        .rotation(Rotation::DAILY)
-        .filename_prefix("iloader")
-        .filename_suffix("log")
-        .max_log_files(2)
-        .build(&log_dir);
-    let file_layer = writer.ok().map(|w| {
+    // As in upstream, create logs/ before the first retention scan. UI logs
+    // remain available even if the data directory becomes read-only.
+    let writer = std::fs::create_dir_all(&log_dir).ok().and_then(|_| {
+        RollingFileAppender::builder()
+            .rotation(Rotation::DAILY)
+            .filename_prefix("iloader")
+            .filename_suffix("log")
+            .max_log_files(2)
+            .build(&log_dir)
+            .ok()
+    });
+    let file_layer = writer.map(|w| {
         fmt::layer()
             .with_writer(w)
             .with_target(true)
