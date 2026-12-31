@@ -1,0 +1,227 @@
+name: Draft macOS update
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-update-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'hinextxx/iloader-native' && github.event.created && !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            abi: arm64
+            update_arch: aarch64
+            installer_arch: arm64
+          - runner: macos-15-intel
+            abi: x86_64
+            update_arch: x86_64
+            installer_arch: amd64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.0"
+      ABI: ${{ matrix.abi }}
+      UPDATE_ARCH: ${{ matrix.update_arch }}
+      INSTALLER_ARCH: ${{ matrix.installer_arch }}
+    steps:
+      - &checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Match the tag to the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$GITHUB_REF_NAME" == "v$(jq -er .version nsh.json)" ]]
+          [[ "$(jq -er .updater.github nsh.json)" == "$GITHUB_REPOSITORY" ]]
+          [[ "$(uname -m)" == "$ABI" ]]
+          python3 -B scripts/test-privacy.py
+          python3 -B scripts/check-privacy.py .
+      - name: Pin the Rust toolchain used by the Debug app
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          rustc --version
+          [[ "$(rustc -vV | awk '/^host:/ {print $2}')" == "$UPDATE_ARCH-apple-darwin" ]]
+      - &install-nsh
+        name: Install the pinned NSH 0.12.0 distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          arch="$(uname -m)"
+          case "$arch" in
+            arm64) sha=630bf19f5a5c056029a3d6d87053ba3432773b0d5abc936663c8932dd75ed5b2 ;;
+            x86_64) sha=c916ac8ee3759f7e00db51b7b743e4acc367d6373632f37e61d9b019d578a10f ;;
+            *) exit 1 ;;
+          esac
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            --connect-timeout 20 --max-time 240 --proto '=https' \
+            "https://github.com/longbridge/nsh/releases/download/v0.12.0/nsh-macos-$arch.tar.gz" -o nsh.tar.gz
+          echo "$sha  nsh.tar.gz" | shasum -a 256 -c -
+          mkdir nsh-cli
+          tar -xzf nsh.tar.gz -C nsh-cli
+          cli="$RUNNER_TEMP/nsh-cli/nsh/bin/nsh"
+          [[ -x "$cli" ]]
+          lipo "$cli" -verify_arch "$arch"
+          "$cli" --version
+          dirname "$cli" >> "$GITHUB_PATH"
+      - name: Check, test and archive the single Debug app
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ILOADER_WORK_DIR="$RUNNER_TEMP/iloader-work"
+          # Keep raw compiler diagnostics and test logs off the release page.
+          for task in check test app; do
+            echo "Running scripts/dev.sh $task"
+            if ! ./scripts/dev.sh "$task" > "$RUNNER_TEMP/$task.log" 2>&1; then
+              echo "::error::scripts/dev.sh $task failed. Reproduce locally to inspect diagnostics."
+              exit 1
+            fi
+          done
+          app="$ILOADER_WORK_DIR/build/iloader-native.app"
+          codesign --verify --deep --strict "$app"
+          [[ "$(lipo -archs "$app/Contents/MacOS/iloader-native")" == "$ABI" ]]
+          [[ "$(plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")" == 14.0 ]]
+          python3 -I -B scripts/release-manifest.py --archive-only --tag "$GITHUB_REF_NAME" \
+            --arch "$UPDATE_ARCH" --app "$app" --out "$RUNNER_TEMP/archives"
+          archive="$RUNNER_TEMP/archives/iloader-native-${GITHUB_REF_NAME#v}-macos-$UPDATE_ARCH.tar.gz"
+          python3 -B scripts/check-privacy.py "$archive"
+      - name: Create and verify the drag-install disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/dmg-tools"
+          export ILOADER_DMG_PYTHON="$RUNNER_TEMP/dmg-tools/bin/python"
+          "$ILOADER_DMG_PYTHON" -m pip install --disable-pip-version-check \
+            --require-hashes --only-binary=:all: -r scripts/dmg-requirements.txt
+          export TMPDIR="$RUNNER_TEMP"
+          bash scripts/package-dmg.sh "$RUNNER_TEMP/iloader-work/build/iloader-native.app" \
+            "$RUNNER_TEMP/archives/iloader-native-${GITHUB_REF_NAME#v}-macos-$INSTALLER_ARCH.dmg"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: macos-${{ matrix.update_arch }}
+          path: ${{ runner.temp }}/archives/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  # A fresh runner keeps the signing key out of build tools and dependency scripts.
+  sign:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *install-nsh
+      - name: Check OpenSSL for Ed25519 verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          openssl="$(brew --prefix)/opt/openssl@3/bin/openssl"
+          if [[ ! -x "$openssl" ]]; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install openssl@3
+          fi
+          "$openssl" version
+          dirname "$openssl" >> "$GITHUB_PATH"
+      - name: Validate platform selection and patches with a disposable key
+        run: TMPDIR="$RUNNER_TEMP" python3 -I -B scripts/test-manifest.py
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: macos-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/app
+      - name: Require the most recent stable release's signed macOS archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          # Choose the release before inspecting its assets. Missing assets
+          # must never silently turn a patch release into a first release.
+          previous="$(jq -er '
+            [.[][] | select(.draft == false and .prerelease == false)
+              | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
+              | .tag_name[1:]]
+            | sort_by(split(".") | map(tonumber)) | last // ""
+          ' "$RUNNER_TEMP/releases.json")"
+          if [[ -n "$previous" ]]; then
+            base="$RUNNER_TEMP/previous"
+            arm="iloader-native-$previous-macos-aarch64.tar.gz"
+            intel="iloader-native-$previous-macos-x86_64.tar.gz"
+            gh release download "v$previous" --repo "$GITHUB_REPOSITORY" --dir "$base" \
+              --pattern latest.json --pattern latest.json.sig --pattern "$arm" --pattern "$intel"
+            for file in latest.json latest.json.sig "$arm" "$intel"; do
+              if [[ ! -f "$base/$file" || ! -s "$base/$file" || -L "$base/$file" ]]; then
+                echo "::error::Missing or invalid $file in v$previous"
+                exit 1
+              fi
+            done
+          fi
+      - name: Verify the previous release, generate both deltas and sign one manifest
+        shell: bash
+        env:
+          NSH_UPDATE_SECRET: ${{ secrets.NSH_UPDATE_SECRET }}
+        run: |
+          set -euo pipefail
+          set --
+          if [[ -d "$RUNNER_TEMP/previous" ]]; then
+            set -- --previous "$RUNNER_TEMP/previous"
+          fi
+          prefix="$RUNNER_TEMP/app/iloader-native-${GITHUB_REF_NAME#v}-macos"
+          python3 -I -B scripts/release-manifest.py --tag "$GITHUB_REF_NAME" \
+            --app "$prefix-aarch64.tar.gz" --app "$prefix-x86_64.tar.gz" \
+            --out "$RUNNER_TEMP/verified" "$@"
+      - name: Include both Finder installers with the NSH assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for arch in arm64 amd64; do
+            dmg="$RUNNER_TEMP/app/iloader-native-${GITHUB_REF_NAME#v}-macos-$arch.dmg"
+            [[ -s "$dmg" && -f "$dmg" && ! -L "$dmg" ]]
+            hdiutil verify "$dmg" -quiet
+            cp "$dmg" "$RUNNER_TEMP/verified/"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: verified-update
+          path: ${{ runner.temp }}/verified/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  # Only this job can create a release. It never checks out or runs app code.
+  draft:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: verified-update
+          path: release
+      - name: Create a draft for manual review
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jq -r '.notes // ""' release/latest.json > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --title "iloader-native $GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md"

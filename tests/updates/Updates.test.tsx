@@ -1,0 +1,86 @@
+import { expect, open, test } from "nsh/test";
+
+const start = () => open("./Preview.tsx", { platform: "macos", width: 900, height: 1250, clock: {} });
+
+async function review() {
+  const app = await start();
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350); // Let the initial pairing dialog finish its exit transition.
+  expect(app.shows("role:dialog[Software update]")).toBe(false);
+  await app.press("Update to 0.2.0");
+  await app.waitFor("Installed version 0.1.0");
+  await app.waitFor("Latest version 0.2.0");
+  await app.waitFor("Improved device detection and installation progress.");
+  return app;
+}
+
+test("failed download can retry, stage on quit and still restart explicitly", async () => {
+  const app = await review();
+  await app.press("Download update");
+  await app.waitFor("560 KB");
+  expect(app.texts().some(text => text.includes("%"))).toBe(false);
+  await app.waitFor("8 MB / 20 MB");
+  expect(app.shows("40%")).toBe(true);
+  await app.waitFor("Connection lost");
+  await app.press("Retry");
+  await app.waitFor("Downloaded 20 MB");
+  await app.press("Install on quit");
+  await app.waitFor("Disk full");
+  await app.press("Retry");
+  await app.waitFor("Version 0.2.0 will install when you quit.");
+  await app.press("Install and restart");
+  await app.waitFor("Restart denied");
+  await app.press("Retry");
+  await app.waitFor("Installing and restarting…");
+});
+
+test("cancel discards partial progress and a later transfer remains installable", async () => {
+  const app = await review();
+  await app.press("Download update");
+  await app.waitFor("560 KB");
+  await app.press("Cancel download");
+  await app.waitFor("Download update");
+  expect(app.shows("560 KB")).toBe(false);
+  await app.press("Download update");
+  await app.waitFor("Install and restart");
+  await app.press("Dismiss");
+  await app.wait(350);
+  await app.press("View update");
+  await app.waitFor("Install on quit");
+});
+
+test("manual checks handle network errors, current builds and manual installation", async () => {
+  const app = await review();
+  await app.press("Check for updates");
+  await app.waitFor("Feed unavailable");
+  await app.press("Retry");
+  await app.waitFor("You’re up to date.");
+  await app.press("Dismiss");
+  await app.wait(350);
+  await app.press("Check for updates");
+  await app.waitFor("Download the .dmg for your Mac from the release page.");
+  expect(app.shows("Download update")).toBe(false);
+  await app.press("Open release page");
+  await app.waitFor("Browser unavailable");
+});
+
+test("startup check stays in the background during pairing, login and installation", async () => {
+  const app = await start();
+  await app.waitFor("Pairing with iPhone...");
+  await app.wait(400);
+  expect(app.shows("Update to 0.2.0")).toBe(false);
+  await app.waitFor("Update to 0.2.0");
+  await app.wait(350);
+  await app.press("Sign in");
+  await app.waitFor("Logging in...");
+  expect(app.enabled("View update")).toBe(false);
+  await app.waitFor("Logged in as");
+  await app.press("SideStore (Stable)");
+  await app.waitFor("Installing SideStore");
+  expect(app.shows("Update to 0.2.0")).toBe(false);
+  await app.waitFor("SideStore Installed!");
+  await app.press("Dismiss");
+  await app.wait(350);
+  await app.press("Update to 0.2.0");
+  await app.waitFor("Download update");
+});

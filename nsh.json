@@ -1,0 +1,23 @@
+{
+  "name": "iloader-native",
+  "id": "app.iloader.native.community",
+  "version": "0.1.0",
+  "build": 1,
+  "dependencies": {
+    "iloader-native": {
+      "path": "ext/iloader-native"
+    },
+    "shadcn-nsh": {
+      "git": "https://github.com/aningdev/shadcn-nsh",
+      "rev": "23228df30548d5f4091907dc483360e3c13400c4"
+    }
+  },
+  "appearance": "system",
+  "window": {
+    "title": "iloader-native"
+  },
+  "updater": {
+    "github": "hinextxx/iloader-native",
+    "publicKey": "Spz/1KuLcy1V8rkMa+C9gVK5xAJRA7JgLDrCJrIiGdA="
+  }
+}
