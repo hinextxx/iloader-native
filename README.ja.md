@@ -95,6 +95,8 @@ Apple メニューの「この Mac について」でチップまたはプロセ
 3. [iTunes](https://apple.co/ms) または [Apple デバイス](https://apps.microsoft.com/detail/9np83lwlpz9k)をインストールします。データ通信対応の USB ケーブルで接続し、ロックを解除して、確認画面で「信頼」をタップします。iTunes がデバイスを認識しない場合は、Windows の「サービス」で Apple Mobile Device Service が実行中か確認してください。[Apple の再起動手順](https://support.apple.com/ja-jp/102347)も参照できます。
 4. 元の iloader を終了し、展開した `iloader-native` フォルダ内の `iloader-native.exe` を起動します。iTunes または Apple デバイスに端末が表示されたら、`Ctrl+R` で一覧を更新します。
 
+起動時に `VCRUNTIME140.dll` または `VCRUNTIME140_1.dll` が見つからない場合は、[Microsoft Visual C++ v14 x64 再頒布可能パッケージ](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170)をインストールまたは修復してから、アプリを開き直してください。プレビュー版の実行ファイルには Authenticode 署名がありません。
+
 ## 使い方
 
 1. iPhone または iPad のロックを解除します。初回は USB で接続し、画面の指示に従ってコンピュータを信頼してから、選択中のデバイスを確認します。

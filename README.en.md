@@ -95,6 +95,8 @@ The updater uses the `.tar.gz` archives, manifest, signature and `.patch` files.
 3. Install [iTunes](https://apple.co/ms) or [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k). Connect with a USB data cable, unlock the device and tap **Trust** if prompted. If iTunes cannot detect it, check that Apple Mobile Device Service is running in Windows Services. See [Apple’s restart guide](https://support.apple.com/en-us/102347).
 4. Quit the original iloader and run `iloader-native.exe` from the extracted `iloader-native` folder. Once your device appears in iTunes or Apple Devices, press `Ctrl+R` to refresh.
 
+If Windows reports that `VCRUNTIME140.dll` or `VCRUNTIME140_1.dll` is missing, install or repair the [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) and reopen the app. The preview executable has no Authenticode signature.
+
 ## Quick start
 
 1. Unlock your iPhone or iPad. For the first connection, use USB, trust the computer when prompted and check the selected device.

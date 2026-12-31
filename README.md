@@ -95,6 +95,8 @@
 3. 安装 [iTunes](https://apple.co/ms) 或 [Apple 设备](https://apps.microsoft.com/detail/9np83lwlpz9k)。用 USB 数据线连接并解锁设备，按提示轻点“信任”。如果 iTunes 无法识别设备，请检查 Windows 的 Apple Mobile Device Service 是否正在运行，参阅 [Apple 的重启指南](https://support.apple.com/zh-cn/102347)。
 4. 退出原版 iloader，在解压后的 `iloader-native` 文件夹中运行 `iloader-native.exe`。确认设备已在 iTunes 或“Apple 设备”中显示后，按 `Ctrl+R` 刷新。
 
+如果启动时提示缺少 `VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请安装或修复微软官方的 [Visual C++ v14 x64 运行库](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)，然后重新打开应用。预览版 EXE 未使用 Authenticode 签名。
+
 ## 快速上手
 
 1. 解锁 iPhone 或 iPad，首次连接建议使用 USB。按设备提示信任这台电脑，确认窗口右上角的设备名称。
